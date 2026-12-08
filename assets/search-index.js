@@ -104,6 +104,7 @@ window.sqlRoadmapDirectoryLinks = [
 {"title":"AND / OR 用括号明确筛选范围","chapter":"17 SQL 实务细节","url":"roadmap-v2/17-practical.html#logic-order"},
 {"title":"LEFT JOIN 在 ON 里限制右表","chapter":"17 SQL 实务细节","url":"roadmap-v2/17-practical.html#left-join-filter"},
 {"title":"ORDER BY 用唯一键稳定取前 N 行","chapter":"17 SQL 实务细节","url":"roadmap-v2/17-practical.html#stable-top"},
+{"title":"ROW_NUMBER() 给 SELECT 第一列加自增行号","chapter":"17 SQL 实务细节","url":"roadmap-v2/17-practical.html#select-row-number"},
 {"title":"LIKE 用 % 匹配任意长度","chapter":"17 SQL 实务细节","url":"roadmap-v2/17-practical.html#like"},
 {"title":"LIKE 用 _ 匹配恰好一个字符","chapter":"17 SQL 实务细节","url":"roadmap-v2/17-practical.html#like-one"},
 {"title":"NOT LIKE 排除以 SQL 开头的名称","chapter":"17 SQL 实务细节","url":"roadmap-v2/17-practical.html#not-like"},

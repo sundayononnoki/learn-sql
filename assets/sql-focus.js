@@ -14,6 +14,7 @@
     ['EXISTS|NOT EXISTS', 'exists-orders missing-orders'],
     ['COUNT ( DISTINCT', 'distinct-count'],
     ['FILTER|CASE|WHEN|THEN|ELSE', 'conditional-count'],
+    ['ROW_NUMBER ( ) OVER', 'select-row-number'],
     ['ROW_NUMBER|PARTITION BY|ORDER BY', 'latest-per-customer'],
     ['@subquery', 'scalar nested'],
     ['@subquery|IN|EXISTS', 'column row correlated'],

@@ -385,6 +385,75 @@ ORDER BY ordered_on DESC, order_id DESC LIMIT 2;</code></pre></figure>
 
 <p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
 </section>
+<section class="point" id="select-row-number" data-dialects="postgresql sqlserver mysql">
+<h2>ROW_NUMBER() 给 SELECT 第一列加自增行号</h2>
+<div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, ordered_on FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>102</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>103</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>104</code></td><td><code>2025-02-02</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT ROW_NUMBER() OVER (ORDER BY ordered_on DESC, order_id DESC) AS row_no,
+       order_id, ordered_on
+FROM sql_notes_lab.orders
+ORDER BY ordered_on DESC, order_id DESC;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">row_no</th><th scope="col">order_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>104</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>2</code></td><td><code>103</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>3</code></td><td><code>102</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>4</code></td><td><code>101</code></td><td><code>2025-01-10</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, ordered_on FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>102</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>103</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>104</code></td><td><code>2025-02-02</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT ROW_NUMBER() OVER (ORDER BY ordered_on DESC, order_id DESC) AS row_no,
+       order_id, ordered_on
+FROM dbo.orders
+ORDER BY ordered_on DESC, order_id DESC;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">row_no</th><th scope="col">order_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>104</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>2</code></td><td><code>103</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>3</code></td><td><code>102</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>4</code></td><td><code>101</code></td><td><code>2025-01-10</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, ordered_on FROM orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>102</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>103</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>104</code></td><td><code>2025-02-02</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT ROW_NUMBER() OVER (ORDER BY ordered_on DESC, order_id DESC) AS row_no,
+       order_id, ordered_on
+FROM orders
+ORDER BY ordered_on DESC, order_id DESC;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">row_no</th><th scope="col">order_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>104</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>2</code></td><td><code>103</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>3</code></td><td><code>102</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>4</code></td><td><code>101</code></td><td><code>2025-01-10</code></td></tr></tbody>
+</table></div>
+</div>
+<p>把 ROW_NUMBER() 放在 SELECT 的第一项，结果就先显示从 1 开始的行号。OVER 里的 ORDER BY 决定编号顺序，外层 ORDER BY 决定显示顺序。这里用唯一的 order_id 区分同一天的订单。行号在查询时生成。如果想从 100 开始，在 OVER (...) 之后、AS row_no 之前加上 + 99。</p>
+<p class="sources"><a href="16-advanced.html#row-number">窗口函数基础</a> · <a href="https://www.postgresql.org/docs/current/tutorial-window.html">PostgreSQL 窗口查询</a> · <a href="https://learn.microsoft.com/en-us/sql/t-sql/functions/row-number-transact-sql">SQL Server ROW_NUMBER</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html">MySQL 窗口函数</a></p>
+<p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
+</section>
 <section class="point" id="like" data-dialects="postgresql sqlserver mysql">
 <h2>LIKE 用 % 匹配任意长度</h2>
 <div data-dialects="postgresql">
@@ -2997,8 +3066,9 @@ EXPLAIN ANALYZE SELECT order_id FROM rv2_plan_orders WHERE sample_id = 1;</code>
 <li><a href="#logic-order">AND / OR 用括号明确筛选范围</a></li>
 <li><a href="#left-join-filter">LEFT JOIN 在 ON 里限制右表</a></li>
 <li><a href="#stable-top">ORDER BY 用唯一键稳定取前 N 行</a></li>
+<li><a href="#select-row-number">ROW_NUMBER() 给 SELECT 第一列加自增行号</a></li>
 </ol>
-<p><strong>LIKE 与正则查询</strong></p><ol start="6">
+<p><strong>LIKE 与正则查询</strong></p><ol start="7">
 <li><a href="#like">LIKE 用 % 匹配任意长度</a></li>
 <li><a href="#like-one">LIKE 用 _ 匹配恰好一个字符</a></li>
 <li><a href="#not-like">NOT LIKE 排除以 SQL 开头的名称</a></li>
@@ -3008,20 +3078,20 @@ EXPLAIN ANALYZE SELECT order_id FROM rv2_plan_orders WHERE sample_id = 1;</code>
 <li><a href="#regex-repeat">正则 * + ? {n,m} 控制重复次数</a></li>
 <li><a href="#regex-escape">正则用 \. 或 [.] 匹配字面点号</a></li>
 </ol>
-<p><strong>合并与比较结果集</strong></p><ol start="14">
+<p><strong>合并与比较结果集</strong></p><ol start="15">
 <li><a href="#union-all">UNION ALL 合并两批结果并保留重复</a></li>
 <li><a href="#union-distinct">UNION 合并结果并去重</a></li>
 <li><a href="#intersect">INTERSECT 取两批结果的交集</a></li>
 <li><a href="#except">EXCEPT 找左边独有的结果</a></li>
 </ol>
-<p><strong>按条件查询与汇总</strong></p><ol start="18">
+<p><strong>按条件查询与汇总</strong></p><ol start="19">
 <li><a href="#exists-orders">EXISTS 找下过单的客户</a></li>
 <li><a href="#missing-orders">NOT EXISTS 找没有订单的客户</a></li>
 <li><a href="#distinct-count">COUNT(DISTINCT) 统计有订单的客户数</a></li>
 <li><a href="#conditional-count">FILTER / CASE 一次统计全部和已付款订单</a></li>
 <li><a href="#latest-per-customer">ROW_NUMBER 取每位客户的最新订单</a></li>
 </ol>
-<p><strong>NULL 与空白</strong></p><ol start="23">
+<p><strong>NULL 与空白</strong></p><ol start="24">
 <li><a href="#where-null">WHERE IS NULL 查缺失值</a></li>
 <li><a href="#null-safe">NULL 安全比较 让两个缺失值相等</a></li>
 <li><a href="#count-null">COUNT(*) 和 COUNT(列) 区分总行数与非空数</a></li>
@@ -3031,17 +3101,17 @@ EXPLAIN ANALYZE SELECT order_id FROM rv2_plan_orders WHERE sample_id = 1;</code>
 <li><a href="#invisible-space">REPLACE 清理 Tab 和不换行空格</a></li>
 <li><a href="#string-length">字符数、字节数与尾随空格</a></li>
 </ol>
-<p><strong>数值与日期时间</strong></p><ol start="31">
+<p><strong>数值与日期时间</strong></p><ol start="32">
 <li><a href="#numeric-division">CAST 先转小数再相除</a></li>
 <li><a href="#date-range">日期时间 WHERE 用半开区间筛整天或整月</a></li>
 <li><a href="#month-group">按月分组 用月初日期作为分组键</a></li>
 <li><a href="#date-display">日期格式化 在输出时转换为文本</a></li>
 <li><a href="#time-zone">时区转换 将东京本地时间换算为 UTC</a></li>
 </ol>
-<p><strong>数据同步</strong></p><ol start="36">
+<p><strong>数据同步</strong></p><ol start="37">
 <li><a href="#merge">MERGE / UPSERT 按订单号更新或插入</a></li>
 </ol>
-<p><strong>索引实操</strong></p><ol start="37">
+<p><strong>索引实操</strong></p><ol start="38">
 <li><a href="#index-choice">选择索引 先看等值列、范围列和排序</a></li>
 <li><a href="#index-create">CREATE INDEX 把多列索引建到查询对象上</a></li>
 <li><a href="#index-verify">执行计划 对比加索引前后的实际读数</a></li>

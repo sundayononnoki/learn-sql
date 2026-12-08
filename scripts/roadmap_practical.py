@@ -104,6 +104,22 @@ ORDER BY c.customer_id;""",
                 },
                 (order_dates, output("order_id ordered_on", (104, "2025-02-02"), (103, "2025-02-02"))),
                 "两笔订单同一天时，唯一的 order_id 决定谁先显示。分页也应明确全部排序键。")
+    yield Topic("select-row-number", "ROW_NUMBER() 给 SELECT 第一列加自增行号", "查询写法",
+                """SELECT ROW_NUMBER() OVER (ORDER BY ordered_on DESC, order_id DESC) AS row_no,
+       order_id, ordered_on
+FROM @lab.orders
+ORDER BY ordered_on DESC, order_id DESC;""",
+                (order_dates, output("row_no order_id ordered_on",
+                                     (1, 104, "2025-02-02"), (2, 103, "2025-02-02"),
+                                     (3, 102, "2025-02-01"), (4, 101, "2025-01-10"))),
+                "把 ROW_NUMBER() 放在 SELECT 的第一项，结果就先显示从 1 开始的行号。"
+                "OVER 里的 ORDER BY 决定编号顺序，外层 ORDER BY 决定显示顺序。"
+                "这里用唯一的 order_id 区分同一天的订单。行号在查询时生成。"
+                "如果想从 100 开始，在 OVER (...) 之后、AS row_no 之前加上 + 99。",
+                links=(("窗口函数基础", "16-advanced.html#row-number"),
+                       ("PostgreSQL 窗口查询", "https://www.postgresql.org/docs/current/tutorial-window.html"),
+                       ("SQL Server ROW_NUMBER", "https://learn.microsoft.com/en-us/sql/t-sql/functions/row-number-transact-sql"),
+                       ("MySQL 窗口函数", "https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html")))
     yield from pattern_matching(source("products", "product_id name"))
 
     yield from result_sets()
