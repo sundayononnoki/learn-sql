@@ -58,6 +58,13 @@ code { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-si
 p code, li code { background: #edf1e9; padding: .08em .24em; overflow-wrap: anywhere; }
 pre { margin: 0; padding: .65rem .85rem .8rem; overflow: auto; tab-size: 2; line-height: 1.5; }
 pre code { font-size: .9rem; }
+.sql-focus {
+  color: #192e27;
+  background: #ffe396;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
 figure { margin: .65rem 0; border-radius: .35rem; background: #192e27; color: #f7fff6; }
 figcaption { padding: .3rem .85rem 0; color: #bcd8c7; font-size: .74rem; font-weight: 700; }
 details { margin-block: .55rem; }
@@ -273,6 +280,7 @@ fieldset { margin: .65rem 0; border: 1px solid var(--line); }
   body, figure, .outcome, p code, li code { color: #000; background: #fff; }
   .version-note, .version-note strong { color: #000; background: #fff; }
   figcaption { color: #333; }
+  .sql-focus { color: #000; background: transparent; }
   .wrap { width: 100%; }
   main { padding: 0; }
   .layout { display: block; }

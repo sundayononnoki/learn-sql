@@ -237,8 +237,23 @@
 <li><a href="roadmap-v2/17-practical.html#stable-top">ORDER BY 用唯一键稳定取前 N 行</a></li>
 <li><a href="roadmap-v2/17-practical.html#literal-like">LIKE ESCAPE 按字面查找百分号和下划线</a></li>
 </ol>
-<h3>NULL 与空白</h3>
+<h3>合并与比较结果集</h3>
 <ol class="roadmap-topic-list" start="7">
+<li><a href="roadmap-v2/17-practical.html#union-all">UNION ALL 合并两批结果并保留重复</a></li>
+<li><a href="roadmap-v2/17-practical.html#union-distinct">UNION 合并结果并去重</a></li>
+<li><a href="roadmap-v2/17-practical.html#intersect">INTERSECT 取两批结果的交集</a></li>
+<li><a href="roadmap-v2/17-practical.html#except">EXCEPT 找左边独有的结果</a></li>
+</ol>
+<h3>按条件查询与汇总</h3>
+<ol class="roadmap-topic-list" start="11">
+<li><a href="roadmap-v2/17-practical.html#exists-orders">EXISTS 找下过单的客户</a></li>
+<li><a href="roadmap-v2/17-practical.html#missing-orders">NOT EXISTS 找没有订单的客户</a></li>
+<li><a href="roadmap-v2/17-practical.html#distinct-count">COUNT(DISTINCT) 统计有订单的客户数</a></li>
+<li><a href="roadmap-v2/17-practical.html#conditional-count">FILTER / CASE 一次统计全部和已付款订单</a></li>
+<li><a href="roadmap-v2/17-practical.html#latest-per-customer">ROW_NUMBER 取每位客户的最新订单</a></li>
+</ol>
+<h3>NULL 与空白</h3>
+<ol class="roadmap-topic-list" start="16">
 <li><a href="roadmap-v2/17-practical.html#where-null">WHERE IS NULL 查缺失值</a></li>
 <li><a href="roadmap-v2/17-practical.html#null-safe">NULL 安全比较 让两个缺失值相等</a></li>
 <li><a href="roadmap-v2/17-practical.html#count-null">COUNT(*) 和 COUNT(列) 区分总行数与非空数</a></li>
@@ -249,7 +264,7 @@
 <li><a href="roadmap-v2/17-practical.html#string-length">字符数、字节数与尾随空格</a></li>
 </ol>
 <h3>数值与日期时间</h3>
-<ol class="roadmap-topic-list" start="15">
+<ol class="roadmap-topic-list" start="24">
 <li><a href="roadmap-v2/17-practical.html#numeric-division">CAST 先转小数再相除</a></li>
 <li><a href="roadmap-v2/17-practical.html#date-range">日期时间 WHERE 用半开区间筛整天或整月</a></li>
 <li><a href="roadmap-v2/17-practical.html#month-group">按月分组 用月初日期作为分组键</a></li>
@@ -257,11 +272,11 @@
 <li><a href="roadmap-v2/17-practical.html#time-zone">时区转换 将东京本地时间换算为 UTC</a></li>
 </ol>
 <h3>数据同步</h3>
-<ol class="roadmap-topic-list" start="20">
+<ol class="roadmap-topic-list" start="29">
 <li><a href="roadmap-v2/17-practical.html#merge">MERGE / UPSERT 按订单号更新或插入</a></li>
 </ol>
 <h3>索引实操</h3>
-<ol class="roadmap-topic-list" start="21">
+<ol class="roadmap-topic-list" start="30">
 <li><a href="roadmap-v2/17-practical.html#index-choice">选择索引 先看等值列、范围列和排序</a></li>
 <li><a href="roadmap-v2/17-practical.html#index-create">CREATE INDEX 把多列索引建到查询对象上</a></li>
 <li><a href="roadmap-v2/17-practical.html#index-verify">执行计划 对比加索引前后的实际读数</a></li>

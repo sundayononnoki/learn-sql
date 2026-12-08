@@ -110,9 +110,10 @@
   });
 
   const assetUrl = document.currentScript.src;
-  for (const filename of ['operation-lookup.js', 'example-steps.js']) {
+  for (const filename of ['operation-lookup.js', 'example-steps.js', 'sql-focus.js']) {
     const script = document.createElement('script');
     script.src = new URL(filename, assetUrl);
+    script.async = false;
     document.head.append(script);
   }
 })();

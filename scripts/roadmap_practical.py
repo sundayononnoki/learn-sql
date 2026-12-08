@@ -113,6 +113,63 @@ WHERE label LIKE '%!_10!%' ESCAPE '!';""",
                         query="SELECT 'save_10%' AS label UNION ALL SELECT 'saveX10x';"), output("label", ("save_10%",))),
                 "未转义的 % 匹配任意长度，_ 匹配一个字符。本例用 ! 转义输入里的通配符。")
 
+    yield from result_sets()
+
+    for anchor, operator, title, names in (
+        ("exists-orders", "EXISTS", "EXISTS 找下过单的客户", ("Ana", "Bo", "Chen")),
+        ("missing-orders", "NOT EXISTS", "NOT EXISTS 找没有订单的客户", ("Dina",)),
+    ):
+        yield Topic(anchor, title, "按条件查询与汇总",
+                    f"""SELECT c.name
+FROM @lab.customers AS c
+WHERE {operator} (
+    SELECT 1 FROM @lab.orders AS o WHERE o.customer_id = c.customer_id
+)
+ORDER BY c.customer_id;""",
+                    (source("customers", "customer_id name"), source("orders", "order_id customer_id"),
+                     output("name", *((name,) for name in names))),
+                    "子查询只需判断有无匹配。Ana 有两笔订单，EXISTS 仍只保留一条 Ana 的客户记录。"
+                    if operator == "EXISTS" else "子查询没有匹配时保留客户。Dina 没有订单。"
+                    "如果名单列可能包含 NULL，NOT EXISTS 可直接检查匹配关系，避免 NOT IN 的空值问题。",
+                    links=(("PostgreSQL 子查询表达式", "https://www.postgresql.org/docs/current/functions-subquery.html"),
+                           ("MySQL EXISTS", "https://dev.mysql.com/doc/refman/8.4/en/exists-and-not-exists-subqueries.html")))
+    yield Topic("distinct-count", "COUNT(DISTINCT) 统计有订单的客户数", "按条件查询与汇总",
+                "SELECT COUNT(*) AS orders, COUNT(DISTINCT customer_id) AS customers\nFROM @lab.orders;",
+                (source("orders", "order_id customer_id"), output("orders customers", (4, 3))),
+                "一位客户可能有多笔订单。COUNT(*) 数订单行，COUNT(DISTINCT customer_id) 数不同的非空客户编号。",
+                links=(("SQL Server COUNT", "https://learn.microsoft.com/en-us/sql/t-sql/functions/count-transact-sql"),
+                       ("MySQL 聚合函数", "https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html")))
+    case_count = """SELECT COUNT(*) AS total_orders,
+       COUNT(CASE WHEN status = 'paid' THEN 1 END) AS paid_orders
+FROM @lab.orders;"""
+    yield Topic("conditional-count", "FILTER / CASE 一次统计全部和已付款订单", "按条件查询与汇总",
+                {"postgresql": """SELECT COUNT(*) AS total_orders,
+       COUNT(*) FILTER (WHERE status = 'paid') AS paid_orders
+FROM @lab.orders;""", "sqlserver": case_count, "mysql": case_count},
+                (source("orders", "order_id status"), output("total_orders paid_orders", (4, 3))),
+                "FILTER 只改变当前聚合接收的行。CASE 在状态不符时返回 NULL，COUNT(表达式) 会跳过它。"
+                "同一条查询仍能统计 4 笔订单，其中 3 笔已付款。",
+                links=(("PostgreSQL 聚合表达式", "https://www.postgresql.org/docs/current/sql-expressions.html"),
+                       ("SQL Server COUNT", "https://learn.microsoft.com/en-us/sql/t-sql/functions/count-transact-sql")))
+    yield Topic("latest-per-customer", "ROW_NUMBER 取每位客户的最新订单", "按条件查询与汇总",
+                """WITH ranked AS (
+    SELECT customer_id, order_id, ordered_on,
+           ROW_NUMBER() OVER (
+               PARTITION BY customer_id ORDER BY ordered_on DESC, order_id DESC
+           ) AS rn
+    FROM @lab.orders
+)
+SELECT customer_id, order_id, ordered_on
+FROM ranked WHERE rn = 1 ORDER BY customer_id;""",
+                (source("orders", "order_id customer_id ordered_on"),
+                 output("customer_id order_id ordered_on",
+                        (1, 103, "2025-02-02"), (2, 102, "2025-02-01"), (3, 104, "2025-02-02"))),
+                "窗口在每位客户内单独编号。同日多单时，较大的订单号排在前面。外层再筛 rn = 1，"
+                "没有订单的客户自然没有分组。",
+                links=(("PostgreSQL 窗口查询", "https://www.postgresql.org/docs/current/tutorial-window.html"),
+                       ("SQL Server ROW_NUMBER", "https://learn.microsoft.com/en-us/sql/t-sql/functions/row-number-transact-sql"),
+                       ("MySQL 窗口函数", "https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html")))
+
     yield Topic("where-null", "WHERE IS NULL 查缺失值", "NULL 与空白",
                 "SELECT customer_id, city FROM @lab.customers WHERE city IS NULL;",
                 (cities, output("customer_id city", (3, None))),
@@ -247,6 +304,37 @@ ORDER BY ordered_on, order_id;""",
 
     yield merge_topic(fixtures)
     yield from index_topics(orders)
+
+
+def result_sets():
+    left = "SELECT customer_id FROM @lab.orders WHERE customer_id <= 2"
+    right = "SELECT customer_id FROM @lab.orders WHERE customer_id >= 2"
+    inputs = (
+        before("查询 A", "customer_id", (1,), (1,), (2,), query=left + " ORDER BY customer_id, order_id;"),
+        before("查询 B", "customer_id", (2,), (3,), query=right + " ORDER BY customer_id, order_id;"),
+    )
+    documentation = (("PostgreSQL 集合运算", "https://www.postgresql.org/docs/current/queries-union.html"),
+                     ("MySQL 集合运算", "https://dev.mysql.com/doc/refman/8.0/en/set-operations.html"))
+    for anchor, operator, title, values, explanation in (
+        ("union-all", "UNION ALL", "UNION ALL 合并两批结果并保留重复",
+         (1, 1, 2, 2, 3), "两边总共返回 5 行，重复的客户编号全部保留。"
+         "两边返回列的数量必须相同，对应位置的类型要兼容。整个结果的 ORDER BY 放在最后。"),
+        ("union-distinct", "UNION", "UNION 合并结果并去重",
+         (1, 2, 3), "两边结果按整行去重。本例只选客户编号，所以每个编号只出现一次。"
+         "如果再加订单号，同一客户的不同订单仍是不同的行。"),
+        ("intersect", "INTERSECT", "INTERSECT 取两批结果的交集",
+         (2,), "只有客户 2 同时出现在两边。默认每条相同的结果只保留一行。"),
+        ("except", "EXCEPT", "EXCEPT 找左边独有的结果",
+         (1,), "客户 1 只在左边出现，虽然左边有两行，结果只保留一个 1。交换两边后会得到 3。"),
+    ):
+        sql = f"{left}\n{operator}\n{right}\nORDER BY customer_id;"
+        intersection_or_difference = operator in {"INTERSECT", "EXCEPT"}
+        microsoft = ("SQL Server INTERSECT / EXCEPT", "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-operators-except-and-intersect-transact-sql") if intersection_or_difference else (
+            "SQL Server UNION", "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-operators-union-transact-sql")
+        requirements = {"postgresql": "只读查询。", "sqlserver": "只读查询。", "mysql": "需要 MySQL 8.0.31 或更新版本。"} if intersection_or_difference else "只读查询。"
+        yield Topic(anchor, title, "合并与比较结果集", sql,
+                    (*inputs, output("customer_id", *((value,) for value in values))),
+                    explanation, requirements, documentation + (microsoft,))
 
 
 def merge_topic(fixtures):

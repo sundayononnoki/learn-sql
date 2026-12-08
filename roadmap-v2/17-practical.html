@@ -451,6 +451,747 @@ WHERE label LIKE '%!_10!%' ESCAPE '!';</code></pre></figure>
 
 <p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
 </section>
+<section class="point" id="union-all" data-dialects="postgresql sqlserver mysql">
+<h2>UNION ALL 合并两批结果并保留重复</h2>
+<div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT customer_id FROM sql_notes_lab.orders WHERE customer_id &lt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 A" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 A</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT customer_id FROM sql_notes_lab.orders WHERE customer_id &gt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 B" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 B</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT customer_id FROM sql_notes_lab.orders WHERE customer_id &lt;= 2
+UNION ALL
+SELECT customer_id FROM sql_notes_lab.orders WHERE customer_id &gt;= 2
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT customer_id FROM dbo.orders WHERE customer_id &lt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 A" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 A</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT customer_id FROM dbo.orders WHERE customer_id &gt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 B" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 B</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT customer_id FROM dbo.orders WHERE customer_id &lt;= 2
+UNION ALL
+SELECT customer_id FROM dbo.orders WHERE customer_id &gt;= 2
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT customer_id FROM orders WHERE customer_id &lt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 A" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 A</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT customer_id FROM orders WHERE customer_id &gt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 B" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 B</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT customer_id FROM orders WHERE customer_id &lt;= 2
+UNION ALL
+SELECT customer_id FROM orders WHERE customer_id &gt;= 2
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+</div>
+<p>两边总共返回 5 行，重复的客户编号全部保留。两边返回列的数量必须相同，对应位置的类型要兼容。整个结果的 ORDER BY 放在最后。</p>
+<p class="sources"><a href="https://www.postgresql.org/docs/current/queries-union.html">PostgreSQL 集合运算</a> · <a href="https://dev.mysql.com/doc/refman/8.0/en/set-operations.html">MySQL 集合运算</a> · <a href="https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-operators-union-transact-sql">SQL Server UNION</a></p>
+<p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
+</section>
+<section class="point" id="union-distinct" data-dialects="postgresql sqlserver mysql">
+<h2>UNION 合并结果并去重</h2>
+<div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT customer_id FROM sql_notes_lab.orders WHERE customer_id &lt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 A" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 A</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT customer_id FROM sql_notes_lab.orders WHERE customer_id &gt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 B" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 B</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT customer_id FROM sql_notes_lab.orders WHERE customer_id &lt;= 2
+UNION
+SELECT customer_id FROM sql_notes_lab.orders WHERE customer_id &gt;= 2
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT customer_id FROM dbo.orders WHERE customer_id &lt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 A" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 A</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT customer_id FROM dbo.orders WHERE customer_id &gt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 B" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 B</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT customer_id FROM dbo.orders WHERE customer_id &lt;= 2
+UNION
+SELECT customer_id FROM dbo.orders WHERE customer_id &gt;= 2
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT customer_id FROM orders WHERE customer_id &lt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 A" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 A</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT customer_id FROM orders WHERE customer_id &gt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 B" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 B</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT customer_id FROM orders WHERE customer_id &lt;= 2
+UNION
+SELECT customer_id FROM orders WHERE customer_id &gt;= 2
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+</div>
+<p>两边结果按整行去重。本例只选客户编号，所以每个编号只出现一次。如果再加订单号，同一客户的不同订单仍是不同的行。</p>
+<p class="sources"><a href="https://www.postgresql.org/docs/current/queries-union.html">PostgreSQL 集合运算</a> · <a href="https://dev.mysql.com/doc/refman/8.0/en/set-operations.html">MySQL 集合运算</a> · <a href="https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-operators-union-transact-sql">SQL Server UNION</a></p>
+<p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
+</section>
+<section class="point" id="intersect" data-dialects="postgresql sqlserver mysql">
+<h2>INTERSECT 取两批结果的交集</h2>
+<div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT customer_id FROM sql_notes_lab.orders WHERE customer_id &lt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 A" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 A</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT customer_id FROM sql_notes_lab.orders WHERE customer_id &gt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 B" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 B</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT customer_id FROM sql_notes_lab.orders WHERE customer_id &lt;= 2
+INTERSECT
+SELECT customer_id FROM sql_notes_lab.orders WHERE customer_id &gt;= 2
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>2</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT customer_id FROM dbo.orders WHERE customer_id &lt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 A" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 A</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT customer_id FROM dbo.orders WHERE customer_id &gt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 B" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 B</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT customer_id FROM dbo.orders WHERE customer_id &lt;= 2
+INTERSECT
+SELECT customer_id FROM dbo.orders WHERE customer_id &gt;= 2
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>2</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。需要 MySQL 8.0.31 或更新版本。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT customer_id FROM orders WHERE customer_id &lt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 A" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 A</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT customer_id FROM orders WHERE customer_id &gt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 B" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 B</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT customer_id FROM orders WHERE customer_id &lt;= 2
+INTERSECT
+SELECT customer_id FROM orders WHERE customer_id &gt;= 2
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>2</code></td></tr></tbody>
+</table></div>
+</div>
+<p>只有客户 2 同时出现在两边。默认每条相同的结果只保留一行。</p>
+<p class="sources"><a href="https://www.postgresql.org/docs/current/queries-union.html">PostgreSQL 集合运算</a> · <a href="https://dev.mysql.com/doc/refman/8.0/en/set-operations.html">MySQL 集合运算</a> · <a href="https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-operators-except-and-intersect-transact-sql">SQL Server INTERSECT / EXCEPT</a></p>
+<p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
+</section>
+<section class="point" id="except" data-dialects="postgresql sqlserver mysql">
+<h2>EXCEPT 找左边独有的结果</h2>
+<div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT customer_id FROM sql_notes_lab.orders WHERE customer_id &lt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 A" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 A</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT customer_id FROM sql_notes_lab.orders WHERE customer_id &gt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 B" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 B</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT customer_id FROM sql_notes_lab.orders WHERE customer_id &lt;= 2
+EXCEPT
+SELECT customer_id FROM sql_notes_lab.orders WHERE customer_id &gt;= 2
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT customer_id FROM dbo.orders WHERE customer_id &lt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 A" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 A</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT customer_id FROM dbo.orders WHERE customer_id &gt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 B" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 B</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT customer_id FROM dbo.orders WHERE customer_id &lt;= 2
+EXCEPT
+SELECT customer_id FROM dbo.orders WHERE customer_id &gt;= 2
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。需要 MySQL 8.0.31 或更新版本。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT customer_id FROM orders WHERE customer_id &lt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 A" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 A</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr><tr><td><code>1</code></td></tr><tr><td><code>2</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT customer_id FROM orders WHERE customer_id &gt;= 2 ORDER BY customer_id, order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 查询 B" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 查询 B</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>2</code></td></tr><tr><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT customer_id FROM orders WHERE customer_id &lt;= 2
+EXCEPT
+SELECT customer_id FROM orders WHERE customer_id &gt;= 2
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>1</code></td></tr></tbody>
+</table></div>
+</div>
+<p>客户 1 只在左边出现，虽然左边有两行，结果只保留一个 1。交换两边后会得到 3。</p>
+<p class="sources"><a href="https://www.postgresql.org/docs/current/queries-union.html">PostgreSQL 集合运算</a> · <a href="https://dev.mysql.com/doc/refman/8.0/en/set-operations.html">MySQL 集合运算</a> · <a href="https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-operators-except-and-intersect-transact-sql">SQL Server INTERSECT / EXCEPT</a></p>
+<p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
+</section>
+<section class="point" id="exists-orders" data-dialects="postgresql sqlserver mysql">
+<h2>EXISTS 找下过单的客户</h2>
+<div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT customer_id, name FROM sql_notes_lab.customers
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · customers</caption>
+<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr><tr><td><code>3</code></td><td><code>Chen</code></td></tr><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, customer_id FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT c.name
+FROM sql_notes_lab.customers AS c
+WHERE EXISTS (
+    SELECT 1 FROM sql_notes_lab.orders AS o WHERE o.customer_id = c.customer_id
+)
+ORDER BY c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">name</th></tr></thead><tbody><tr><td><code>Ana</code></td></tr><tr><td><code>Bo</code></td></tr><tr><td><code>Chen</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT customer_id, name FROM dbo.customers
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · customers</caption>
+<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr><tr><td><code>3</code></td><td><code>Chen</code></td></tr><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, customer_id FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT c.name
+FROM dbo.customers AS c
+WHERE EXISTS (
+    SELECT 1 FROM dbo.orders AS o WHERE o.customer_id = c.customer_id
+)
+ORDER BY c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">name</th></tr></thead><tbody><tr><td><code>Ana</code></td></tr><tr><td><code>Bo</code></td></tr><tr><td><code>Chen</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT customer_id, name FROM customers
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · customers</caption>
+<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr><tr><td><code>3</code></td><td><code>Chen</code></td></tr><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, customer_id FROM orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT c.name
+FROM customers AS c
+WHERE EXISTS (
+    SELECT 1 FROM orders AS o WHERE o.customer_id = c.customer_id
+)
+ORDER BY c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">name</th></tr></thead><tbody><tr><td><code>Ana</code></td></tr><tr><td><code>Bo</code></td></tr><tr><td><code>Chen</code></td></tr></tbody>
+</table></div>
+</div>
+<p>子查询只需判断有无匹配。Ana 有两笔订单，EXISTS 仍只保留一条 Ana 的客户记录。</p>
+<p class="sources"><a href="https://www.postgresql.org/docs/current/functions-subquery.html">PostgreSQL 子查询表达式</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/exists-and-not-exists-subqueries.html">MySQL EXISTS</a></p>
+<p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
+</section>
+<section class="point" id="missing-orders" data-dialects="postgresql sqlserver mysql">
+<h2>NOT EXISTS 找没有订单的客户</h2>
+<div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT customer_id, name FROM sql_notes_lab.customers
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · customers</caption>
+<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr><tr><td><code>3</code></td><td><code>Chen</code></td></tr><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, customer_id FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT c.name
+FROM sql_notes_lab.customers AS c
+WHERE NOT EXISTS (
+    SELECT 1 FROM sql_notes_lab.orders AS o WHERE o.customer_id = c.customer_id
+)
+ORDER BY c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">name</th></tr></thead><tbody><tr><td><code>Dina</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT customer_id, name FROM dbo.customers
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · customers</caption>
+<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr><tr><td><code>3</code></td><td><code>Chen</code></td></tr><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, customer_id FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT c.name
+FROM dbo.customers AS c
+WHERE NOT EXISTS (
+    SELECT 1 FROM dbo.orders AS o WHERE o.customer_id = c.customer_id
+)
+ORDER BY c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">name</th></tr></thead><tbody><tr><td><code>Dina</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT customer_id, name FROM customers
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · customers</caption>
+<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr><tr><td><code>3</code></td><td><code>Chen</code></td></tr><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, customer_id FROM orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT c.name
+FROM customers AS c
+WHERE NOT EXISTS (
+    SELECT 1 FROM orders AS o WHERE o.customer_id = c.customer_id
+)
+ORDER BY c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">name</th></tr></thead><tbody><tr><td><code>Dina</code></td></tr></tbody>
+</table></div>
+</div>
+<p>子查询没有匹配时保留客户。Dina 没有订单。如果名单列可能包含 NULL，NOT EXISTS 可直接检查匹配关系，避免 NOT IN 的空值问题。</p>
+<p class="sources"><a href="https://www.postgresql.org/docs/current/functions-subquery.html">PostgreSQL 子查询表达式</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/exists-and-not-exists-subqueries.html">MySQL EXISTS</a></p>
+<p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
+</section>
+<section class="point" id="distinct-count" data-dialects="postgresql sqlserver mysql">
+<h2>COUNT(DISTINCT) 统计有订单的客户数</h2>
+<div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, customer_id FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT COUNT(*) AS orders, COUNT(DISTINCT customer_id) AS customers
+FROM sql_notes_lab.orders;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">orders</th><th scope="col">customers</th></tr></thead><tbody><tr><td><code>4</code></td><td><code>3</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, customer_id FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT COUNT(*) AS orders, COUNT(DISTINCT customer_id) AS customers
+FROM dbo.orders;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">orders</th><th scope="col">customers</th></tr></thead><tbody><tr><td><code>4</code></td><td><code>3</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, customer_id FROM orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT COUNT(*) AS orders, COUNT(DISTINCT customer_id) AS customers
+FROM orders;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">orders</th><th scope="col">customers</th></tr></thead><tbody><tr><td><code>4</code></td><td><code>3</code></td></tr></tbody>
+</table></div>
+</div>
+<p>一位客户可能有多笔订单。COUNT(*) 数订单行，COUNT(DISTINCT customer_id) 数不同的非空客户编号。</p>
+<p class="sources"><a href="https://learn.microsoft.com/en-us/sql/t-sql/functions/count-transact-sql">SQL Server COUNT</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html">MySQL 聚合函数</a></p>
+<p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
+</section>
+<section class="point" id="conditional-count" data-dialects="postgresql sqlserver mysql">
+<h2>FILTER / CASE 一次统计全部和已付款订单</h2>
+<div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, status FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr><tr><td><code>102</code></td><td><code>pending</code></td></tr><tr><td><code>103</code></td><td><code>paid</code></td></tr><tr><td><code>104</code></td><td><code>paid</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT COUNT(*) AS total_orders,
+       COUNT(*) FILTER (WHERE status = 'paid') AS paid_orders
+FROM sql_notes_lab.orders;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">total_orders</th><th scope="col">paid_orders</th></tr></thead><tbody><tr><td><code>4</code></td><td><code>3</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, status FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr><tr><td><code>102</code></td><td><code>pending</code></td></tr><tr><td><code>103</code></td><td><code>paid</code></td></tr><tr><td><code>104</code></td><td><code>paid</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT COUNT(*) AS total_orders,
+       COUNT(CASE WHEN status = 'paid' THEN 1 END) AS paid_orders
+FROM dbo.orders;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">total_orders</th><th scope="col">paid_orders</th></tr></thead><tbody><tr><td><code>4</code></td><td><code>3</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, status FROM orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr><tr><td><code>102</code></td><td><code>pending</code></td></tr><tr><td><code>103</code></td><td><code>paid</code></td></tr><tr><td><code>104</code></td><td><code>paid</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT COUNT(*) AS total_orders,
+       COUNT(CASE WHEN status = 'paid' THEN 1 END) AS paid_orders
+FROM orders;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">total_orders</th><th scope="col">paid_orders</th></tr></thead><tbody><tr><td><code>4</code></td><td><code>3</code></td></tr></tbody>
+</table></div>
+</div>
+<p>FILTER 只改变当前聚合接收的行。CASE 在状态不符时返回 NULL，COUNT(表达式) 会跳过它。同一条查询仍能统计 4 笔订单，其中 3 笔已付款。</p>
+<p class="sources"><a href="https://www.postgresql.org/docs/current/sql-expressions.html">PostgreSQL 聚合表达式</a> · <a href="https://learn.microsoft.com/en-us/sql/t-sql/functions/count-transact-sql">SQL Server COUNT</a></p>
+<p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
+</section>
+<section class="point" id="latest-per-customer" data-dialects="postgresql sqlserver mysql">
+<h2>ROW_NUMBER 取每位客户的最新订单</h2>
+<div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, customer_id, ordered_on FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td><td><code>2025-02-02</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>WITH ranked AS (
+    SELECT customer_id, order_id, ordered_on,
+           ROW_NUMBER() OVER (
+               PARTITION BY customer_id ORDER BY ordered_on DESC, order_id DESC
+           ) AS rn
+    FROM sql_notes_lab.orders
+)
+SELECT customer_id, order_id, ordered_on
+FROM ranked WHERE rn = 1 ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">customer_id</th><th scope="col">order_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>103</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>2</code></td><td><code>102</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>3</code></td><td><code>104</code></td><td><code>2025-02-02</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, customer_id, ordered_on FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td><td><code>2025-02-02</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>WITH ranked AS (
+    SELECT customer_id, order_id, ordered_on,
+           ROW_NUMBER() OVER (
+               PARTITION BY customer_id ORDER BY ordered_on DESC, order_id DESC
+           ) AS rn
+    FROM dbo.orders
+)
+SELECT customer_id, order_id, ordered_on
+FROM ranked WHERE rn = 1 ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">customer_id</th><th scope="col">order_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>103</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>2</code></td><td><code>102</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>3</code></td><td><code>104</code></td><td><code>2025-02-02</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, customer_id, ordered_on FROM orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td><td><code>2025-02-02</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>WITH ranked AS (
+    SELECT customer_id, order_id, ordered_on,
+           ROW_NUMBER() OVER (
+               PARTITION BY customer_id ORDER BY ordered_on DESC, order_id DESC
+           ) AS rn
+    FROM orders
+)
+SELECT customer_id, order_id, ordered_on
+FROM ranked WHERE rn = 1 ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">customer_id</th><th scope="col">order_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>103</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>2</code></td><td><code>102</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>3</code></td><td><code>104</code></td><td><code>2025-02-02</code></td></tr></tbody>
+</table></div>
+</div>
+<p>窗口在每位客户内单独编号。同日多单时，较大的订单号排在前面。外层再筛 rn = 1，没有订单的客户自然没有分组。</p>
+<p class="sources"><a href="https://www.postgresql.org/docs/current/tutorial-window.html">PostgreSQL 窗口查询</a> · <a href="https://learn.microsoft.com/en-us/sql/t-sql/functions/row-number-transact-sql">SQL Server ROW_NUMBER</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html">MySQL 窗口函数</a></p>
+<p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
+</section>
 <section class="point" id="where-null" data-dialects="postgresql sqlserver mysql">
 <h2>WHERE IS NULL 查缺失值</h2>
 <div data-dialects="postgresql">
@@ -1652,7 +2393,20 @@ EXPLAIN ANALYZE SELECT order_id FROM rv2_plan_orders WHERE sample_id = 1;</code>
 <li><a href="#stable-top">ORDER BY 用唯一键稳定取前 N 行</a></li>
 <li><a href="#literal-like">LIKE ESCAPE 按字面查找百分号和下划线</a></li>
 </ol>
-<p><strong>NULL 与空白</strong></p><ol start="7">
+<p><strong>合并与比较结果集</strong></p><ol start="7">
+<li><a href="#union-all">UNION ALL 合并两批结果并保留重复</a></li>
+<li><a href="#union-distinct">UNION 合并结果并去重</a></li>
+<li><a href="#intersect">INTERSECT 取两批结果的交集</a></li>
+<li><a href="#except">EXCEPT 找左边独有的结果</a></li>
+</ol>
+<p><strong>按条件查询与汇总</strong></p><ol start="11">
+<li><a href="#exists-orders">EXISTS 找下过单的客户</a></li>
+<li><a href="#missing-orders">NOT EXISTS 找没有订单的客户</a></li>
+<li><a href="#distinct-count">COUNT(DISTINCT) 统计有订单的客户数</a></li>
+<li><a href="#conditional-count">FILTER / CASE 一次统计全部和已付款订单</a></li>
+<li><a href="#latest-per-customer">ROW_NUMBER 取每位客户的最新订单</a></li>
+</ol>
+<p><strong>NULL 与空白</strong></p><ol start="16">
 <li><a href="#where-null">WHERE IS NULL 查缺失值</a></li>
 <li><a href="#null-safe">NULL 安全比较 让两个缺失值相等</a></li>
 <li><a href="#count-null">COUNT(*) 和 COUNT(列) 区分总行数与非空数</a></li>
@@ -1662,17 +2416,17 @@ EXPLAIN ANALYZE SELECT order_id FROM rv2_plan_orders WHERE sample_id = 1;</code>
 <li><a href="#invisible-space">REPLACE 清理 Tab 和不换行空格</a></li>
 <li><a href="#string-length">字符数、字节数与尾随空格</a></li>
 </ol>
-<p><strong>数值与日期时间</strong></p><ol start="15">
+<p><strong>数值与日期时间</strong></p><ol start="24">
 <li><a href="#numeric-division">CAST 先转小数再相除</a></li>
 <li><a href="#date-range">日期时间 WHERE 用半开区间筛整天或整月</a></li>
 <li><a href="#month-group">按月分组 用月初日期作为分组键</a></li>
 <li><a href="#date-display">日期格式化 在输出时转换为文本</a></li>
 <li><a href="#time-zone">时区转换 将东京本地时间换算为 UTC</a></li>
 </ol>
-<p><strong>数据同步</strong></p><ol start="20">
+<p><strong>数据同步</strong></p><ol start="29">
 <li><a href="#merge">MERGE / UPSERT 按订单号更新或插入</a></li>
 </ol>
-<p><strong>索引实操</strong></p><ol start="21">
+<p><strong>索引实操</strong></p><ol start="30">
 <li><a href="#index-choice">选择索引 先看等值列、范围列和排序</a></li>
 <li><a href="#index-create">CREATE INDEX 把多列索引建到查询对象上</a></li>
 <li><a href="#index-verify">执行计划 对比加索引前后的实际读数</a></li>
