@@ -24,3 +24,5 @@
 原版已包含 `FIRST_VALUE`，新版在窗口函数索引里保留它。新版按路线图保留 97 个子主题入口，另给存储过程、存储函数各一个入口。第 02 与第 04 阶段的写入属于路线图的重复学习节点。
 
 第 17 章实务细节增加两组可从首页搜索的练习。[合并与比较结果集](roadmap-v2/17-practical.html#union-all)用同一对查询对照 `UNION ALL`、`UNION`、`INTERSECT` 和 `EXCEPT`。[按条件查询与汇总](roadmap-v2/17-practical.html#exists-orders)演示按有无订单筛客户、统计不同客户、做条件计数，以及按客户取最新订单。
+
+[LIKE 与正则查询](roadmap-v2/17-practical.html#like)演示模糊匹配、排除匹配和字面匹配，用样本结果对照正则中的位置、字符类、分组、分支、重复次数与转义。

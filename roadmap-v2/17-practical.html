@@ -385,22 +385,229 @@ ORDER BY ordered_on DESC, order_id DESC LIMIT 2;</code></pre></figure>
 
 <p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
 </section>
+<section class="point" id="like" data-dialects="postgresql sqlserver mysql">
+<h2>LIKE 用 % 匹配任意长度</h2>
+<div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT product_id, name FROM sql_notes_lab.products
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · products" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · products</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>SQL Basics</code></td></tr><tr><td><code>2</code></td><td><code>SQL Practice</code></td></tr><tr><td><code>3</code></td><td><code>Notebook</code></td></tr><tr><td><code>4</code></td><td><code>Pen</code></td></tr><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT product_id, name FROM sql_notes_lab.products
+WHERE name LIKE 'SQL%'
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>SQL Basics</code></td></tr><tr><td><code>2</code></td><td><code>SQL Practice</code></td></tr><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT product_id, name FROM dbo.products
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · products" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · products</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>SQL Basics</code></td></tr><tr><td><code>2</code></td><td><code>SQL Practice</code></td></tr><tr><td><code>3</code></td><td><code>Notebook</code></td></tr><tr><td><code>4</code></td><td><code>Pen</code></td></tr><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT product_id, name FROM dbo.products
+WHERE name LIKE 'SQL%'
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>SQL Basics</code></td></tr><tr><td><code>2</code></td><td><code>SQL Practice</code></td></tr><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT product_id, name FROM products
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · products" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · products</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>SQL Basics</code></td></tr><tr><td><code>2</code></td><td><code>SQL Practice</code></td></tr><tr><td><code>3</code></td><td><code>Notebook</code></td></tr><tr><td><code>4</code></td><td><code>Pen</code></td></tr><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT product_id, name FROM products
+WHERE name LIKE 'SQL%'
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>SQL Basics</code></td></tr><tr><td><code>2</code></td><td><code>SQL Practice</code></td></tr><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+</div>
+<p>LIKE 从头到尾匹配整段文本。% 代表零个或多个字符，SQL% 找以 SQL 开头的名称，%book% 找含有 book 的名称。大小写行为取决于数据库和比较规则。</p>
+<p class="sources"><a href="https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE">PostgreSQL LIKE</a> · <a href="https://learn.microsoft.com/en-us/sql/t-sql/language-elements/like-transact-sql">SQL Server LIKE</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/string-comparison-functions.html">MySQL LIKE</a></p>
+<p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
+</section>
+<section class="point" id="like-one" data-dialects="postgresql sqlserver mysql">
+<h2>LIKE 用 _ 匹配恰好一个字符</h2>
+<div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT product_id, name FROM sql_notes_lab.products
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · products" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · products</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>SQL Basics</code></td></tr><tr><td><code>2</code></td><td><code>SQL Practice</code></td></tr><tr><td><code>3</code></td><td><code>Notebook</code></td></tr><tr><td><code>4</code></td><td><code>Pen</code></td></tr><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT product_id, name FROM sql_notes_lab.products
+WHERE name LIKE 'SQL_'
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT product_id, name FROM dbo.products
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · products" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · products</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>SQL Basics</code></td></tr><tr><td><code>2</code></td><td><code>SQL Practice</code></td></tr><tr><td><code>3</code></td><td><code>Notebook</code></td></tr><tr><td><code>4</code></td><td><code>Pen</code></td></tr><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT product_id, name FROM dbo.products
+WHERE name LIKE 'SQL_'
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT product_id, name FROM products
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · products" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · products</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>SQL Basics</code></td></tr><tr><td><code>2</code></td><td><code>SQL Practice</code></td></tr><tr><td><code>3</code></td><td><code>Notebook</code></td></tr><tr><td><code>4</code></td><td><code>Pen</code></td></tr><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT product_id, name FROM products
+WHERE name LIKE 'SQL_'
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+</div>
+<p>_ 恰好匹配一个字符。SQL_ 要求 SQL 后面再有一个字符，所以只保留 SQLX。连续两个下划线要求匹配两个字符。</p>
+<p class="sources"><a href="https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE">PostgreSQL LIKE</a> · <a href="https://learn.microsoft.com/en-us/sql/t-sql/language-elements/like-transact-sql">SQL Server LIKE</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/string-comparison-functions.html">MySQL LIKE</a></p>
+<p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
+</section>
+<section class="point" id="not-like" data-dialects="postgresql sqlserver mysql">
+<h2>NOT LIKE 排除以 SQL 开头的名称</h2>
+<div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT product_id, name FROM sql_notes_lab.products
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · products" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · products</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>SQL Basics</code></td></tr><tr><td><code>2</code></td><td><code>SQL Practice</code></td></tr><tr><td><code>3</code></td><td><code>Notebook</code></td></tr><tr><td><code>4</code></td><td><code>Pen</code></td></tr><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT product_id, name FROM sql_notes_lab.products
+WHERE name NOT LIKE 'SQL%'
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>3</code></td><td><code>Notebook</code></td></tr><tr><td><code>4</code></td><td><code>Pen</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT product_id, name FROM dbo.products
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · products" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · products</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>SQL Basics</code></td></tr><tr><td><code>2</code></td><td><code>SQL Practice</code></td></tr><tr><td><code>3</code></td><td><code>Notebook</code></td></tr><tr><td><code>4</code></td><td><code>Pen</code></td></tr><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT product_id, name FROM dbo.products
+WHERE name NOT LIKE 'SQL%'
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>3</code></td><td><code>Notebook</code></td></tr><tr><td><code>4</code></td><td><code>Pen</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。只读查询。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT product_id, name FROM products
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · products" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · products</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>SQL Basics</code></td></tr><tr><td><code>2</code></td><td><code>SQL Practice</code></td></tr><tr><td><code>3</code></td><td><code>Notebook</code></td></tr><tr><td><code>4</code></td><td><code>Pen</code></td></tr><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT product_id, name FROM products
+WHERE name NOT LIKE 'SQL%'
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>3</code></td><td><code>Notebook</code></td></tr><tr><td><code>4</code></td><td><code>Pen</code></td></tr></tbody>
+</table></div>
+</div>
+<p>NOT LIKE 保留匹配结果为假的行。字段值为 NULL 时结果是未知，WHERE 会把该行滤掉。要同时保留缺失值，可写 WHERE name NOT LIKE &#x27;SQL%&#x27; OR name IS NULL。</p>
+<p class="sources"><a href="https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE">PostgreSQL LIKE</a> · <a href="https://learn.microsoft.com/en-us/sql/t-sql/language-elements/like-transact-sql">SQL Server LIKE</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/string-comparison-functions.html">MySQL LIKE</a></p>
+<p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
+</section>
 <section class="point" id="literal-like" data-dialects="postgresql sqlserver mysql">
 <h2>LIKE ESCAPE 按字面查找百分号和下划线</h2>
 <div data-dialects="postgresql">
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 使用已连接的查询窗口。只读查询。</p>
-<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT 'save_10%' AS label UNION ALL SELECT 'saveX10x';</code></pre></figure>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · samples" tabindex="0">
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'save_10%' AS label
+    UNION ALL SELECT 2, 'saveX10%'
+    UNION ALL SELECT 3, 'save_10x'
+)
+SELECT label FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 匹配样本" tabindex="0">
 <table class="sql-result">
-<caption>执行前 · samples</caption>
-<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>save_10%</code></td></tr><tr><td><code>saveX10x</code></td></tr></tbody>
+<caption>执行前 · 匹配样本</caption>
+<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>save_10%</code></td></tr><tr><td><code>saveX10%</code></td></tr><tr><td><code>save_10x</code></td></tr></tbody>
 </table></div>
 <hr class="sql-step-divider">
-<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT label FROM (
-    SELECT 'save_10%' AS label UNION ALL SELECT 'saveX10x'
-) AS samples
-WHERE label LIKE '%!_10!%' ESCAPE '!';</code></pre></figure>
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'save_10%' AS label
+    UNION ALL SELECT 2, 'saveX10%'
+    UNION ALL SELECT 3, 'save_10x'
+)
+SELECT label FROM samples
+WHERE label LIKE 'save!_10!%' ESCAPE '!'
+ORDER BY sample_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -410,17 +617,26 @@ WHERE label LIKE '%!_10!%' ESCAPE '!';</code></pre></figure>
 <div data-dialects="sqlserver">
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
 <strong>前提</strong> 使用已连接的查询窗口。只读查询。</p>
-<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT 'save_10%' AS label UNION ALL SELECT 'saveX10x';</code></pre></figure>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · samples" tabindex="0">
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'save_10%' AS label
+    UNION ALL SELECT 2, 'saveX10%'
+    UNION ALL SELECT 3, 'save_10x'
+)
+SELECT label FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 匹配样本" tabindex="0">
 <table class="sql-result">
-<caption>执行前 · samples</caption>
-<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>save_10%</code></td></tr><tr><td><code>saveX10x</code></td></tr></tbody>
+<caption>执行前 · 匹配样本</caption>
+<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>save_10%</code></td></tr><tr><td><code>saveX10%</code></td></tr><tr><td><code>save_10x</code></td></tr></tbody>
 </table></div>
 <hr class="sql-step-divider">
-<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT label FROM (
-    SELECT 'save_10%' AS label UNION ALL SELECT 'saveX10x'
-) AS samples
-WHERE label LIKE '%!_10!%' ESCAPE '!';</code></pre></figure>
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'save_10%' AS label
+    UNION ALL SELECT 2, 'saveX10%'
+    UNION ALL SELECT 3, 'save_10x'
+)
+SELECT label FROM samples
+WHERE label LIKE 'save!_10!%' ESCAPE '!'
+ORDER BY sample_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -430,25 +646,415 @@ WHERE label LIKE '%!_10!%' ESCAPE '!';</code></pre></figure>
 <div data-dialects="mysql">
 <p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 使用已连接的查询窗口。只读查询。</p>
-<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT 'save_10%' AS label UNION ALL SELECT 'saveX10x';</code></pre></figure>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · samples" tabindex="0">
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'save_10%' AS label
+    UNION ALL SELECT 2, 'saveX10%'
+    UNION ALL SELECT 3, 'save_10x'
+)
+SELECT label FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 匹配样本" tabindex="0">
 <table class="sql-result">
-<caption>执行前 · samples</caption>
-<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>save_10%</code></td></tr><tr><td><code>saveX10x</code></td></tr></tbody>
+<caption>执行前 · 匹配样本</caption>
+<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>save_10%</code></td></tr><tr><td><code>saveX10%</code></td></tr><tr><td><code>save_10x</code></td></tr></tbody>
 </table></div>
 <hr class="sql-step-divider">
-<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT label FROM (
-    SELECT 'save_10%' AS label UNION ALL SELECT 'saveX10x'
-) AS samples
-WHERE label LIKE '%!_10!%' ESCAPE '!';</code></pre></figure>
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'save_10%' AS label
+    UNION ALL SELECT 2, 'saveX10%'
+    UNION ALL SELECT 3, 'save_10x'
+)
+SELECT label FROM samples
+WHERE label LIKE 'save!_10!%' ESCAPE '!'
+ORDER BY sample_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
 <thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>save_10%</code></td></tr></tbody>
 </table></div>
 </div>
-<p>未转义的 % 匹配任意长度，_ 匹配一个字符。本例用 ! 转义输入里的通配符。</p>
-
+<p>ESCAPE &#x27;!&#x27; 把 ! 指定为转义符。!_ 匹配下划线，!% 匹配百分号，!! 匹配一个感叹号。</p>
+<p class="sources"><a href="https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE">PostgreSQL LIKE</a> · <a href="https://learn.microsoft.com/en-us/sql/t-sql/language-elements/like-transact-sql">SQL Server LIKE</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/string-comparison-functions.html">MySQL LIKE</a></p>
+<p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
+</section>
+<section class="point" id="regex-anchors" data-dialects="postgresql sqlserver mysql">
+<h2>正则 REGEXP_LIKE 用 ^ $ 和 . 限定位置与长度</h2>
+<div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。用区分大小写的 ~ 匹配，~* 忽略大小写。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT product_id, name FROM sql_notes_lab.products
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · products" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · products</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>SQL Basics</code></td></tr><tr><td><code>2</code></td><td><code>SQL Practice</code></td></tr><tr><td><code>3</code></td><td><code>Notebook</code></td></tr><tr><td><code>4</code></td><td><code>Pen</code></td></tr><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT product_id, name FROM sql_notes_lab.products
+WHERE name ~ '^SQL.$'
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。REGEXP_LIKE 需要 SQL Server 2025，数据库兼容级别至少为 170。c 表示区分大小写。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT product_id, name FROM dbo.products
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · products" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · products</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>SQL Basics</code></td></tr><tr><td><code>2</code></td><td><code>SQL Practice</code></td></tr><tr><td><code>3</code></td><td><code>Notebook</code></td></tr><tr><td><code>4</code></td><td><code>Pen</code></td></tr><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT product_id, name FROM dbo.products
+WHERE REGEXP_LIKE(name, '^SQL.$', 'c')
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。用 REGEXP_LIKE 的 c 标志区分大小写。示例使用默认字符串转义规则。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT product_id, name FROM products
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · products" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · products</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>SQL Basics</code></td></tr><tr><td><code>2</code></td><td><code>SQL Practice</code></td></tr><tr><td><code>3</code></td><td><code>Notebook</code></td></tr><tr><td><code>4</code></td><td><code>Pen</code></td></tr><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT product_id, name FROM products
+WHERE REGEXP_LIKE(name, '^SQL.$', 'c')
+ORDER BY product_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>5</code></td><td><code>SQLX</code></td></tr></tbody>
+</table></div>
+</div>
+<p>正则模式 SQL 会在任意位置找这个片段。^ 标记开头，$ 标记结尾，. 匹配一个字符。^SQL.$ 要求以 SQL 开头，后面恰好再有一个字符，所以只保留 SQLX。要匹配以 SQL 开头且后缀长度不限的商品名，LIKE 写 SQL%，正则可写 ^SQL.*。多行文本中，锚点和点号的换行行为要看引擎与标志。</p>
+<p class="sources"><a href="https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP">PostgreSQL 正则语法</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/regular-expressions/overview">SQL Server 正则语法</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/regexp.html">MySQL 正则语法</a></p>
+<p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
+</section>
+<section class="point" id="regex-classes" data-dialects="postgresql sqlserver mysql">
+<h2>正则 [] [^] () 和 | 表示字符类、分组和分支</h2>
+<div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 使用已连接的查询窗口。用区分大小写的 ~ 匹配，~* 忽略大小写。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'AX2' AS label
+    UNION ALL SELECT 2, 'BY7'
+    UNION ALL SELECT 3, 'AXX'
+    UNION ALL SELECT 4, 'AZ2'
+    UNION ALL SELECT 5, 'by7'
+)
+SELECT label FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 匹配样本" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 匹配样本</caption>
+<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>AX2</code></td></tr><tr><td><code>BY7</code></td></tr><tr><td><code>AXX</code></td></tr><tr><td><code>AZ2</code></td></tr><tr><td><code>by7</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'AX2' AS label
+    UNION ALL SELECT 2, 'BY7'
+    UNION ALL SELECT 3, 'AXX'
+    UNION ALL SELECT 4, 'AZ2'
+    UNION ALL SELECT 5, 'by7'
+)
+SELECT label,
+       CASE WHEN label ~ '^(AX|BY)[0-9]$' THEN 1 ELSE 0 END AS digit_suffix,
+       CASE WHEN label ~ '^(AX|BY)[^0-9]$' THEN 1 ELSE 0 END AS non_digit_suffix
+FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">label</th><th scope="col">digit_suffix</th><th scope="col">non_digit_suffix</th></tr></thead><tbody><tr><td><code>AX2</code></td><td><code>1</code></td><td><code>0</code></td></tr><tr><td><code>BY7</code></td><td><code>1</code></td><td><code>0</code></td></tr><tr><td><code>AXX</code></td><td><code>0</code></td><td><code>1</code></td></tr><tr><td><code>AZ2</code></td><td><code>0</code></td><td><code>0</code></td></tr><tr><td><code>by7</code></td><td><code>0</code></td><td><code>0</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 使用已连接的查询窗口。REGEXP_LIKE 需要 SQL Server 2025，数据库兼容级别至少为 170。c 表示区分大小写。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'AX2' AS label
+    UNION ALL SELECT 2, 'BY7'
+    UNION ALL SELECT 3, 'AXX'
+    UNION ALL SELECT 4, 'AZ2'
+    UNION ALL SELECT 5, 'by7'
+)
+SELECT label FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 匹配样本" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 匹配样本</caption>
+<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>AX2</code></td></tr><tr><td><code>BY7</code></td></tr><tr><td><code>AXX</code></td></tr><tr><td><code>AZ2</code></td></tr><tr><td><code>by7</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'AX2' AS label
+    UNION ALL SELECT 2, 'BY7'
+    UNION ALL SELECT 3, 'AXX'
+    UNION ALL SELECT 4, 'AZ2'
+    UNION ALL SELECT 5, 'by7'
+)
+SELECT label,
+       CASE WHEN REGEXP_LIKE(label, '^(AX|BY)[0-9]$', 'c') THEN 1 ELSE 0 END AS digit_suffix,
+       CASE WHEN REGEXP_LIKE(label, '^(AX|BY)[^0-9]$', 'c') THEN 1 ELSE 0 END AS non_digit_suffix
+FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">label</th><th scope="col">digit_suffix</th><th scope="col">non_digit_suffix</th></tr></thead><tbody><tr><td><code>AX2</code></td><td><code>1</code></td><td><code>0</code></td></tr><tr><td><code>BY7</code></td><td><code>1</code></td><td><code>0</code></td></tr><tr><td><code>AXX</code></td><td><code>0</code></td><td><code>1</code></td></tr><tr><td><code>AZ2</code></td><td><code>0</code></td><td><code>0</code></td></tr><tr><td><code>by7</code></td><td><code>0</code></td><td><code>0</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 使用已连接的查询窗口。用 REGEXP_LIKE 的 c 标志区分大小写。示例使用默认字符串转义规则。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'AX2' AS label
+    UNION ALL SELECT 2, 'BY7'
+    UNION ALL SELECT 3, 'AXX'
+    UNION ALL SELECT 4, 'AZ2'
+    UNION ALL SELECT 5, 'by7'
+)
+SELECT label FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 匹配样本" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 匹配样本</caption>
+<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>AX2</code></td></tr><tr><td><code>BY7</code></td></tr><tr><td><code>AXX</code></td></tr><tr><td><code>AZ2</code></td></tr><tr><td><code>by7</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'AX2' AS label
+    UNION ALL SELECT 2, 'BY7'
+    UNION ALL SELECT 3, 'AXX'
+    UNION ALL SELECT 4, 'AZ2'
+    UNION ALL SELECT 5, 'by7'
+)
+SELECT label,
+       CASE WHEN REGEXP_LIKE(label, '^(AX|BY)[0-9]$', 'c') THEN 1 ELSE 0 END AS digit_suffix,
+       CASE WHEN REGEXP_LIKE(label, '^(AX|BY)[^0-9]$', 'c') THEN 1 ELSE 0 END AS non_digit_suffix
+FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">label</th><th scope="col">digit_suffix</th><th scope="col">non_digit_suffix</th></tr></thead><tbody><tr><td><code>AX2</code></td><td><code>1</code></td><td><code>0</code></td></tr><tr><td><code>BY7</code></td><td><code>1</code></td><td><code>0</code></td></tr><tr><td><code>AXX</code></td><td><code>0</code></td><td><code>1</code></td></tr><tr><td><code>AZ2</code></td><td><code>0</code></td><td><code>0</code></td></tr><tr><td><code>by7</code></td><td><code>0</code></td><td><code>0</code></td></tr></tbody>
+</table></div>
+</div>
+<p>[ABC] 匹配集合中的一个字符，[0-9] 匹配一个 ASCII 数字。[^0-9] 中方括号开头的 ^ 表示排除。() 把内容组成一组，| 给出备选，(AX|BY) 匹配 AX 或 BY。\d、\w、\s 分别表示数字、单词字符和空白字符，具体字符范围随引擎变化。</p>
+<p class="sources"><a href="https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP">PostgreSQL 正则语法</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/regular-expressions/overview">SQL Server 正则语法</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/regexp.html">MySQL 正则语法</a></p>
+<p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
+</section>
+<section class="point" id="regex-repeat" data-dialects="postgresql sqlserver mysql">
+<h2>正则 * + ? {n,m} 控制重复次数</h2>
+<div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 使用已连接的查询窗口。用区分大小写的 ~ 匹配，~* 忽略大小写。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'A' AS label
+    UNION ALL SELECT 2, 'A1'
+    UNION ALL SELECT 3, 'A12'
+    UNION ALL SELECT 4, 'A123'
+    UNION ALL SELECT 5, 'A1234'
+)
+SELECT label FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 匹配样本" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 匹配样本</caption>
+<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>A</code></td></tr><tr><td><code>A1</code></td></tr><tr><td><code>A12</code></td></tr><tr><td><code>A123</code></td></tr><tr><td><code>A1234</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'A' AS label
+    UNION ALL SELECT 2, 'A1'
+    UNION ALL SELECT 3, 'A12'
+    UNION ALL SELECT 4, 'A123'
+    UNION ALL SELECT 5, 'A1234'
+)
+SELECT label,
+       CASE WHEN label ~ '^A[0-9]*$' THEN 1 ELSE 0 END AS zero_or_more,
+       CASE WHEN label ~ '^A[0-9]+$' THEN 1 ELSE 0 END AS one_or_more,
+       CASE WHEN label ~ '^A[0-9]?$' THEN 1 ELSE 0 END AS zero_or_one,
+       CASE WHEN label ~ '^A[0-9]{2,3}$' THEN 1 ELSE 0 END AS two_to_three
+FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">label</th><th scope="col">zero_or_more</th><th scope="col">one_or_more</th><th scope="col">zero_or_one</th><th scope="col">two_to_three</th></tr></thead><tbody><tr><td><code>A</code></td><td><code>1</code></td><td><code>0</code></td><td><code>1</code></td><td><code>0</code></td></tr><tr><td><code>A1</code></td><td><code>1</code></td><td><code>1</code></td><td><code>1</code></td><td><code>0</code></td></tr><tr><td><code>A12</code></td><td><code>1</code></td><td><code>1</code></td><td><code>0</code></td><td><code>1</code></td></tr><tr><td><code>A123</code></td><td><code>1</code></td><td><code>1</code></td><td><code>0</code></td><td><code>1</code></td></tr><tr><td><code>A1234</code></td><td><code>1</code></td><td><code>1</code></td><td><code>0</code></td><td><code>0</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 使用已连接的查询窗口。REGEXP_LIKE 需要 SQL Server 2025，数据库兼容级别至少为 170。c 表示区分大小写。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'A' AS label
+    UNION ALL SELECT 2, 'A1'
+    UNION ALL SELECT 3, 'A12'
+    UNION ALL SELECT 4, 'A123'
+    UNION ALL SELECT 5, 'A1234'
+)
+SELECT label FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 匹配样本" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 匹配样本</caption>
+<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>A</code></td></tr><tr><td><code>A1</code></td></tr><tr><td><code>A12</code></td></tr><tr><td><code>A123</code></td></tr><tr><td><code>A1234</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'A' AS label
+    UNION ALL SELECT 2, 'A1'
+    UNION ALL SELECT 3, 'A12'
+    UNION ALL SELECT 4, 'A123'
+    UNION ALL SELECT 5, 'A1234'
+)
+SELECT label,
+       CASE WHEN REGEXP_LIKE(label, '^A[0-9]*$', 'c') THEN 1 ELSE 0 END AS zero_or_more,
+       CASE WHEN REGEXP_LIKE(label, '^A[0-9]+$', 'c') THEN 1 ELSE 0 END AS one_or_more,
+       CASE WHEN REGEXP_LIKE(label, '^A[0-9]?$', 'c') THEN 1 ELSE 0 END AS zero_or_one,
+       CASE WHEN REGEXP_LIKE(label, '^A[0-9]{2,3}$', 'c') THEN 1 ELSE 0 END AS two_to_three
+FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">label</th><th scope="col">zero_or_more</th><th scope="col">one_or_more</th><th scope="col">zero_or_one</th><th scope="col">two_to_three</th></tr></thead><tbody><tr><td><code>A</code></td><td><code>1</code></td><td><code>0</code></td><td><code>1</code></td><td><code>0</code></td></tr><tr><td><code>A1</code></td><td><code>1</code></td><td><code>1</code></td><td><code>1</code></td><td><code>0</code></td></tr><tr><td><code>A12</code></td><td><code>1</code></td><td><code>1</code></td><td><code>0</code></td><td><code>1</code></td></tr><tr><td><code>A123</code></td><td><code>1</code></td><td><code>1</code></td><td><code>0</code></td><td><code>1</code></td></tr><tr><td><code>A1234</code></td><td><code>1</code></td><td><code>1</code></td><td><code>0</code></td><td><code>0</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 使用已连接的查询窗口。用 REGEXP_LIKE 的 c 标志区分大小写。示例使用默认字符串转义规则。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'A' AS label
+    UNION ALL SELECT 2, 'A1'
+    UNION ALL SELECT 3, 'A12'
+    UNION ALL SELECT 4, 'A123'
+    UNION ALL SELECT 5, 'A1234'
+)
+SELECT label FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 匹配样本" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 匹配样本</caption>
+<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>A</code></td></tr><tr><td><code>A1</code></td></tr><tr><td><code>A12</code></td></tr><tr><td><code>A123</code></td></tr><tr><td><code>A1234</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'A' AS label
+    UNION ALL SELECT 2, 'A1'
+    UNION ALL SELECT 3, 'A12'
+    UNION ALL SELECT 4, 'A123'
+    UNION ALL SELECT 5, 'A1234'
+)
+SELECT label,
+       CASE WHEN REGEXP_LIKE(label, '^A[0-9]*$', 'c') THEN 1 ELSE 0 END AS zero_or_more,
+       CASE WHEN REGEXP_LIKE(label, '^A[0-9]+$', 'c') THEN 1 ELSE 0 END AS one_or_more,
+       CASE WHEN REGEXP_LIKE(label, '^A[0-9]?$', 'c') THEN 1 ELSE 0 END AS zero_or_one,
+       CASE WHEN REGEXP_LIKE(label, '^A[0-9]{2,3}$', 'c') THEN 1 ELSE 0 END AS two_to_three
+FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">label</th><th scope="col">zero_or_more</th><th scope="col">one_or_more</th><th scope="col">zero_or_one</th><th scope="col">two_to_three</th></tr></thead><tbody><tr><td><code>A</code></td><td><code>1</code></td><td><code>0</code></td><td><code>1</code></td><td><code>0</code></td></tr><tr><td><code>A1</code></td><td><code>1</code></td><td><code>1</code></td><td><code>1</code></td><td><code>0</code></td></tr><tr><td><code>A12</code></td><td><code>1</code></td><td><code>1</code></td><td><code>0</code></td><td><code>1</code></td></tr><tr><td><code>A123</code></td><td><code>1</code></td><td><code>1</code></td><td><code>0</code></td><td><code>1</code></td></tr><tr><td><code>A1234</code></td><td><code>1</code></td><td><code>1</code></td><td><code>0</code></td><td><code>0</code></td></tr></tbody>
+</table></div>
+</div>
+<p>* 表示零次或更多，+ 表示一次或更多，? 表示零次或一次。{n} 表示恰好 n 次，{n,} 表示至少 n 次，{n,m} 表示 n 到 m 次。量词只作用于紧挨在前面的字符、字符类或分组。</p>
+<p class="sources"><a href="https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP">PostgreSQL 正则语法</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/regular-expressions/overview">SQL Server 正则语法</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/regexp.html">MySQL 正则语法</a></p>
+<p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
+</section>
+<section class="point" id="regex-escape" data-dialects="postgresql sqlserver mysql">
+<h2>正则用 \. 或 [.] 匹配字面点号</h2>
+<div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 使用已连接的查询窗口。用区分大小写的 ~ 匹配，~* 忽略大小写。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'v1.2' AS label
+    UNION ALL SELECT 2, 'v1x2'
+    UNION ALL SELECT 3, 'v12.30'
+)
+SELECT label FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 匹配样本" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 匹配样本</caption>
+<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>v1.2</code></td></tr><tr><td><code>v1x2</code></td></tr><tr><td><code>v12.30</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'v1.2' AS label
+    UNION ALL SELECT 2, 'v1x2'
+    UNION ALL SELECT 3, 'v12.30'
+)
+SELECT label FROM samples
+WHERE label ~ E'^v[0-9]+\\.[0-9]+$'
+ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>v1.2</code></td></tr><tr><td><code>v12.30</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 使用已连接的查询窗口。REGEXP_LIKE 需要 SQL Server 2025，数据库兼容级别至少为 170。c 表示区分大小写。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'v1.2' AS label
+    UNION ALL SELECT 2, 'v1x2'
+    UNION ALL SELECT 3, 'v12.30'
+)
+SELECT label FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 匹配样本" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 匹配样本</caption>
+<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>v1.2</code></td></tr><tr><td><code>v1x2</code></td></tr><tr><td><code>v12.30</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'v1.2' AS label
+    UNION ALL SELECT 2, 'v1x2'
+    UNION ALL SELECT 3, 'v12.30'
+)
+SELECT label FROM samples
+WHERE REGEXP_LIKE(label, '^v[0-9]+\.[0-9]+$', 'c')
+ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>v1.2</code></td></tr><tr><td><code>v12.30</code></td></tr></tbody>
+</table></div>
+</div>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 使用已连接的查询窗口。用 REGEXP_LIKE 的 c 标志区分大小写。示例使用默认字符串转义规则。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'v1.2' AS label
+    UNION ALL SELECT 2, 'v1x2'
+    UNION ALL SELECT 3, 'v12.30'
+)
+SELECT label FROM samples ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · 匹配样本" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · 匹配样本</caption>
+<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>v1.2</code></td></tr><tr><td><code>v1x2</code></td></tr><tr><td><code>v12.30</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>WITH samples AS (
+    SELECT 1 AS sample_id, 'v1.2' AS label
+    UNION ALL SELECT 2, 'v1x2'
+    UNION ALL SELECT 3, 'v12.30'
+)
+SELECT label FROM samples
+WHERE REGEXP_LIKE(label, '^v[0-9]+\\.[0-9]+$', 'c')
+ORDER BY sample_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<table class="sql-result">
+<caption>预期结果</caption>
+<thead><tr><th scope="col">label</th></tr></thead><tbody><tr><td><code>v1.2</code></td></tr><tr><td><code>v12.30</code></td></tr></tbody>
+</table></div>
+</div>
+<p>在正则里，\. 表示普通点号。[.] 也匹配字面点号，改用它就无需处理 SQL 字符串的反斜杠。MySQL 默认写两个反斜杠来传入一个，开启 NO_BACKSLASH_ESCAPES 时写一个。PostgreSQL 示例使用 E 字符串，SQL Server 示例直接写一个反斜杠。</p>
+<p class="sources"><a href="https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP">PostgreSQL 正则语法</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/regular-expressions/overview">SQL Server 正则语法</a> · <a href="https://dev.mysql.com/doc/refman/8.4/en/regexp.html">MySQL 正则语法</a></p>
 <p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
 </section>
 <section class="point" id="union-all" data-dialects="postgresql sqlserver mysql">
@@ -2391,22 +2997,31 @@ EXPLAIN ANALYZE SELECT order_id FROM rv2_plan_orders WHERE sample_id = 1;</code>
 <li><a href="#logic-order">AND / OR 用括号明确筛选范围</a></li>
 <li><a href="#left-join-filter">LEFT JOIN 在 ON 里限制右表</a></li>
 <li><a href="#stable-top">ORDER BY 用唯一键稳定取前 N 行</a></li>
-<li><a href="#literal-like">LIKE ESCAPE 按字面查找百分号和下划线</a></li>
 </ol>
-<p><strong>合并与比较结果集</strong></p><ol start="7">
+<p><strong>LIKE 与正则查询</strong></p><ol start="6">
+<li><a href="#like">LIKE 用 % 匹配任意长度</a></li>
+<li><a href="#like-one">LIKE 用 _ 匹配恰好一个字符</a></li>
+<li><a href="#not-like">NOT LIKE 排除以 SQL 开头的名称</a></li>
+<li><a href="#literal-like">LIKE ESCAPE 按字面查找百分号和下划线</a></li>
+<li><a href="#regex-anchors">正则 REGEXP_LIKE 用 ^ $ 和 . 限定位置与长度</a></li>
+<li><a href="#regex-classes">正则 [] [^] () 和 | 表示字符类、分组和分支</a></li>
+<li><a href="#regex-repeat">正则 * + ? {n,m} 控制重复次数</a></li>
+<li><a href="#regex-escape">正则用 \. 或 [.] 匹配字面点号</a></li>
+</ol>
+<p><strong>合并与比较结果集</strong></p><ol start="14">
 <li><a href="#union-all">UNION ALL 合并两批结果并保留重复</a></li>
 <li><a href="#union-distinct">UNION 合并结果并去重</a></li>
 <li><a href="#intersect">INTERSECT 取两批结果的交集</a></li>
 <li><a href="#except">EXCEPT 找左边独有的结果</a></li>
 </ol>
-<p><strong>按条件查询与汇总</strong></p><ol start="11">
+<p><strong>按条件查询与汇总</strong></p><ol start="18">
 <li><a href="#exists-orders">EXISTS 找下过单的客户</a></li>
 <li><a href="#missing-orders">NOT EXISTS 找没有订单的客户</a></li>
 <li><a href="#distinct-count">COUNT(DISTINCT) 统计有订单的客户数</a></li>
 <li><a href="#conditional-count">FILTER / CASE 一次统计全部和已付款订单</a></li>
 <li><a href="#latest-per-customer">ROW_NUMBER 取每位客户的最新订单</a></li>
 </ol>
-<p><strong>NULL 与空白</strong></p><ol start="16">
+<p><strong>NULL 与空白</strong></p><ol start="23">
 <li><a href="#where-null">WHERE IS NULL 查缺失值</a></li>
 <li><a href="#null-safe">NULL 安全比较 让两个缺失值相等</a></li>
 <li><a href="#count-null">COUNT(*) 和 COUNT(列) 区分总行数与非空数</a></li>
@@ -2416,17 +3031,17 @@ EXPLAIN ANALYZE SELECT order_id FROM rv2_plan_orders WHERE sample_id = 1;</code>
 <li><a href="#invisible-space">REPLACE 清理 Tab 和不换行空格</a></li>
 <li><a href="#string-length">字符数、字节数与尾随空格</a></li>
 </ol>
-<p><strong>数值与日期时间</strong></p><ol start="24">
+<p><strong>数值与日期时间</strong></p><ol start="31">
 <li><a href="#numeric-division">CAST 先转小数再相除</a></li>
 <li><a href="#date-range">日期时间 WHERE 用半开区间筛整天或整月</a></li>
 <li><a href="#month-group">按月分组 用月初日期作为分组键</a></li>
 <li><a href="#date-display">日期格式化 在输出时转换为文本</a></li>
 <li><a href="#time-zone">时区转换 将东京本地时间换算为 UTC</a></li>
 </ol>
-<p><strong>数据同步</strong></p><ol start="29">
+<p><strong>数据同步</strong></p><ol start="36">
 <li><a href="#merge">MERGE / UPSERT 按订单号更新或插入</a></li>
 </ol>
-<p><strong>索引实操</strong></p><ol start="30">
+<p><strong>索引实操</strong></p><ol start="37">
 <li><a href="#index-choice">选择索引 先看等值列、范围列和排序</a></li>
 <li><a href="#index-create">CREATE INDEX 把多列索引建到查询对象上</a></li>
 <li><a href="#index-verify">执行计划 对比加索引前后的实际读数</a></li>

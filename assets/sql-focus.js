@@ -50,8 +50,10 @@
     ['AS|WHERE|@subquery', 'alias-filter'],
     ['WHERE', 'quick-filter'],
     ['<>|!=|IS NULL|IS NOT NULL|IS DISTINCT FROM|<=>', 'dial-where-null'],
+    ['LIKE|@like', 'like like-one'],
+    ['NOT LIKE|@like', 'not-like'],
     ['LIKE|ILIKE|LOWER|COLLATE|ESCAPE|@like', 'dial-like dial-case-like literal-like'],
-    ['REGEXP_LIKE|REGEXP|RLIKE|~|~*|!~|!~*|@regex', 'dial-regex'],
+    ['REGEXP_LIKE|REGEXP|RLIKE|~|~*|!~|!~*|@regex', 'dial-regex regex-anchors regex-classes regex-repeat regex-escape'],
     ['CONCAT|CONCAT_WS|@concat-op', 'dial-computed'],
     ['CREATE DATABASE|CREATE SCHEMA', 'quick-create-database'],
     ['DATABASE|DB_NAME|current_database|current_schema|SCHEMA_NAME', 'quick-current-database'],
@@ -344,6 +346,24 @@
     return tokens;
   }
 
+  function isRegexFunctionPattern(tokens, index) {
+    let depth = 0;
+    let argument = 0;
+    for (let i = index - 1; i >= 0; i--) {
+      const token = tokens[i].key;
+      if (token === ')') depth++;
+      else if (token === '(') {
+        if (depth === 0) {
+          return argument === 1 &&
+            /^REGEXP_(?:LIKE|COUNT|INSTR|SUBSTR|REPLACE|MATCHES|SPLIT_TO_TABLE)$/u.test(tokens[i - 1]?.key);
+        }
+        depth--;
+      } else if (depth === 0 && token === ',') argument++;
+      else if (depth === 0 && token === ';') return false;
+    }
+    return false;
+  }
+
   function specialRanges(term, tokens, index) {
     const token = tokens[index];
     const before = tokens[index - 1];
@@ -362,10 +382,12 @@
     if (token.type !== 'literal') return [];
     const matchOperator = before?.key === '(' ? tokens[index - 2]?.key : before?.key;
     const wildcard = term === '@like' && /^(?:LIKE|ILIKE|PATINDEX)$/u.test(matchOperator);
-    const regexp = term === '@regex' && /^(?:REGEXP|RLIKE|~|~\*|!~|!~\*)$/u.test(matchOperator);
+    const regexp = term === '@regex' &&
+      (/^(?:REGEXP|RLIKE|~|~\*|!~|!~\*)$/u.test(matchOperator) || isRegexFunctionPattern(tokens, index));
     if (!wildcard && !regexp) return [];
-    return Array.from(token.value.matchAll(wildcard ? /[%_]/gu : /[\[\]{}()^$.*+?|\\]/gu),
-      match => ({ start: token.start + match.index, end: token.start + match.index + 1 }));
+    const metacharacters = wildcard ? /[%_]/gu : /\\+[^\r\n]|\[[^\]\r\n]+\]|\{\d+(?:,\d*)?\}|[()^$.*+?|]/gu;
+    return Array.from(token.value.matchAll(metacharacters),
+      match => ({ start: token.start + match.index, end: token.start + match.index + match[0].length }));
   }
 
   function compileTerms(terms) {

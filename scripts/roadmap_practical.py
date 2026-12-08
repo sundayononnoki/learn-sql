@@ -104,14 +104,7 @@ ORDER BY c.customer_id;""",
                 },
                 (order_dates, output("order_id ordered_on", (104, "2025-02-02"), (103, "2025-02-02"))),
                 "两笔订单同一天时，唯一的 order_id 决定谁先显示。分页也应明确全部排序键。")
-    yield Topic("literal-like", "LIKE ESCAPE 按字面查找百分号和下划线", "查询写法",
-                """SELECT label FROM (
-    SELECT 'save_10%' AS label UNION ALL SELECT 'saveX10x'
-) AS samples
-WHERE label LIKE '%!_10!%' ESCAPE '!';""",
-                (before("samples", "label", ("save_10%",), ("saveX10x",),
-                        query="SELECT 'save_10%' AS label UNION ALL SELECT 'saveX10x';"), output("label", ("save_10%",))),
-                "未转义的 % 匹配任意长度，_ 匹配一个字符。本例用 ! 转义输入里的通配符。")
+    yield from pattern_matching(source("products", "product_id name"))
 
     yield from result_sets()
 
@@ -304,6 +297,126 @@ ORDER BY ordered_on, order_id;""",
 
     yield merge_topic(fixtures)
     yield from index_topics(orders)
+
+
+def pattern_samples(*labels):
+    values = "\n    UNION ALL ".join(
+        f"SELECT {i} AS sample_id, '{label}' AS label" if i == 1 else f"SELECT {i}, '{label}'"
+        for i, label in enumerate(labels, 1)
+    )
+    cte = f"WITH samples AS (\n    {values}\n)\n"
+    preview = cte + "SELECT label FROM samples ORDER BY sample_id;"
+    return cte, before("匹配样本", "label", *((label,) for label in labels), query=preview)
+
+
+def regex_query(template, *patterns, column="label"):
+    def predicate(mode, pattern):
+        if mode == "sqlserver":
+            return f"REGEXP_LIKE({column}, '{pattern}', 'c')"
+        escaped = pattern.replace("\\", "\\\\")
+        if mode == "mysql":
+            return f"REGEXP_LIKE({column}, '{escaped}', 'c')"
+        prefix = "E" if "\\" in pattern else ""
+        return f"{column} ~ {prefix}'{escaped}'"
+
+    return {mode: template.format(*(predicate(mode, pattern) for pattern in patterns))
+            for mode in ("postgresql", "mysql", "sqlserver")}
+
+
+def pattern_matching(products):
+    group = "LIKE 与正则查询"
+    like_links = (
+        ("PostgreSQL LIKE", "https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE"),
+        ("SQL Server LIKE", "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/like-transact-sql"),
+        ("MySQL LIKE", "https://dev.mysql.com/doc/refman/8.4/en/string-comparison-functions.html"),
+    )
+    regex_links = (
+        ("PostgreSQL 正则语法", "https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP"),
+        ("SQL Server 正则语法", "https://learn.microsoft.com/en-us/sql/relational-databases/regular-expressions/overview"),
+        ("MySQL 正则语法", "https://dev.mysql.com/doc/refman/8.4/en/regexp.html"),
+    )
+    regex_requirements = {
+        "postgresql": "用区分大小写的 ~ 匹配，~* 忽略大小写。",
+        "mysql": "用 REGEXP_LIKE 的 c 标志区分大小写。示例使用默认字符串转义规则。",
+        "sqlserver": "REGEXP_LIKE 需要 SQL Server 2025，数据库兼容级别至少为 170。c 表示区分大小写。",
+    }
+    yield Topic("like", "LIKE 用 % 匹配任意长度", group,
+                """SELECT product_id, name FROM @lab.products
+WHERE name LIKE 'SQL%'
+ORDER BY product_id;""",
+                (products, output("product_id name", (1, "SQL Basics"), (2, "SQL Practice"), (5, "SQLX"))),
+                "LIKE 从头到尾匹配整段文本。% 代表零个或多个字符，SQL% 找以 SQL 开头的名称，"
+                "%book% 找含有 book 的名称。大小写行为取决于数据库和比较规则。",
+                links=like_links)
+    yield Topic("like-one", "LIKE 用 _ 匹配恰好一个字符", group,
+                """SELECT product_id, name FROM @lab.products
+WHERE name LIKE 'SQL_'
+ORDER BY product_id;""",
+                (products, output("product_id name", (5, "SQLX"))),
+                "_ 恰好匹配一个字符。SQL_ 要求 SQL 后面再有一个字符，所以只保留 SQLX。"
+                "连续两个下划线要求匹配两个字符。",
+                links=like_links)
+    yield Topic("not-like", "NOT LIKE 排除以 SQL 开头的名称", group,
+                """SELECT product_id, name FROM @lab.products
+WHERE name NOT LIKE 'SQL%'
+ORDER BY product_id;""",
+                (products, output("product_id name", (3, "Notebook"), (4, "Pen"))),
+                "NOT LIKE 保留匹配结果为假的行。字段值为 NULL 时结果是未知，WHERE 会把该行滤掉。"
+                "要同时保留缺失值，可写 WHERE name NOT LIKE 'SQL%' OR name IS NULL。",
+                links=like_links)
+    cte, samples = pattern_samples("save_10%", "saveX10%", "save_10x")
+    yield Topic("literal-like", "LIKE ESCAPE 按字面查找百分号和下划线", group,
+                cte + "SELECT label FROM samples\nWHERE label LIKE 'save!_10!%' ESCAPE '!'\nORDER BY sample_id;",
+                (samples, output("label", ("save_10%",))),
+                "ESCAPE '!' 把 ! 指定为转义符。!_ 匹配下划线，!% 匹配百分号，!! 匹配一个感叹号。",
+                links=like_links)
+
+    yield Topic("regex-anchors", "正则 REGEXP_LIKE 用 ^ $ 和 . 限定位置与长度", group,
+                regex_query("""SELECT product_id, name FROM @lab.products
+WHERE {0}
+ORDER BY product_id;""", "^SQL.$", column="name"),
+                (products, output("product_id name", (5, "SQLX"))),
+                "正则模式 SQL 会在任意位置找这个片段。^ 标记开头，$ 标记结尾，. 匹配一个字符。"
+                "^SQL.$ 要求以 SQL 开头，后面恰好再有一个字符，所以只保留 SQLX。"
+                "要匹配以 SQL 开头且后缀长度不限的商品名，LIKE 写 SQL%，正则可写 ^SQL.*。"
+                "多行文本中，锚点和点号的换行行为要看引擎与标志。",
+                regex_requirements, regex_links)
+    cte, samples = pattern_samples("AX2", "BY7", "AXX", "AZ2", "by7")
+    yield Topic("regex-classes", "正则 [] [^] () 和 | 表示字符类、分组和分支", group,
+                regex_query(cte + """SELECT label,
+       CASE WHEN {0} THEN 1 ELSE 0 END AS digit_suffix,
+       CASE WHEN {1} THEN 1 ELSE 0 END AS non_digit_suffix
+FROM samples ORDER BY sample_id;""", "^(AX|BY)[0-9]$", "^(AX|BY)[^0-9]$"),
+                (samples, output("label digit_suffix non_digit_suffix",
+                                 ("AX2", 1, 0), ("BY7", 1, 0), ("AXX", 0, 1), ("AZ2", 0, 0), ("by7", 0, 0))),
+                r"[ABC] 匹配集合中的一个字符，[0-9] 匹配一个 ASCII 数字。[^0-9] 中方括号开头的 ^ 表示排除。"
+                r"() 把内容组成一组，| 给出备选，(AX|BY) 匹配 AX 或 BY。"
+                r"\d、\w、\s 分别表示数字、单词字符和空白字符，具体字符范围随引擎变化。",
+                regex_requirements, regex_links)
+    cte, samples = pattern_samples("A", "A1", "A12", "A123", "A1234")
+    yield Topic("regex-repeat", "正则 * + ? {n,m} 控制重复次数", group,
+                regex_query(cte + """SELECT label,
+       CASE WHEN {0} THEN 1 ELSE 0 END AS zero_or_more,
+       CASE WHEN {1} THEN 1 ELSE 0 END AS one_or_more,
+       CASE WHEN {2} THEN 1 ELSE 0 END AS zero_or_one,
+       CASE WHEN {3} THEN 1 ELSE 0 END AS two_to_three
+FROM samples ORDER BY sample_id;""", "^A[0-9]*$", "^A[0-9]+$", "^A[0-9]?$", "^A[0-9]{2,3}$"),
+                (samples, output("label zero_or_more one_or_more zero_or_one two_to_three",
+                                 ("A", 1, 0, 1, 0), ("A1", 1, 1, 1, 0), ("A12", 1, 1, 0, 1),
+                                 ("A123", 1, 1, 0, 1), ("A1234", 1, 1, 0, 0))),
+                "* 表示零次或更多，+ 表示一次或更多，? 表示零次或一次。{n} 表示恰好 n 次，"
+                "{n,} 表示至少 n 次，{n,m} 表示 n 到 m 次。量词只作用于紧挨在前面的字符、字符类或分组。",
+                regex_requirements, regex_links)
+    cte, samples = pattern_samples("v1.2", "v1x2", "v12.30")
+    yield Topic("regex-escape", r"正则用 \. 或 [.] 匹配字面点号", group,
+                regex_query(cte + """SELECT label FROM samples
+WHERE {0}
+ORDER BY sample_id;""", r"^v[0-9]+\.[0-9]+$"),
+                (samples, output("label", ("v1.2",), ("v12.30",))),
+                r"在正则里，\. 表示普通点号。[.] 也匹配字面点号，改用它就无需处理 SQL 字符串的反斜杠。"
+                r"MySQL 默认写两个反斜杠来传入一个，开启 NO_BACKSLASH_ESCAPES 时写一个。"
+                r"PostgreSQL 示例使用 E 字符串，SQL Server 示例直接写一个反斜杠。",
+                regex_requirements, regex_links)
 
 
 def result_sets():
