@@ -230,7 +230,7 @@ html:has(#operation-dialog[open]) { overflow: hidden; }
 .chapter-list a:hover { text-decoration: underline; }
 .chapter-list li:last-child a { border: 0; }
 .chapter-list span { display: inline-block; width: 2.5rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.roadmap-directory .roadmap-stage + .roadmap-stage { margin-top: .95rem; }
+.roadmap-home { max-width: 50rem; }
 .roadmap-stage h2 {
   margin-bottom: .55rem;
   padding-bottom: .55rem;

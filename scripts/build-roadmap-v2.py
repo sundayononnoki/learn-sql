@@ -596,9 +596,11 @@ def page(title, main, pager="", *, homepage=False):
         '<a href="../v1.html">v1 旧版</a></nav>',
         header, count=1, flags=re.S,
     )
+    main_class = "wrap roadmap-v2"
     if homepage:
         header = header.replace('="../', '="')
-    return f"{header}<main class=\"wrap roadmap-v2\">\n{main}\n{pager}\n</main>\n</body>\n</html>\n"
+        main_class += " roadmap-home"
+    return f"{header}<main class=\"{main_class}\">\n{main}\n{pager}\n</main>\n</body>\n</html>\n"
 
 
 def stage_file(i):
@@ -716,8 +718,9 @@ def main():
     toc.append(stage_directory(len(chapters), PRACTICAL_NAME, topics))
     intro = '''<h1>SQL 路线速查</h1>
 <p class="lead">16 个学习阶段和第 17 章实务补足。先选数据库，再点击知识点查看可运行 SQL 和结果。</p>'''
-    columns = ["<div>\n" + "\n".join(column) + "\n</div>" for column in (toc[:8], toc[8:])]
-    contents = '<nav class="grid roadmap-directory" aria-label="章节目录">\n' + "\n".join(columns) + "\n</nav>"
+    contents = f'''<nav class="roadmap-directory" aria-label="章节目录">
+{chr(10).join(toc)}
+</nav>'''
     primary = '<p class="sources">路线依据 <a href="https://roadmap.sh/sql">roadmap.sh SQL 路线图</a></p>'
     (ROOT / "index.html").write_text(
         page("章节目录", "\n".join((intro, contents, primary)), homepage=True), encoding="utf-8",
