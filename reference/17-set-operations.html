@@ -30,7 +30,7 @@ SELECT product_id FROM products WHERE price &lt;= 20
 ORDER BY product_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, category, price FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">category</th><th scope="col">price</th></tr></thead>
 <tbody>
@@ -63,7 +63,7 @@ ORDER BY product_id;</code></pre></figure>
 ORDER BY product_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, category, price FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">category</th><th scope="col">price</th></tr></thead>
 <tbody>
@@ -103,7 +103,7 @@ SELECT product_id, &#x27;cheap&#x27; FROM products WHERE price &lt;= 20
 ORDER BY product_id, origin;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, category, price FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">category</th><th scope="col">price</th></tr></thead>
 <tbody>
@@ -151,14 +151,14 @@ UNION ALL
 SELECT name FROM products WHERE product_id = 1 ORDER BY label;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 相关行" tabindex="0" data-preview-sql="SELECT name FROM customers WHERE customer_id = 1 ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 相关行</caption>
 <thead><tr><th scope="col">name</th></tr></thead>
 <tbody>
 <tr><td><code>Ana</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="products · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 相关行" tabindex="0" data-preview-sql="SELECT name FROM products WHERE product_id = 1 ORDER BY product_id;">
 <table class="sql-result"><caption>products · 相关行</caption>
 <thead><tr><th scope="col">name</th></tr></thead>
 <tbody>
@@ -187,7 +187,7 @@ UNION ALL
 ORDER BY id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, category, price FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">category</th><th scope="col">price</th></tr></thead>
 <tbody>
@@ -218,7 +218,7 @@ ORDER BY id;</code></pre></figure>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>UNION 去重，UNION ALL 保留重复。INTERSECT 取交集，EXCEPT 取左输入的差集。最后的 ORDER BY 对合并后的结果排序。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0" data-preview-sql="SELECT product_id, name, category, price, listed_on FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 执行前练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th><th scope="col">category</th><th scope="col">price</th><th scope="col">listed_on</th></tr></thead>
 <tbody>
@@ -229,7 +229,7 @@ ORDER BY id;</code></pre></figure>
 <tr><td class="sql-number"><code>5</code></td><td><code>SQLX</code></td><td><code>book</code></td><td class="sql-number"><code>30.00</code></td><td><code>2025-03-01</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 执行前练习数据" tabindex="0" data-preview-sql="SELECT order_id, product_id, qty, unit_price FROM order_items ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 执行前练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th><th scope="col">unit_price</th></tr></thead>
 <tbody>
@@ -329,7 +329,7 @@ INTERSECT
 SELECT product_id FROM products WHERE price &lt;= 20;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, category, price FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">category</th><th scope="col">price</th></tr></thead>
 <tbody>

@@ -331,9 +331,12 @@ fieldset label { cursor: pointer; }
   font-size: .86rem;
   font-weight: 680;
 }
-.roadmap-v2 .sql-input-grid caption { color: var(--muted); background: #f3f6f1; }
-.roadmap-v2 .sql-input-tables { gap: 0 .7rem; }
-.roadmap-v2 .sql-input-tables .sql-grid-viewport { min-width: 0; }
+.sql-input-grid caption, .input-grids .sql-result caption { color: var(--muted); background: #f3f6f1; }
+.sql-step-divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1.1rem 0;
+}
 .sql-caption-line {
   display: block;
   contain: inline-size;

@@ -22,12 +22,12 @@
 <section class="point" id="primary-key" data-dialects="postgresql sqlserver mysql">
 <h2>PRIMARY KEY 唯一标识行</h2>
 <div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。使用可创建临时表的新连接。</p>
 <figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE rv2_primary_key (id INT PRIMARY KEY);
 INSERT INTO rv2_primary_key VALUES (1);
 SELECT id FROM rv2_primary_key;
 DROP TABLE rv2_primary_key;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。使用可创建临时表的新连接。</p>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -35,12 +35,12 @@ DROP TABLE rv2_primary_key;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。使用可创建临时表的新连接。</p>
 <figure><figcaption>SQL · SQL Server</figcaption><pre><code>CREATE TABLE #rv2_primary_key (id INT PRIMARY KEY);
 INSERT INTO #rv2_primary_key VALUES (1);
 SELECT id FROM #rv2_primary_key;
 DROP TABLE #rv2_primary_key;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。使用可创建临时表的新连接。</p>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -48,12 +48,12 @@ DROP TABLE #rv2_primary_key;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。使用可创建临时表的新连接。</p>
 <figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE rv2_primary_key (id INT PRIMARY KEY);
 INSERT INTO rv2_primary_key VALUES (1);
 SELECT id FROM rv2_primary_key;
 DROP TEMPORARY TABLE rv2_primary_key;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。使用可创建临时表的新连接。</p>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -114,19 +114,23 @@ INSERT INTO #path_primary_key VALUES (1), (1);</code></pre></figure>
 <section class="point" id="foreign-key" data-dialects="postgresql sqlserver mysql">
 <h2>FOREIGN KEY 要求订单存在</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE TABLE sql_notes_lab.rv2_order_ref (
-  order_id INT NOT NULL, FOREIGN KEY (order_id) REFERENCES sql_notes_lab.orders(order_id)
-);
-INSERT INTO sql_notes_lab.rv2_order_ref (order_id) VALUES (101);
-SELECT order_id FROM sql_notes_lab.rv2_order_ref;
-DROP TABLE sql_notes_lab.rv2_order_ref;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。在专用练习库使用未占用的表名。账号需能创建和删除该表，并有 orders 的 REFERENCES 权限。确认 CREATE 成功后再执行其余语句。</p>
+
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>CREATE TABLE sql_notes_lab.rv2_order_ref (
+  order_id INT NOT NULL, FOREIGN KEY (order_id) REFERENCES sql_notes_lab.orders(order_id)
+);
+INSERT INTO sql_notes_lab.rv2_order_ref (order_id) VALUES (101);
+SELECT order_id FROM sql_notes_lab.rv2_order_ref;
+DROP TABLE sql_notes_lab.rv2_order_ref;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -134,19 +138,23 @@ DROP TABLE sql_notes_lab.rv2_order_ref;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>CREATE TABLE dbo.rv2_order_ref (
-  order_id INT NOT NULL, FOREIGN KEY (order_id) REFERENCES dbo.orders(order_id)
-);
-INSERT INTO dbo.rv2_order_ref (order_id) VALUES (101);
-SELECT order_id FROM dbo.rv2_order_ref;
-DROP TABLE dbo.rv2_order_ref;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。在专用练习库使用未占用的表名。账号需能创建和删除该表，并有 orders 的 REFERENCES 权限。确认 CREATE 成功后再执行其余语句。</p>
+
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>CREATE TABLE dbo.rv2_order_ref (
+  order_id INT NOT NULL, FOREIGN KEY (order_id) REFERENCES dbo.orders(order_id)
+);
+INSERT INTO dbo.rv2_order_ref (order_id) VALUES (101);
+SELECT order_id FROM dbo.rv2_order_ref;
+DROP TABLE dbo.rv2_order_ref;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -154,19 +162,23 @@ DROP TABLE dbo.rv2_order_ref;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE TABLE rv2_order_ref (
-  order_id INT NOT NULL, FOREIGN KEY (order_id) REFERENCES orders(order_id)
-) ENGINE=InnoDB;
-INSERT INTO rv2_order_ref (order_id) VALUES (101);
-SELECT order_id FROM rv2_order_ref;
-DROP TABLE rv2_order_ref;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。在专用练习库使用未占用的表名。账号需能创建和删除该表，并有 orders 的 REFERENCES 权限。确认 CREATE 成功后再执行其余语句。</p>
+
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id FROM orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>CREATE TABLE rv2_order_ref (
+  order_id INT NOT NULL, FOREIGN KEY (order_id) REFERENCES orders(order_id)
+) ENGINE=InnoDB;
+INSERT INTO rv2_order_ref (order_id) VALUES (101);
+SELECT order_id FROM rv2_order_ref;
+DROP TABLE rv2_order_ref;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -176,16 +188,19 @@ DROP TABLE rv2_order_ref;</code></pre></figure>
 <details><summary>进阶 · 观察约束拒绝非法行</summary>
 
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>BEGIN;
-INSERT INTO sql_notes_lab.order_items (order_id, product_id, qty, unit_price) VALUES (999, 1, 1, 20);
-ROLLBACK;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。确认订单 999 不存在。最后的插入有意违反外键。客户端遇错暂停时，请从同一窗口单独执行末尾回滚。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>BEGIN;
+INSERT INTO sql_notes_lab.order_items (order_id, product_id, qty, unit_price) VALUES (999, 1, 1, 20);
+ROLLBACK;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期错误" tabindex="0">
 <table class="sql-result">
 <caption>预期错误</caption>
@@ -196,16 +211,19 @@ ROLLBACK;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>START TRANSACTION;
-INSERT INTO order_items (order_id, product_id, qty, unit_price) VALUES (999, 1, 1, 20);
-ROLLBACK;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。确认订单 999 不存在。最后的插入有意违反外键。客户端遇错暂停时，请从同一窗口单独执行末尾回滚。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id FROM orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>START TRANSACTION;
+INSERT INTO order_items (order_id, product_id, qty, unit_price) VALUES (999, 1, 1, 20);
+ROLLBACK;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期错误" tabindex="0">
 <table class="sql-result">
 <caption>预期错误</caption>
@@ -216,16 +234,19 @@ ROLLBACK;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>BEGIN TRANSACTION;
-INSERT INTO dbo.order_items (order_id, product_id, qty, unit_price) VALUES (999, 1, 1, 20);
-ROLLBACK TRANSACTION;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。确认订单 999 不存在。最后的插入有意违反外键。客户端遇错暂停时，请从同一窗口单独执行末尾回滚。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>BEGIN TRANSACTION;
+INSERT INTO dbo.order_items (order_id, product_id, qty, unit_price) VALUES (999, 1, 1, 20);
+ROLLBACK TRANSACTION;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期错误" tabindex="0">
 <table class="sql-result">
 <caption>预期错误</caption>
@@ -245,12 +266,12 @@ ROLLBACK TRANSACTION;</code></pre></figure>
 <section class="point" id="unique" data-dialects="postgresql sqlserver mysql">
 <h2>UNIQUE 防止重复值</h2>
 <div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。使用可创建临时表的新连接。</p>
 <figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE rv2_unique (id INT UNIQUE);
 INSERT INTO rv2_unique VALUES (1);
 SELECT id FROM rv2_unique;
 DROP TABLE rv2_unique;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。使用可创建临时表的新连接。</p>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -258,12 +279,12 @@ DROP TABLE rv2_unique;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。使用可创建临时表的新连接。</p>
 <figure><figcaption>SQL · SQL Server</figcaption><pre><code>CREATE TABLE #rv2_unique (id INT UNIQUE);
 INSERT INTO #rv2_unique VALUES (1);
 SELECT id FROM #rv2_unique;
 DROP TABLE #rv2_unique;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。使用可创建临时表的新连接。</p>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -271,12 +292,12 @@ DROP TABLE #rv2_unique;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。使用可创建临时表的新连接。</p>
 <figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE rv2_unique (id INT UNIQUE);
 INSERT INTO rv2_unique VALUES (1);
 SELECT id FROM rv2_unique;
 DROP TEMPORARY TABLE rv2_unique;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。使用可创建临时表的新连接。</p>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -337,12 +358,12 @@ INSERT INTO #path_unique VALUES (1), (1);</code></pre></figure>
 <section class="point" id="not-null" data-dialects="postgresql sqlserver mysql">
 <h2>NOT NULL 要求列有值</h2>
 <div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。使用可创建临时表的新连接。</p>
 <figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE rv2_not_null (id INT NOT NULL);
 INSERT INTO rv2_not_null VALUES (1);
 SELECT id FROM rv2_not_null;
 DROP TABLE rv2_not_null;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。使用可创建临时表的新连接。</p>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -350,12 +371,12 @@ DROP TABLE rv2_not_null;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。使用可创建临时表的新连接。</p>
 <figure><figcaption>SQL · SQL Server</figcaption><pre><code>CREATE TABLE #rv2_not_null (id INT NOT NULL);
 INSERT INTO #rv2_not_null VALUES (1);
 SELECT id FROM #rv2_not_null;
 DROP TABLE #rv2_not_null;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。使用可创建临时表的新连接。</p>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -363,12 +384,12 @@ DROP TABLE #rv2_not_null;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。使用可创建临时表的新连接。</p>
 <figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE rv2_not_null (id INT NOT NULL);
 INSERT INTO rv2_not_null VALUES (1);
 SELECT id FROM rv2_not_null;
 DROP TEMPORARY TABLE rv2_not_null;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。使用可创建临时表的新连接。</p>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -429,12 +450,12 @@ INSERT INTO #path_not_null VALUES (NULL);</code></pre></figure>
 <section class="point" id="check" data-dialects="postgresql sqlserver mysql">
 <h2>CHECK 校验数量范围</h2>
 <div data-dialects="postgresql">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。使用可创建临时表的新连接。</p>
 <figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE rv2_check (id INT CHECK (id &gt; 0));
 INSERT INTO rv2_check VALUES (1);
 SELECT id FROM rv2_check;
 DROP TABLE rv2_check;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。使用可创建临时表的新连接。</p>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -442,12 +463,12 @@ DROP TABLE rv2_check;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。使用可创建临时表的新连接。</p>
 <figure><figcaption>SQL · SQL Server</figcaption><pre><code>CREATE TABLE #rv2_check (id INT CHECK (id &gt; 0));
 INSERT INTO #rv2_check VALUES (1);
 SELECT id FROM #rv2_check;
 DROP TABLE #rv2_check;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。使用可创建临时表的新连接。</p>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -455,12 +476,12 @@ DROP TABLE #rv2_check;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。使用可创建临时表的新连接。</p>
 <figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE rv2_check (id INT CHECK (id &gt; 0));
 INSERT INTO rv2_check VALUES (1);
 SELECT id FROM rv2_check;
 DROP TEMPORARY TABLE rv2_check;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。使用可创建临时表的新连接。</p>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>

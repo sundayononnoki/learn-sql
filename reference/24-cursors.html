@@ -95,7 +95,7 @@ CALL ch24_collect();
 SELECT * FROM ch24_result ORDER BY order_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0" data-preview-sql="SELECT order_id, qty FROM order_items WHERE (order_id = 101 AND product_id = 1) OR (order_id = 101 AND product_id = 4) OR (order_id = 102 AND product_id = 2) ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 相关行</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">qty</th></tr></thead>
 <tbody>
@@ -123,7 +123,7 @@ SELECT * FROM ch24_result ORDER BY order_id;</code></pre></figure>
 <figure><figcaption>SQL · MySQL</figcaption><pre><code data-kind="sql">SELECT COALESCE(SUM(qty), 0) AS total FROM order_items WHERE order_id = 101;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0" data-preview-sql="SELECT order_id, qty FROM order_items WHERE (order_id = 101 AND product_id = 1) OR (order_id = 101 AND product_id = 4) ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 相关行</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">qty</th></tr></thead>
 <tbody>
@@ -150,7 +150,7 @@ SELECT * FROM ch24_result ORDER BY order_id;</code></pre></figure>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>游标按行取查询结果。PostgreSQL 的 SQL 游标默认使用 WITHOUT HOLD，应在同一事务内打开和读取。SQL Server 的 FETCH NEXT 可把一行写入变量，循环时读完检查 @@FETCH_STATUS。集合查询通常更简洁。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0" data-preview-sql="SELECT product_id, name, category, price, listed_on FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 执行前练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th><th scope="col">category</th><th scope="col">price</th><th scope="col">listed_on</th></tr></thead>
 <tbody>

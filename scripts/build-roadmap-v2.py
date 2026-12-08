@@ -1,4 +1,4 @@
-"""Generate the 16-stage HTML reference edition from the roadmap and existing examples."""
+"""Generate the HTML reference edition from the roadmap and existing examples."""
 
 import csv
 from html import escape, unescape
@@ -6,7 +6,7 @@ from itertools import groupby
 from pathlib import Path
 import re
 
-from roadmap_practical import practical_topics
+from roadmap_practical import fixture_query, practical_topics
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,8 +60,6 @@ FIXTURE_PROJECTIONS = (
     ("lead lag row-number first-value", "orders", "order_id customer_id ordered_on", {"customer_id": "1"}),
     ("join inner-join efficient-join", "orders", "order_id customer_id", {"order_id": "102"}),
     ("join inner-join efficient-join", "customers", "customer_id name", {}),
-    ("left-join right-join", "orders", "order_id customer_id", {}),
-    ("left-join right-join", "customers", "customer_id name", {"customer_id": "4"}),
     ("cross-join", "customers", "customer_id name", {"customer_id": ("1", "2")}),
     ("cross-join", "products", "product_id name", {"product_id": "4"}),
     ("column correlated", "orders", "order_id customer_id status", {}),
@@ -108,8 +106,8 @@ def legacy_points():
     return sections, labels
 
 
-def figure(sql, engine):
-    return f'<figure><figcaption>SQL · {engine}</figcaption><pre><code>{escape(sql, quote=False)}</code></pre></figure>'
+def figure(sql, engine, label="SQL"):
+    return f'<figure><figcaption>{label} · {engine}</figcaption><pre><code>{escape(sql, quote=False)}</code></pre></figure>'
 
 
 def result(sql, columns, rows, label="预期结果"):
@@ -134,24 +132,41 @@ def result(sql, columns, rows, label="预期结果"):
 </table></div>'''
 
 
-def variant(mode, sql, tables, extra="", *, uses_lab=True):
-    engine, _, database, setup = ENGINES[mode]
+def table_preview(engine, query, grid):
+    return (figure(query, engine, "执行前查询") + "\n" if query else "") + grid
+
+
+def example_steps(engine, sql, tables, *, setup="", previews=(), more=()):
+    parts = []
+    if setup:
+        parts.append(figure(setup, engine, "准备"))
+    if previews:
+        parts.extend(table_preview(engine, query, grid) for query, grid in previews)
+        parts.append('<hr class="sql-step-divider">')
+    parts.append(figure(sql, engine, "执行" if previews else "SQL"))
+    parts.extend(tables)
+    parts.extend(more)
+    return "\n".join(parts)
+
+
+def variant(mode, sql, tables, extra="", *, uses_lab=True, setup="", previews=(), more=()):
+    engine, _, database, setup_anchor = ENGINES[mode]
     positions = {
         "postgresql": "PostgreSQL 查询窗口或 psql 提示符", "mysql": "MySQL 查询窗口或 mysql 提示符",
-        "sqlserver": "SSMS 查询窗口或 sqlcmd 提示符，GO 分隔批次" if "\nGO\n" in sql else "SQL Server 查询窗口",
+        "sqlserver": "SSMS 查询窗口或 sqlcmd 提示符，GO 分隔批次"
+        if any(line.strip() == "GO" for line in (setup + "\n" + sql).splitlines()) else "SQL Server 查询窗口",
     }
-    setup_note = (f'已<a href="../lessons/0001-first-query.html{setup}">导入订单练习数据</a>'
+    setup_note = (f'已<a href="../lessons/0001-first-query.html{setup_anchor}">导入订单练习数据</a>'
                   f'并连接到 <code>{database}</code>。') if uses_lab else "使用已连接的查询窗口。"
     return f'''<div data-dialects="{mode}">
-{figure(sql, engine)}
 <p class="sql-input-note"><strong>执行位置</strong> {positions[mode]}<br>
 <strong>前提</strong> {setup_note}{extra}</p>
-{chr(10).join(tables)}
+{example_steps(engine, sql, tables, setup=setup, previews=previews, more=more)}
 </div>'''
 
 
 def writes(key):
-    for mode, (_, schema, _, _) in ENGINES.items():
+    for mode, (engine, schema, _, _) in ENGINES.items():
         table = f"{schema}order_items"
         if key == "insert":
             target, before, after = "order_id = 102 AND product_id = 4", [], [(102, 4, 1)]
@@ -167,14 +182,14 @@ def writes(key):
         query = f"SELECT order_id, product_id, qty\nFROM {table} WHERE {target};"
         begin = {"postgresql": "BEGIN;", "mysql": "START TRANSACTION;", "sqlserver": "BEGIN TRANSACTION;"}[mode]
         rollback = "ROLLBACK TRANSACTION;" if mode == "sqlserver" else "ROLLBACK;"
-        sql = "\n".join((begin, query, change, query, rollback, query))
         columns = ("order_id", "product_id", "qty")
-        tables = [
-            result(None, columns, before, "执行前 · order_items（目标记录）"),
-            result(query, columns, after, "预期结果 · 操作后"),
-            result(query, columns, before, "预期结果 · 回滚后"),
-        ]
-        yield variant(mode, sql, tables, f"使用没有打开事务的新连接。需要 SELECT 和 {key.upper()} 权限。第一条查询结果与表格一致时，再执行修改及后续验证。")
+        previews = [(query, result(None, columns, before, "预期结果 · 操作前"))]
+        yield variant(mode, f"{change}\n{query}", [result("", columns, after, "预期结果 · 操作后")],
+                      f"在同一新连接按顺序运行。需要 SELECT 和 {key.upper()} 权限。核对前置结果后再修改，最后回滚。",
+                      setup=begin, previews=previews, more=(
+                          figure(f"{rollback}\n{query}", engine, "回滚并复查"),
+                          result("", columns, before, "预期结果 · 回滚后"),
+                      ))
 
 
 def basic_write(key):
@@ -192,11 +207,14 @@ def basic_write(key):
             "delete": f"DELETE FROM {table} WHERE order_id = 101;",
             "update": f"UPDATE {table} SET status = 'pending' WHERE order_id = 101;",
         }
+        before = [] if key == "insert" else [(101, "paid")]
         rows = {"insert": [(101, "paid")], "delete": [], "update": [(101, "pending")]}[key]
         query = f"SELECT order_id, status FROM {table};"
-        extra = "在有临时表权限的新连接中运行。第一步从订单表建立临时表，关闭连接后可重新练习。"
-        yield variant(mode, "\n".join((setup, changes[key], query)),
-                      [result(query, ("order_id", "status"), rows)], extra)
+        columns = ("order_id", "status")
+        extra = "在有临时表权限的新连接中依次执行。关闭连接后可重新练习。"
+        yield variant(mode, f"{changes[key]}\n{query}",
+                      [result("", columns, rows, f"预期结果 · {key.upper()} 后")], extra, setup=setup,
+                      previews=[(query, result(None, columns, before, f"预期结果 · {key.upper()} 前"))])
     yield f'<p>本例只写入当前会话的临时表。<a href="04-dml.html#{key}">第 04 阶段</a>展示在订单明细上修改并回滚。</p>'
 
 
@@ -208,10 +226,9 @@ def compare_nosql():
         else:
             fn = "jsonb_build_object" if mode == "postgresql" else "JSON_OBJECT"
             after = f"SELECT {fn}('order_id', order_id, 'status', status) AS order_document\nFROM {schema}orders WHERE order_id = 101;"
-        yield variant(mode, f"{before}\n{after}", [
-            result(None, ("order_id", "status"), [(101, "paid")], "执行前 · orders（订单 101）"),
-            result(after, ("order_document",), [('{"order_id":101,"status":"paid"}',)], "预期结果 · 文档字段"),
-        ])
+        yield variant(mode, after, [
+            result("", ("order_document",), [('{"order_id":101,"status":"paid"}',)], "预期结果 · 文档字段"),
+        ], previews=[(before, result(None, ("order_id", "status"), [(101, "paid")], "查询结果 · 订单 101"))])
     yield '<p>关系表把值放在固定字段中。文档模型把相关字段组织在一个对象里，可包含数组或嵌套对象。第二条 SQL 展示同一笔订单的文档投影，键的顺序和空格可因方言而异。</p>'
 
 
@@ -231,6 +248,57 @@ def cross_join():
                "WHERE c.customer_id IN (1, 2) AND p.product_id = 4 ORDER BY c.customer_id;")
         yield variant(mode, sql, [result(sql, ("name", "product"), [("Ana", "Pen"), ("Bo", "Pen")])])
     yield '<p>两名客户分别和同一件商品配对，得到 2 × 1 = 2 行。</p>'
+
+
+def preview_rows(schema, table, columns, fixtures, selected=None):
+    selected = selected or {}
+    query = fixture_query(table, columns, selected).replace("@lab.", schema)
+    rows = [tuple(row[column] for column in columns) for row in fixtures[table]
+            if all(row[column] in (values if isinstance(values, tuple) else (values,))
+                   for column, values in selected.items())]
+    label = f"执行前 · {table}" + ("（相关行）" if selected else "")
+    return query, result(None, columns, rows, label)
+
+
+def outer_join(key, fixtures):
+    join = key.split("-")[0].upper() + " JOIN"
+    original = ("customers", "orders") if key == "left-join" else ("orders", "customers")
+    columns = {"customers": ("customer_id", "name"), "orders": ("order_id", "customer_id")}
+    names = {row["customer_id"]: row["name"] for row in fixtures["customers"]}
+    orders = fixtures["orders"]
+    matched_ids = {row["customer_id"] for row in orders}
+    matched = [(names[row["customer_id"]], row["order_id"]) for row in orders]
+    without_orders = [(name, None) for customer_id, name in names.items() if customer_id not in matched_ids]
+    for mode, (engine, schema, _, _) in ENGINES.items():
+        def query(left, right, where=""):
+            tables = {"customers": f"{schema}customers AS c", "orders": f"{schema}orders AS o"}
+            return (f"SELECT c.name, o.order_id\nFROM {tables[left]}\n{join} {tables[right]}\n"
+                    f"    ON c.customer_id = o.customer_id\n{where}"
+                    "ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;")
+
+        previews = [preview_rows(schema, table, columns[table], fixtures) for table in original]
+        swapped = tuple(reversed(original))
+        yield variant(mode, query(*original),
+                      [result("", ("name", "order_id"), matched + without_orders,
+                              "预期结果 · 保留 customers 的行")],
+                      previews=previews, more=(
+                          '<hr class="sql-step-divider">',
+                          f'<h3>交换表顺序，仍用 {join}</h3>',
+                          figure(query(*swapped), engine, "执行"),
+                          result("", ("name", "order_id"), matched, "预期结果 · 保留 orders 的行"),
+                          '<details><summary>交换后继续只查 Dina</summary>',
+                          figure(query(*swapped, where="WHERE c.customer_id = 4\n"), engine, "执行"),
+                          result("", ("name", "order_id"), [], "预期结果 · 没有符合条件的订单"),
+                          '</details>',
+                      ))
+    side = "左" if key == "left-join" else "右"
+    other = "orders RIGHT JOIN customers" if side == "左" else "customers LEFT JOIN orders"
+    yield (f"<p>{join} 在联结时保留{side}表的行。保留 customers 时，没有订单的 Dina 也在结果里，"
+           "订单号为 NULL，共 5 行。交换两张表后保留 orders，四条订单都有客户，因此只返回 4 行。"
+           "如果两条查询都加上 <code>WHERE c.customer_id = 4</code>，第一条返回 <code>Dina | NULL</code>，"
+           "交换表后的查询返回 0 行。</p>")
+    yield (f"<p>交换表的顺序，再同时换联结方向，就会保留同一张表。原写法等价于 <code>{other}</code>。"
+           '<a href="17-practical.html#left-join-filter">继续看 ON 和 WHERE 如何影响保留的行</a>。</p>')
 
 
 def split_variants(section):
@@ -323,7 +391,7 @@ def pivot(source):
         ], "需要读取订单表。")
         advanced.append(variant(mode, unpivot_sql, [
             result(unpivot_sql, ("status", "order_count"), [("paid", 3), ("pending", 1)], "预期结果 · 列转行"),
-        ], "先运行上方行转列示例，确认两列的计数。"))
+        ], previews=[(pivot_sql, result(None, ("paid", "pending"), [(3, 1)], "列转行前 · 聚合结果"))]))
     yield '<p>先把每种状态的计数放成一列。SQL Server 用 PIVOT，PostgreSQL 和 MySQL 可用条件聚合得到同样的两列。</p>'
     yield '<details><summary>进阶 · 把两列还原成两行</summary>\n' + "\n".join(advanced) + "</details>"
 
@@ -346,11 +414,11 @@ def index_catalog():
             "sqlserver": "DROP INDEX path_ix ON #path_index;",
             "mysql": "DROP INDEX path_ix ON path_index;",
         }[mode]
-        yield variant(mode, f"{query}\n{drop}\n{query}", [
-            result(query, columns, rows, label + " · 删除前"),
-            result(query, columns, [], label + " · 删除后"),
+        yield variant(mode, f"{drop}\n{query}", [
+            result("", columns, [], label + " · 删除后"),
         ],
-                      "接着在上方创建临时表和索引的同一连接执行。")
+                      "接着在上方创建临时表和索引的同一连接执行。",
+                      previews=[(query, result(None, columns, rows, label + " · 删除前"))])
     yield "</details>"
 
 
@@ -423,65 +491,56 @@ def practice_rows():
     return tables
 
 
-def input_grids(key, stage, mode, block, fixtures):
-    if key == "pivot" and "预期结果 · 列转行" in block:
-        counts = tuple(sum(row["status"] == status for row in fixtures["orders"]) for status in ("paid", "pending"))
-        return [result(None, ("paid", "pending"), [counts], "列转行前 · 聚合结果")]
+def input_previews(key, mode, block, fixtures):
     if key == "indexes" and "删除前" in block:
         return []
-    if key in {"insert", "delete", "update"} and stage == "syntax":
-        temp = ("#" if mode == "sqlserver" else "") + f"rv2_basic_{key}"
-        columns = ("order_id", "status")
-        rows = [] if key == "insert" else [
-            tuple(row[column] for column in columns) for row in fixtures["orders"] if row["order_id"] == "101"
-        ]
-        return [result(None, columns, rows, f"{key.upper()} 前 · {temp}")]
     if key == "full-join":
         return [
-            result(None, ("id",), [(1,)], "执行前 · a（派生表）"),
-            result(None, ("id",), [(2,)], "执行前 · b（派生表）"),
+            ("SELECT 1 AS id;", result(None, ("id",), [(1,)], "执行前 · a（派生表）")),
+            ("SELECT 2 AS id;", result(None, ("id",), [(2,)], "执行前 · b（派生表）")),
         ]
-    temp_inputs = {
-        "alter-table": ("ALTER TABLE 前 · path_alter", ("order_id",), []),
-        "truncate-table": ("TRUNCATE TABLE 前 · path_truncate", ("id",), [(1,)]),
-        "drop-table": ("DROP TABLE 前 · path_drop", ("id",), []),
-        "commit": ("写入前 · path_commit", ("id",), []),
-        "view-change": ("修改定义前 · path_view_change", ("order_id", "status"), None),
-        "view-drop": ("DROP VIEW 前 · path_view_drop", ("order_id", "status"), None),
+    schema = ENGINES[mode][1]
+    return [preview_rows(schema, table, fields.split(), fixtures, selected)
+            for keys, table, fields, selected in FIXTURE_PROJECTIONS if key in keys.split()]
+
+
+def object_preview(key, mode, sql, fixtures):
+    """Separate preparation from the statement that changes the object."""
+    definitions = {
+        "alter-table": ("path_alter", ("order_id",), [], r"ALTER TABLE"),
+        "truncate-table": ("path_truncate", ("id",), [(1,)], r"TRUNCATE TABLE"),
+        "drop-table": ("path_drop", ("id",), [], r"DROP (?:TEMPORARY )?TABLE"),
+        "commit": ("path_commit", ("id",), [], r"INSERT INTO"),
+        "view-change": ("path_view_change", ("order_id", "status"), None, r"CREATE OR REPLACE TEMP VIEW|ALTER VIEW"),
+        "view-drop": ("path_view_drop", ("order_id", "status"), None, r"DROP VIEW"),
     }
-    if key in temp_inputs:
-        label, columns, rows = temp_inputs[key]
-        if rows is None:
-            rows = [tuple(row[column] for column in columns)
-                    for row in fixtures["orders"] if row["status"] == "pending"]
-        if mode == "sqlserver" and key in {"alter-table", "truncate-table", "drop-table", "commit"}:
-            label = label.replace(" · path_", " · #path_")
-        return [result(None, columns, rows, label)]
-
-    inputs = []
-    for keys, table, fields, selected in FIXTURE_PROJECTIONS:
-        if key not in keys.split():
-            continue
-        columns = fields.split()
-        rows = [tuple(row[column] for column in columns) for row in fixtures[table]
-                if all(row[column] in (values if isinstance(values, tuple) else (values,))
-                       for column, values in selected.items())]
-        label = f"执行前 · {table}" + ("（相关行）" if selected else "")
-        inputs.append(result(None, columns, rows, label))
-    return inputs
+    if key not in definitions:
+        return "", sql, []
+    table, columns, rows, action = definitions[key]
+    split = re.search(rf"(?m)^(?:{action})\b", sql).start()
+    if rows is None:
+        if mode == "sqlserver":
+            table = "dbo." + table
+        rows = [tuple(row[column] for column in columns)
+                for row in fixtures["orders"] if row["status"] == "pending"]
+    elif mode == "sqlserver":
+        table = "#" + table
+    query = f"SELECT {', '.join(columns)} FROM {table};"
+    return sql[:split].rstrip(), sql[split:], [(query, result(None, columns, rows, f"执行前 · {table}"))]
 
 
-def compare_tables(body, key, stage, fixtures):
-    """Put the relevant input rows above the existing output tables."""
+def compare_tables(body, key, fixtures):
+    """Place each input query and result before the demonstrated statement."""
     blocks = []
     for mode, block in split_variants(body):
-        inputs = input_grids(key, stage, mode, block, fixtures)
-        if inputs:
-            first_grid = block.index('<div class="sql-grid-viewport"')
-            data = "\n".join(inputs)
-            if len(inputs) > 1:
-                data = f'<div class="grid sql-input-tables">\n{data}\n</div>'
-            block = block[:first_grid] + data + "\n" + block[first_grid:]
+        figure_match = SQL.search(block)
+        setup, action, previews = object_preview(key, mode, unescape(figure_match[1]), fixtures)
+        previews = previews or input_previews(key, mode, block, fixtures)
+        if previews:
+            first_grid = block.index('<div class="sql-grid-viewport"', figure_match.end())
+            before = block[figure_match.end():first_grid].strip()
+            steps = example_steps(ENGINES[mode][0], action, (), setup=setup, previews=previews)
+            block = block[:figure_match.start()] + before + "\n" + steps + "\n" + block[first_grid:]
         if key == "grant-revoke":
             block = block.replace('aria-label="预期结果"', 'aria-label="预期结果 · 授权后"')
             block = block.replace('>预期结果</span>', '>预期结果 · 授权后</span>')
@@ -502,6 +561,8 @@ def card(key, label, purpose, sections, stage, fixtures):
         body = "\n".join(basic_write(key) if stage == "syntax" else writes(key))
     elif key == "nosql":
         body = "\n".join(compare_nosql())
+    elif key in {"left-join", "right-join"}:
+        body = "\n".join(outer_join(key, fixtures))
     elif key == "window":
         body = "\n".join(window_intro())
     elif key == "cross-join":
@@ -515,7 +576,8 @@ def card(key, label, purpose, sections, stage, fixtures):
     else:
         source = sections["inner-join" if key == "join" else key]
         body = enrich(without_heading(source), key)
-    body = compare_tables(body, key, stage, fixtures)
+    if key not in {"insert", "update", "delete", "nosql", "left-join", "right-join"}:
+        body = compare_tables(body, key, fixtures)
     if not re.search(r"</div>\s*<p>", body):
         body += f"\n<p>{escape(purpose)}</p>"
     return f'''<section class="point" id="{key}" data-dialects="postgresql sqlserver mysql">
@@ -576,8 +638,18 @@ def practical_card(topic):
         sql = topic.sql[mode] if isinstance(topic.sql, dict) else topic.sql
         tables = topic.tables[mode] if isinstance(topic.tables, dict) else topic.tables
         extra = topic.requirements[mode] if isinstance(topic.requirements, dict) else topic.requirements
-        grids = [result(None if table.before else "", table.columns, table.rows, table.title) for table in tables]
-        variants.append(variant(mode, sql.replace("@lab.", schema), grids, escape(extra), uses_lab="@lab." in sql))
+        setup = topic.preparation[mode] if topic.preparation else ""
+        previews = []
+        grids = []
+        for table in tables:
+            if table.before:
+                query = table.query[mode] if isinstance(table.query, dict) else table.query
+                previews.append((query.replace("@lab.", schema), result(None, table.columns, table.rows, table.title)))
+            else:
+                grids.append(result("", table.columns, table.rows, table.title))
+        variants.append(variant(mode, sql.replace("@lab.", schema), grids, escape(extra),
+                                uses_lab="@lab." in setup + sql, setup=setup.replace("@lab.", schema),
+                                previews=previews))
     links = " · ".join(f'<a href="{escape(href)}">{escape(label)}</a>' for label, href in topic.links)
     references = f'<p class="sources">{links}</p>' if links else ""
     return f'''<section class="point" id="{topic.anchor}" data-dialects="postgresql sqlserver mysql">

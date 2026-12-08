@@ -158,7 +158,7 @@ SELECT order_id FROM orders
 WHERE ordered_on &gt;= &#x27;2025-02-01&#x27; AND ordered_on &lt; &#x27;2025-03-01&#x27; ORDER BY order_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0" data-preview-sql="SELECT order_id, ordered_on FROM orders ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">ordered_on</th></tr></thead>
 <tbody>
@@ -228,7 +228,7 @@ FROM customers WHERE customer_id IN (2, 3) ORDER BY customer_id;
 SELECT NULLIF(0, 0) AS safe_denominator, 12 / NULLIF(0, 0) AS safe_ratio;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 相关行" tabindex="0" data-preview-sql="SELECT customer_id, city FROM customers WHERE customer_id IN (2, 3) ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 相关行</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">city</th></tr></thead>
 <tbody>

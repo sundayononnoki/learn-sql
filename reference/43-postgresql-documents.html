@@ -281,8 +281,8 @@ FROM t;</code></span></caption>
 <h2>替换、插入与下标更新</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-version">PostgreSQL 14+</span></p>
 <p>jsonb_set 返回修改后的文档，并可创建路径末级键。jsonb_insert 按指定位置前后插入数组元素。UPDATE 的 JSONB 下标赋值可以直接修改指定路径。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="更新前的购物车" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="UPDATE cov43_cart"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, doc FROM cov43_cart WHERE id = 1;" role="region" aria-label="更新前的购物车" tabindex="0">
 <table class="sql-result"><caption>更新前的购物车</caption>
 <thead><tr><th scope="col">id</th><th scope="col">doc</th></tr></thead>
 <tbody>

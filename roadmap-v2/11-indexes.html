@@ -22,17 +22,20 @@
 <section class="point" id="indexes" data-dialects="postgresql sqlserver mysql">
 <h2>CREATE INDEX 为查询键建索引</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE path_index (order_id INT);
-CREATE INDEX path_ix ON path_index (order_id);
-INSERT INTO path_index SELECT order_id FROM sql_notes_lab.orders;
-SELECT order_id FROM path_index WHERE order_id = 102;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。新连接。创建临时表和索引，读取练习订单。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE path_index (order_id INT);
+CREATE INDEX path_ix ON path_index (order_id);
+INSERT INTO path_index SELECT order_id FROM sql_notes_lab.orders;
+SELECT order_id FROM path_index WHERE order_id = 102;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -43,17 +46,20 @@ SELECT order_id FROM path_index WHERE order_id = 102;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE path_index (order_id INT);
-CREATE INDEX path_ix ON path_index (order_id);
-INSERT INTO path_index SELECT order_id FROM orders;
-SELECT order_id FROM path_index WHERE order_id = 102;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。新连接。创建临时表和索引，读取练习订单。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id FROM orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE path_index (order_id INT);
+CREATE INDEX path_ix ON path_index (order_id);
+INSERT INTO path_index SELECT order_id FROM orders;
+SELECT order_id FROM path_index WHERE order_id = 102;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -64,17 +70,20 @@ SELECT order_id FROM path_index WHERE order_id = 102;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>CREATE TABLE #path_index (order_id INT);
-CREATE INDEX path_ix ON #path_index (order_id);
-INSERT INTO #path_index SELECT order_id FROM dbo.orders;
-SELECT order_id FROM #path_index WHERE order_id = 102;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。新连接。创建临时表和索引，读取练习订单。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>CREATE TABLE #path_index (order_id INT);
+CREATE INDEX path_ix ON #path_index (order_id);
+INSERT INTO #path_index SELECT order_id FROM dbo.orders;
+SELECT order_id FROM #path_index WHERE order_id = 102;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -90,18 +99,19 @@ SELECT order_id FROM #path_index WHERE order_id = 102;</code></pre></figure>
 
 <details><summary>进阶 · 查看和删除索引</summary>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT indexname AS index_name FROM pg_indexes
-WHERE tablename = 'path_index' AND schemaname = pg_my_temp_schema()::regnamespace::text;
-DROP INDEX pg_temp.path_ix;
-SELECT indexname AS index_name FROM pg_indexes
-WHERE tablename = 'path_index' AND schemaname = pg_my_temp_schema()::regnamespace::text;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。接着在上方创建临时表和索引的同一连接执行。</p>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 删除前" tabindex="0">
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT indexname AS index_name FROM pg_indexes
+WHERE tablename = 'path_index' AND schemaname = pg_my_temp_schema()::regnamespace::text;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="预期结果 · 删除前" tabindex="0">
 <table class="sql-result">
 <caption>预期结果 · 删除前</caption>
 <thead><tr><th scope="col">index_name</th></tr></thead><tbody><tr><td><code>path_ix</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>DROP INDEX pg_temp.path_ix;
+SELECT indexname AS index_name FROM pg_indexes
+WHERE tablename = 'path_index' AND schemaname = pg_my_temp_schema()::regnamespace::text;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果 · 删除后" tabindex="0">
 <table class="sql-result">
 <caption>预期结果 · 删除后</caption>
@@ -109,18 +119,19 @@ WHERE tablename = 'path_index' AND schemaname = pg_my_temp_schema()::regnamespac
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT name AS index_name FROM tempdb.sys.indexes
-WHERE object_id = OBJECT_ID('tempdb..#path_index') AND name = 'path_ix';
-DROP INDEX path_ix ON #path_index;
-SELECT name AS index_name FROM tempdb.sys.indexes
-WHERE object_id = OBJECT_ID('tempdb..#path_index') AND name = 'path_ix';</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。接着在上方创建临时表和索引的同一连接执行。</p>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 删除前" tabindex="0">
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT name AS index_name FROM tempdb.sys.indexes
+WHERE object_id = OBJECT_ID('tempdb..#path_index') AND name = 'path_ix';</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="预期结果 · 删除前" tabindex="0">
 <table class="sql-result">
 <caption>预期结果 · 删除前</caption>
 <thead><tr><th scope="col">index_name</th></tr></thead><tbody><tr><td><code>path_ix</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>DROP INDEX path_ix ON #path_index;
+SELECT name AS index_name FROM tempdb.sys.indexes
+WHERE object_id = OBJECT_ID('tempdb..#path_index') AND name = 'path_ix';</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果 · 删除后" tabindex="0">
 <table class="sql-result">
 <caption>预期结果 · 删除后</caption>
@@ -128,16 +139,17 @@ WHERE object_id = OBJECT_ID('tempdb..#path_index') AND name = 'path_ix';</code><
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SHOW INDEX FROM path_index WHERE Key_name = 'path_ix';
-DROP INDEX path_ix ON path_index;
-SHOW INDEX FROM path_index WHERE Key_name = 'path_ix';</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。接着在上方创建临时表和索引的同一连接执行。</p>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 部分列 · 删除前" tabindex="0">
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SHOW INDEX FROM path_index WHERE Key_name = 'path_ix';</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="预期结果 · 部分列 · 删除前" tabindex="0">
 <table class="sql-result">
 <caption>预期结果 · 部分列 · 删除前</caption>
 <thead><tr><th scope="col">Key_name</th><th scope="col">Column_name</th></tr></thead><tbody><tr><td><code>path_ix</code></td><td><code>order_id</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>DROP INDEX path_ix ON path_index;
+SHOW INDEX FROM path_index WHERE Key_name = 'path_ix';</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果 · 部分列 · 删除后" tabindex="0">
 <table class="sql-result">
 <caption>预期结果 · 部分列 · 删除后</caption>
@@ -150,14 +162,17 @@ SHOW INDEX FROM path_index WHERE Key_name = 'path_ix';</code></pre></figure>
 <section class="point" id="query-optimization" data-dialects="postgresql sqlserver mysql">
 <h2>执行计划 检查数据库如何查找订单</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>EXPLAIN (COSTS OFF) SELECT order_id FROM sql_notes_lab.orders WHERE order_id &gt;= 103 ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。已连接练习库。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>EXPLAIN (COSTS OFF) SELECT order_id FROM sql_notes_lab.orders WHERE order_id &gt;= 103 ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期观察" tabindex="0">
 <table class="sql-result">
 <caption>预期观察</caption>
@@ -169,14 +184,17 @@ SHOW INDEX FROM path_index WHERE Key_name = 'path_ix';</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>EXPLAIN SELECT order_id FROM orders WHERE order_id &gt;= 103 ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。已连接练习库。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id FROM orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>EXPLAIN SELECT order_id FROM orders WHERE order_id &gt;= 103 ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期观察" tabindex="0">
 <table class="sql-result">
 <caption>预期观察</caption>
@@ -188,19 +206,22 @@ SHOW INDEX FROM path_index WHERE Key_name = 'path_ix';</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SET SHOWPLAN_TEXT ON;
-GO
-SELECT order_id FROM dbo.orders WHERE order_id &gt;= 103 ORDER BY order_id;
-GO
-SET SHOWPLAN_TEXT OFF;
-GO</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SSMS SQL 查询窗口，或 sqlcmd 客户端<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。已连接练习库。SQL Server 需要 SHOWPLAN 权限，使用 SSMS 或 sqlcmd 逐批执行。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SET SHOWPLAN_TEXT ON;
+GO
+SELECT order_id FROM dbo.orders WHERE order_id &gt;= 103 ORDER BY order_id;
+GO
+SET SHOWPLAN_TEXT OFF;
+GO</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期观察" tabindex="0">
 <table class="sql-result">
 <caption>预期观察</caption>

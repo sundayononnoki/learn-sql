@@ -9,6 +9,7 @@ class Table:
     columns: tuple
     rows: tuple
     before: bool = False
+    query: str | dict = ""
 
 
 @dataclass(frozen=True)
@@ -21,14 +22,26 @@ class Topic:
     explanation: str
     requirements: str | dict = "只读查询。"
     links: tuple = ()
+    preparation: dict | None = None
 
 
 def output(columns, *rows, title="预期结果"):
     return Table(title, tuple(columns.split()), rows)
 
 
-def before(name, columns, *rows):
-    return Table("执行前 · " + name, tuple(columns.split()), rows, True)
+def before(name, columns, *rows, query=""):
+    return Table("执行前 · " + name, tuple(columns.split()), rows, True, query)
+
+
+def fixture_query(table, columns, selected):
+    key_columns = {"customers": ("customer_id",), "orders": ("order_id",),
+                   "order_items": ("order_id", "product_id"), "products": ("product_id",)}
+    terms = [
+        f"{column} IN ({', '.join(values)})" if isinstance(values, tuple) else f"{column} = {values}"
+        for column, values in selected.items()
+    ]
+    where = " WHERE " + " AND ".join(terms) if terms else ""
+    return f"SELECT {', '.join(columns)} FROM @lab.{table}{where}\nORDER BY {', '.join(key_columns[table])};"
 
 
 def temporary_copy(name, query):
@@ -43,7 +56,8 @@ def practical_topics(fixtures):
     def source(name, fields, **match):
         cols = fields.split()
         return before(name, fields, *(tuple(row[col] for col in cols) for row in fixtures[name]
-                                      if all(row[col] == value for col, value in match.items())))
+                                      if all(row[col] == value for col, value in match.items())),
+                      query=fixture_query(name, cols, match))
 
     orders = source("orders", "order_id customer_id ordered_on status")
     order_dates = source("orders", "order_id ordered_on")
@@ -95,7 +109,8 @@ ORDER BY c.customer_id;""",
     SELECT 'save_10%' AS label UNION ALL SELECT 'saveX10x'
 ) AS samples
 WHERE label LIKE '%!_10!%' ESCAPE '!';""",
-                (before("samples", "label", ("save_10%",), ("saveX10x",)), output("label", ("save_10%",))),
+                (before("samples", "label", ("save_10%",), ("saveX10x",),
+                        query="SELECT 'save_10%' AS label UNION ALL SELECT 'saveX10x';"), output("label", ("save_10%",))),
                 "未转义的 % 匹配任意长度，_ 匹配一个字符。本例用 ! 转义输入里的通配符。")
 
     yield Topic("where-null", "WHERE IS NULL 查缺失值", "NULL 与空白",
@@ -236,37 +251,41 @@ ORDER BY ordered_on, order_id;""",
 
 def merge_topic(fixtures):
     sql = {}
+    preparation = {}
+    preview = {}
     for mode, create, table in (
         ("postgresql", "CREATE TEMP TABLE", "rv2_order_sync"),
         ("sqlserver", "CREATE TABLE", "#rv2_order_sync"),
         ("mysql", "CREATE TEMPORARY TABLE", "rv2_order_sync"),
     ):
-        sql[mode] = (
+        preparation[mode] = (
             f"{create} {table} (order_id INT PRIMARY KEY, status VARCHAR(12));\n"
-            f"INSERT INTO {table} SELECT order_id, status FROM @lab.orders WHERE order_id IN (101, 102);\n\n"
+            f"INSERT INTO {table} SELECT order_id, status FROM @lab.orders WHERE order_id IN (101, 102);"
         )
+        preview[mode] = f"SELECT order_id, status FROM {table} ORDER BY order_id;"
         if mode == "mysql":
-            sql[mode] += (
+            sql[mode] = (
                 f"INSERT INTO {table} (order_id, status)\n"
                 "VALUES (102, 'paid'), (105, 'pending') AS incoming\n"
                 "ON DUPLICATE KEY UPDATE status = incoming.status;\n"
             )
         else:
-            sql[mode] += (
+            sql[mode] = (
                 f"MERGE INTO {table} AS t\n"
                 "USING (VALUES (102, 'paid'), (105, 'pending')) AS s(order_id, status)\n"
                 "ON t.order_id = s.order_id\n"
                 "WHEN MATCHED THEN UPDATE SET status = s.status\n"
                 "WHEN NOT MATCHED THEN INSERT (order_id, status) VALUES (s.order_id, s.status);\n"
             )
-        sql[mode] += f"SELECT order_id, status FROM {table} ORDER BY order_id;"
+        sql[mode] += preview[mode]
     existing = tuple((row["order_id"], row["status"]) for row in fixtures["orders"]
                      if row["order_id"] in {"101", "102"})
     return Topic(
         "merge", "MERGE / UPSERT 按订单号更新或插入", "数据同步",
         sql,
-        (before("同步目标（临时表）", "order_id status", *existing),
-         before("同步来源", "order_id status", (102, "paid"), (105, "pending")),
+        (before("同步目标（临时表）", "order_id status", *existing, query=preview),
+         before("同步来源", "order_id status", (102, "paid"), (105, "pending"),
+                query="SELECT 102 AS order_id, 'paid' AS status UNION ALL SELECT 105, 'pending' ORDER BY order_id;"),
          output("order_id status", (101, "paid"), (102, "paid"), (105, "pending"), title="同步后")),
         "ON 用订单号识别同一行。来源 102 已存在便更新，105 尚未存在便插入，目标 101 保持原值。每个来源键应只有一行。MySQL 方案由主键或唯一键冲突触发。需要用 WHEN NOT MATCHED BY SOURCE 处理缺失目标时，先核对来源是否为完整快照。",
         {
@@ -281,6 +300,7 @@ def merge_topic(fixtures):
             ("PostgreSQL 停用缺失行示例", "../reference/33-postgresql-write.html#merge-action"),
             ("SQL Server 停用缺失行示例", "../reference/36-sqlserver-write.html#merge-source"),
         ),
+        preparation=preparation,
     )
 
 
@@ -315,37 +335,44 @@ FROM @lab.orders AS o
 CROSS JOIN @lab.order_items AS a CROSS JOIN @lab.order_items AS b
 CROSS JOIN @lab.order_items AS c CROSS JOIN @lab.order_items AS d"""
     plan_sql = {}
+    plan_setup = {}
+    plan_preview = {}
     for mode, setup in temporary_copy("rv2_plan_orders", sample_query).items():
         table = "#rv2_plan_orders" if mode == "sqlserver" else "rv2_plan_orders"
         query = f"SELECT order_id FROM {table} WHERE sample_id = 1;"
         index = f"CREATE INDEX ix_rv2_sample ON {table} (sample_id);"
+        plan_setup[mode] = setup
+        prefix, suffix = ("SELECT TOP (2)", "") if mode == "sqlserver" else ("SELECT", " LIMIT 2")
+        plan_preview[mode] = f"{prefix} sample_id, order_id FROM {table} ORDER BY sample_id{suffix};"
         if mode == "postgresql":
             analyze = "EXPLAIN (ANALYZE, BUFFERS, COSTS OFF) "
-            plan_sql[mode] = f"{setup}\nANALYZE {table};\n{analyze}{query}\n{index}\n{analyze}{query}"
+            plan_setup[mode] += f"\nANALYZE {table};"
+            plan_sql[mode] = f"{analyze}{query}\n{index}\n{analyze}{query}"
         elif mode == "mysql":
-            plan_sql[mode] = f"{setup}\nEXPLAIN ANALYZE {query}\n{index}\nEXPLAIN ANALYZE {query}"
+            plan_sql[mode] = f"EXPLAIN ANALYZE {query}\n{index}\nEXPLAIN ANALYZE {query}"
         else:
-            plan_sql[mode] = f"{setup}\nSET STATISTICS IO ON;\n{query}\n{index}\n{query}\nSET STATISTICS IO OFF;"
+            plan_sql[mode] = f"SET STATISTICS IO ON;\n{query}\n{index}\n{query}\nSET STATISTICS IO OFF;"
+    sample = before("练习复制表（前两行，共 2500 行）", "sample_id order_id", (1, 101), (2, 101), query=plan_preview)
     yield Topic(
         "index-verify", "执行计划 对比加索引前后的实际读数", "索引实操",
         plan_sql,
         {
             "postgresql": (
-                before("练习复制表（前两行，共 2500 行）", "sample_id order_id", (1, 101), (2, 101)),
+                sample,
                 output("阶段 实际访问路径 输出行数",
                        ("建索引前", "Seq Scan，过滤掉 2499 行", 1),
                        ("建索引后", "Index Scan using ix_rv2_sample", 1),
                        title="PostgreSQL 19.0 · 实测节选"),
             ),
             "mysql": (
-                before("练习复制表（前两行，共 2500 行）", "sample_id order_id", (1, 101), (2, 101)),
+                sample,
                 output("阶段 实际访问路径 输出行数",
                        ("建索引前", "Table scan，读取 2500 行后过滤", 1),
                        ("建索引后", "Index lookup using ix_rv2_sample", 1),
                        title="MySQL 9.5.0 · 实测节选"),
             ),
             "sqlserver": (
-                before("练习复制表（前两行，共 2500 行）", "sample_id order_id", (1, 101), (2, 101)),
+                sample,
                 output("阶段 order_id 计划观察",
                        ("建索引前", 101, "查看扫描节点和 logical reads"),
                        ("建索引后", 101, "检查是否用 ix_rv2_sample 查找"),
@@ -363,4 +390,5 @@ CROSS JOIN @lab.order_items AS c CROSS JOIN @lab.order_items AS d"""
             ("MySQL EXPLAIN ANALYZE", "https://dev.mysql.com/doc/refman/8.4/en/explain.html"),
             ("SQL Server 查看实际执行计划", "https://learn.microsoft.com/en-us/sql/relational-databases/performance/display-an-actual-execution-plan"),
         ),
+        preparation=plan_setup,
     )

@@ -125,7 +125,7 @@ SELECT &#x27;v1.2&#x27; REGEXP &#x27;v1\\.2&#x27;, CHAR(9 USING utf8mb4) REGEXP 
 WHERE REGEXP_LIKE(name, &#x27;^SQL\\b&#x27;, &#x27;c&#x27;) ORDER BY product_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, name FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead>
 <tbody>
@@ -156,7 +156,7 @@ WHERE REGEXP_LIKE(name, &#x27;^SQL\\b&#x27;, &#x27;c&#x27;) ORDER BY product_id;
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>用起止锚点限制整串。PostgreSQL 的 ~ 区分大小写，~* 忽略大小写。SQL Server 的 REGEXP_LIKE 需要 SQL Server 2025 且数据库兼容级别至少 170。在查询窗口运行 <code>SELECT compatibility_level FROM sys.databases WHERE name = DB_NAME();</code>。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0" data-preview-sql="SELECT product_id, name, category, price, listed_on FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 执行前练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th><th scope="col">category</th><th scope="col">price</th><th scope="col">listed_on</th></tr></thead>
 <tbody>
@@ -203,7 +203,7 @@ WHERE REGEXP_LIKE(name, &#x27;^(SQL|Notebook)[A-Za-z]*$&#x27;, &#x27;c&#x27;) OR
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>旧版 SQL Server 可用 LIKE 做基础过滤。复杂正则需要支持相应函数的服务器版本，或在应用层处理。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0" data-preview-sql="SELECT product_id, name, category, price, listed_on FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 执行前练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th><th scope="col">category</th><th scope="col">price</th><th scope="col">listed_on</th></tr></thead>
 <tbody>

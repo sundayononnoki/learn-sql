@@ -28,7 +28,7 @@
 SELECT city, COUNT(*) AS n FROM customers GROUP BY city ORDER BY city;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, category FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">category</th></tr></thead>
 <tbody>
@@ -39,7 +39,7 @@ SELECT city, COUNT(*) AS n FROM customers GROUP BY city ORDER BY city;</code></p
 <tr><td class="sql-number"><code>5</code></td><td><code>book</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0" data-preview-sql="SELECT customer_id, city FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 练习数据</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">city</th></tr></thead>
 <tbody>
@@ -78,7 +78,7 @@ SELECT city, COUNT(*) AS n FROM customers GROUP BY city ORDER BY city;</code></p
 GROUP BY category, price ORDER BY category, price;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, category, price FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">category</th><th scope="col">price</th></tr></thead>
 <tbody>
@@ -111,7 +111,7 @@ GROUP BY category, price ORDER BY category, price;</code></pre></figure>
 GROUP BY band ORDER BY band;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, category, price FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">category</th><th scope="col">price</th></tr></thead>
 <tbody>
@@ -145,7 +145,7 @@ FROM products WHERE price &gt;= 20 GROUP BY category
 HAVING n &gt;= 2 ORDER BY n DESC, category LIMIT 1;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, category, price FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">category</th><th scope="col">price</th></tr></thead>
 <tbody>
@@ -178,7 +178,7 @@ FROM customers GROUP BY city WITH ROLLUP;
 SELECT category, price, SUM(price) FROM products GROUP BY category, price WITH ROLLUP;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT category, price FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">category</th><th scope="col">price</th></tr></thead>
 <tbody>
@@ -189,7 +189,7 @@ SELECT category, price, SUM(price) FROM products GROUP BY category, price WITH R
 <tr><td><code>book</code></td><td class="sql-number"><code>30.00</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0" data-preview-sql="SELECT city FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 练习数据</caption>
 <thead><tr><th scope="col">city</th></tr></thead>
 <tbody>
@@ -243,7 +243,7 @@ SELECT category, price, SUM(price) FROM products GROUP BY category, price WITH R
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>WHERE 先筛行，GROUP BY 聚合同类行，HAVING 再筛组。用 GROUPING 分辨小计的 NULL 和原数据 NULL。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0" data-preview-sql="SELECT product_id, name, category, price, listed_on FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 执行前练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th><th scope="col">category</th><th scope="col">price</th><th scope="col">listed_on</th></tr></thead>
 <tbody>
@@ -308,7 +308,7 @@ FROM products GROUP BY ROLLUP (category) ORDER BY GROUPING(category),category;</
 GROUP BY customer_id HAVING COUNT(*) &gt;= 2;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0" data-preview-sql="SELECT order_id, customer_id, status FROM orders ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">status</th></tr></thead>
 <tbody>

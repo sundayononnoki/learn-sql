@@ -22,18 +22,21 @@
 <section class="point" id="view-create" data-dialects="postgresql sqlserver mysql">
 <h2>CREATE VIEW 保存常用查询</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE TEMP VIEW path_view_create AS
-SELECT order_id, status
-FROM sql_notes_lab.orders WHERE status = &#x27;pending&#x27;;
-SELECT order_id, status FROM path_view_create;
-DROP VIEW path_view_create;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。新练习连接。确认本段视图名未被使用。创建视图需模式或数据库的相应权限及底表读取权限。逐句运行。SQL Server 用能识别 GO 的 SSMS 或 sqlcmd 按批执行。CREATE 失败时停止，确认本段已成功创建对象后才运行 DROP。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, status FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr><tr><td><code>102</code></td><td><code>pending</code></td></tr><tr><td><code>103</code></td><td><code>paid</code></td></tr><tr><td><code>104</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>CREATE TEMP VIEW path_view_create AS
+SELECT order_id, status
+FROM sql_notes_lab.orders WHERE status = 'pending';
+SELECT order_id, status FROM path_view_create;
+DROP VIEW path_view_create;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -44,18 +47,21 @@ DROP VIEW path_view_create;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE VIEW path_view_create AS
-SELECT order_id, status
-FROM orders WHERE status = &#x27;pending&#x27;;
-SELECT order_id, status FROM path_view_create;
-DROP VIEW path_view_create;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。新练习连接。确认本段视图名未被使用。创建视图需模式或数据库的相应权限及底表读取权限。逐句运行。SQL Server 用能识别 GO 的 SSMS 或 sqlcmd 按批执行。CREATE 失败时停止，确认本段已成功创建对象后才运行 DROP。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, status FROM orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr><tr><td><code>102</code></td><td><code>pending</code></td></tr><tr><td><code>103</code></td><td><code>paid</code></td></tr><tr><td><code>104</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>CREATE VIEW path_view_create AS
+SELECT order_id, status
+FROM orders WHERE status = 'pending';
+SELECT order_id, status FROM path_view_create;
+DROP VIEW path_view_create;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -66,19 +72,22 @@ DROP VIEW path_view_create;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>CREATE VIEW dbo.path_view_create AS
-SELECT order_id, status
-FROM dbo.orders WHERE status = &#x27;pending&#x27;;
-GO
-SELECT order_id, status FROM dbo.path_view_create;
-DROP VIEW dbo.path_view_create;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SSMS SQL 查询窗口，或 sqlcmd 客户端<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。新练习连接。确认本段视图名未被使用。创建视图需模式或数据库的相应权限及底表读取权限。逐句运行。SQL Server 用能识别 GO 的 SSMS 或 sqlcmd 按批执行。CREATE 失败时停止，确认本段已成功创建对象后才运行 DROP。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, status FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr><tr><td><code>102</code></td><td><code>pending</code></td></tr><tr><td><code>103</code></td><td><code>paid</code></td></tr><tr><td><code>104</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>CREATE VIEW dbo.path_view_create AS
+SELECT order_id, status
+FROM dbo.orders WHERE status = 'pending';
+GO
+SELECT order_id, status FROM dbo.path_view_create;
+DROP VIEW dbo.path_view_create;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -96,21 +105,23 @@ DROP VIEW dbo.path_view_create;</code></pre></figure>
 <section class="point" id="view-change" data-dialects="postgresql sqlserver mysql">
 <h2>修改视图 更换保存的查询</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE TEMP VIEW path_view_change AS
-SELECT order_id, status
-FROM sql_notes_lab.orders WHERE status = &#x27;pending&#x27;;
-CREATE OR REPLACE TEMP VIEW path_view_change AS
-SELECT order_id, status
-FROM sql_notes_lab.orders WHERE status = &#x27;paid&#x27; AND order_id = 101;
-SELECT order_id, status FROM path_view_change;
-DROP VIEW path_view_change;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。新练习连接。确认本段视图名未被使用。创建视图需模式或数据库的相应权限及底表读取权限。逐句运行。SQL Server 用能识别 GO 的 SSMS 或 sqlcmd 按批执行。CREATE 失败时停止，确认本段已成功创建对象后才运行 DROP。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="修改定义前 · path_view_change" tabindex="0">
+<figure><figcaption>准备 · PostgreSQL</figcaption><pre><code>CREATE TEMP VIEW path_view_change AS
+SELECT order_id, status
+FROM sql_notes_lab.orders WHERE status = 'pending';</code></pre></figure>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, status FROM path_view_change;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · path_view_change" tabindex="0">
 <table class="sql-result">
-<caption>修改定义前 · path_view_change</caption>
+<caption>执行前 · path_view_change</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>CREATE OR REPLACE TEMP VIEW path_view_change AS
+SELECT order_id, status
+FROM sql_notes_lab.orders WHERE status = 'paid' AND order_id = 101;
+SELECT order_id, status FROM path_view_change;
+DROP VIEW path_view_change;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -121,21 +132,23 @@ DROP VIEW path_view_change;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE VIEW path_view_change AS
-SELECT order_id, status
-FROM orders WHERE status = &#x27;pending&#x27;;
-ALTER VIEW path_view_change AS
-SELECT order_id, status
-FROM orders WHERE status = &#x27;paid&#x27; AND order_id = 101;
-SELECT order_id, status FROM path_view_change;
-DROP VIEW path_view_change;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。新练习连接。确认本段视图名未被使用。创建视图需模式或数据库的相应权限及底表读取权限。逐句运行。SQL Server 用能识别 GO 的 SSMS 或 sqlcmd 按批执行。CREATE 失败时停止，确认本段已成功创建对象后才运行 DROP。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="修改定义前 · path_view_change" tabindex="0">
+<figure><figcaption>准备 · MySQL</figcaption><pre><code>CREATE VIEW path_view_change AS
+SELECT order_id, status
+FROM orders WHERE status = 'pending';</code></pre></figure>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, status FROM path_view_change;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · path_view_change" tabindex="0">
 <table class="sql-result">
-<caption>修改定义前 · path_view_change</caption>
+<caption>执行前 · path_view_change</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>ALTER VIEW path_view_change AS
+SELECT order_id, status
+FROM orders WHERE status = 'paid' AND order_id = 101;
+SELECT order_id, status FROM path_view_change;
+DROP VIEW path_view_change;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -146,23 +159,25 @@ DROP VIEW path_view_change;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>CREATE VIEW dbo.path_view_change AS
+<p class="sql-input-note"><strong>执行位置</strong> SSMS SQL 查询窗口，或 sqlcmd 客户端<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。新练习连接。确认本段视图名未被使用。创建视图需模式或数据库的相应权限及底表读取权限。逐句运行。SQL Server 用能识别 GO 的 SSMS 或 sqlcmd 按批执行。CREATE 失败时停止，确认本段已成功创建对象后才运行 DROP。</p>
+<figure><figcaption>准备 · SQL Server</figcaption><pre><code>CREATE VIEW dbo.path_view_change AS
 SELECT order_id, status
-FROM dbo.orders WHERE status = &#x27;pending&#x27;;
-GO
-ALTER VIEW dbo.path_view_change AS
+FROM dbo.orders WHERE status = 'pending';
+GO</code></pre></figure>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, status FROM dbo.path_view_change;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · dbo.path_view_change" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · dbo.path_view_change</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>ALTER VIEW dbo.path_view_change AS
 SELECT order_id, status
-FROM dbo.orders WHERE status = &#x27;paid&#x27; AND order_id = 101;
+FROM dbo.orders WHERE status = 'paid' AND order_id = 101;
 GO
 SELECT order_id, status FROM dbo.path_view_change;
 DROP VIEW dbo.path_view_change;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> SSMS SQL 查询窗口，或 sqlcmd 客户端<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。新练习连接。确认本段视图名未被使用。创建视图需模式或数据库的相应权限及底表读取权限。逐句运行。SQL Server 用能识别 GO 的 SSMS 或 sqlcmd 按批执行。CREATE 失败时停止，确认本段已成功创建对象后才运行 DROP。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="修改定义前 · path_view_change" tabindex="0">
-<table class="sql-result">
-<caption>修改定义前 · path_view_change</caption>
-<thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
-</table></div>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -180,17 +195,19 @@ DROP VIEW dbo.path_view_change;</code></pre></figure>
 <section class="point" id="view-drop" data-dialects="postgresql sqlserver mysql">
 <h2>DROP VIEW 删除视图</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE TEMP VIEW path_view_drop AS
-SELECT order_id, status
-FROM sql_notes_lab.orders WHERE status = &#x27;pending&#x27;;
-DROP VIEW path_view_drop;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。新练习连接。确认本段视图名未被使用。创建视图需模式或数据库的相应权限及底表读取权限。逐句运行。SQL Server 用能识别 GO 的 SSMS 或 sqlcmd 按批执行。CREATE 失败时停止，确认本段已成功创建对象后才运行 DROP。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="DROP VIEW 前 · path_view_drop" tabindex="0">
+<figure><figcaption>准备 · PostgreSQL</figcaption><pre><code>CREATE TEMP VIEW path_view_drop AS
+SELECT order_id, status
+FROM sql_notes_lab.orders WHERE status = 'pending';</code></pre></figure>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, status FROM path_view_drop;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · path_view_drop" tabindex="0">
 <table class="sql-result">
-<caption>DROP VIEW 前 · path_view_drop</caption>
+<caption>执行前 · path_view_drop</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>DROP VIEW path_view_drop;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期状态" tabindex="0">
 <table class="sql-result">
 <caption>预期状态</caption>
@@ -201,17 +218,19 @@ DROP VIEW path_view_drop;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE VIEW path_view_drop AS
-SELECT order_id, status
-FROM orders WHERE status = &#x27;pending&#x27;;
-DROP VIEW path_view_drop;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。新练习连接。确认本段视图名未被使用。创建视图需模式或数据库的相应权限及底表读取权限。逐句运行。SQL Server 用能识别 GO 的 SSMS 或 sqlcmd 按批执行。CREATE 失败时停止，确认本段已成功创建对象后才运行 DROP。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="DROP VIEW 前 · path_view_drop" tabindex="0">
+<figure><figcaption>准备 · MySQL</figcaption><pre><code>CREATE VIEW path_view_drop AS
+SELECT order_id, status
+FROM orders WHERE status = 'pending';</code></pre></figure>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, status FROM path_view_drop;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · path_view_drop" tabindex="0">
 <table class="sql-result">
-<caption>DROP VIEW 前 · path_view_drop</caption>
+<caption>执行前 · path_view_drop</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>DROP VIEW path_view_drop;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期状态" tabindex="0">
 <table class="sql-result">
 <caption>预期状态</caption>
@@ -222,18 +241,20 @@ DROP VIEW path_view_drop;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>CREATE VIEW dbo.path_view_drop AS
-SELECT order_id, status
-FROM dbo.orders WHERE status = &#x27;pending&#x27;;
-GO
-DROP VIEW dbo.path_view_drop;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SSMS SQL 查询窗口，或 sqlcmd 客户端<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。新练习连接。确认本段视图名未被使用。创建视图需模式或数据库的相应权限及底表读取权限。逐句运行。SQL Server 用能识别 GO 的 SSMS 或 sqlcmd 按批执行。CREATE 失败时停止，确认本段已成功创建对象后才运行 DROP。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="DROP VIEW 前 · path_view_drop" tabindex="0">
+<figure><figcaption>准备 · SQL Server</figcaption><pre><code>CREATE VIEW dbo.path_view_drop AS
+SELECT order_id, status
+FROM dbo.orders WHERE status = 'pending';
+GO</code></pre></figure>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, status FROM dbo.path_view_drop;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · dbo.path_view_drop" tabindex="0">
 <table class="sql-result">
-<caption>DROP VIEW 前 · path_view_drop</caption>
+<caption>执行前 · dbo.path_view_drop</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>DROP VIEW dbo.path_view_drop;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期状态" tabindex="0">
 <table class="sql-result">
 <caption>预期状态</caption>

@@ -461,7 +461,7 @@ ROLLBACK;</code></pre></figure>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>保存点能保留本事务较早的修改。以下先改到 21，再临时改到 22，回滚到保存点得到 21。最后回滚整笔，恢复练习数据。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0" data-preview-sql="SELECT product_id, name, category, price, listed_on FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 执行前练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th><th scope="col">category</th><th scope="col">price</th><th scope="col">listed_on</th></tr></thead>
 <tbody>
@@ -532,7 +532,7 @@ SELECT price FROM products WHERE product_id=1;</code></pre></figure>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>PostgreSQL 可用 FOR UPDATE。SQL Server 的 UPDLOCK 请求更新锁并持有到事务结束，实际锁粒度由引擎决定。这里仅在短事务里观察已选中的行。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 执行前练习数据" tabindex="0" data-preview-sql="SELECT order_id, customer_id, ordered_on, status FROM orders ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 执行前练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th><th scope="col">status</th></tr></thead>
 <tbody>

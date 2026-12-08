@@ -605,7 +605,7 @@ SELECT id FROM ch20_reset;</code></pre></figure>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>以下只在事务内更新指定商品和删除未下单客户。写前先用同样的键查目标。PostgreSQL 用 DELETE 的 USING 联结，SQL Server 用 DELETE 目标别名 FROM。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0" data-preview-sql="SELECT product_id, name, category, price, listed_on FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 执行前练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th><th scope="col">category</th><th scope="col">price</th><th scope="col">listed_on</th></tr></thead>
 <tbody>
@@ -616,7 +616,7 @@ SELECT id FROM ch20_reset;</code></pre></figure>
 <tr><td class="sql-number"><code>5</code></td><td><code>SQLX</code></td><td><code>book</code></td><td class="sql-number"><code>30.00</code></td><td><code>2025-03-01</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 执行前练习数据" tabindex="0" data-preview-sql="SELECT customer_id, name, city FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 执行前练习数据</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th><th scope="col">city</th></tr></thead>
 <tbody>
@@ -626,7 +626,7 @@ SELECT id FROM ch20_reset;</code></pre></figure>
 <tr><td class="sql-number"><code>4</code></td><td><code>Dina</code></td><td><code>北京</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 取价用的明细" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 取价用的明细" tabindex="0" data-preview-sql="SELECT order_id, product_id, qty, unit_price FROM order_items WHERE order_id = 101 AND product_id = 1 ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 取价用的明细</caption><thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th><th scope="col">unit_price</th></tr></thead>
 <tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2</code></td><td><code>20.00</code></td></tr></tbody></table></div>
 </details>

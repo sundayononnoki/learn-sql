@@ -22,23 +22,26 @@
 <section class="point" id="inner-join" data-dialects="postgresql sqlserver mysql">
 <h2>INNER JOIN 保留匹配行</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT o.order_id, c.name
-FROM sql_notes_lab.orders AS o INNER JOIN sql_notes_lab.customers AS c ON c.customer_id = o.customer_id
-WHERE o.order_id = 102;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。</p>
-<div class="grid sql-input-tables">
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, customer_id FROM sql_notes_lab.orders WHERE order_id = 102
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>2</code></td></tr></tbody>
 </table></div>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT customer_id, name FROM sql_notes_lab.customers
+ORDER BY customer_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · customers</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr><tr><td><code>3</code></td><td><code>Chen</code></td></tr><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
 </table></div>
-</div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT o.order_id, c.name
+FROM sql_notes_lab.orders AS o INNER JOIN sql_notes_lab.customers AS c ON c.customer_id = o.customer_id
+WHERE o.order_id = 102;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -49,23 +52,26 @@ WHERE o.order_id = 102;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT o.order_id, c.name
-FROM orders AS o INNER JOIN customers AS c ON c.customer_id = o.customer_id
-WHERE o.order_id = 102;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。</p>
-<div class="grid sql-input-tables">
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, customer_id FROM orders WHERE order_id = 102
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>2</code></td></tr></tbody>
 </table></div>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT customer_id, name FROM customers
+ORDER BY customer_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · customers</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr><tr><td><code>3</code></td><td><code>Chen</code></td></tr><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
 </table></div>
-</div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT o.order_id, c.name
+FROM orders AS o INNER JOIN customers AS c ON c.customer_id = o.customer_id
+WHERE o.order_id = 102;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -76,23 +82,26 @@ WHERE o.order_id = 102;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT o.order_id, c.name
-FROM dbo.orders AS o INNER JOIN dbo.customers AS c ON c.customer_id = o.customer_id
-WHERE o.order_id = 102;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。</p>
-<div class="grid sql-input-tables">
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, customer_id FROM dbo.orders WHERE order_id = 102
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>2</code></td></tr></tbody>
 </table></div>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT customer_id, name FROM dbo.customers
+ORDER BY customer_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · customers</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr><tr><td><code>3</code></td><td><code>Chen</code></td></tr><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
 </table></div>
-</div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT o.order_id, c.name
+FROM dbo.orders AS o INNER JOIN dbo.customers AS c ON c.customer_id = o.customer_id
+WHERE o.order_id = 102;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -110,193 +119,360 @@ WHERE o.order_id = 102;</code></pre></figure>
 <section class="point" id="left-join" data-dialects="postgresql sqlserver mysql">
 <h2>LEFT JOIN 保留左表全部行</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT c.name, o.order_id FROM sql_notes_lab.customers AS c LEFT JOIN sql_notes_lab.orders AS o
- ON c.customer_id = o.customer_id WHERE c.customer_id = 4;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。</p>
-<div class="grid sql-input-tables">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT customer_id, name FROM sql_notes_lab.customers
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · customers</caption>
+<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr><tr><td><code>3</code></td><td><code>Chen</code></td></tr><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, customer_id FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
 </table></div>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers（相关行）" tabindex="0">
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT c.name, o.order_id
+FROM sql_notes_lab.customers AS c
+LEFT JOIN sql_notes_lab.orders AS o
+    ON c.customer_id = o.customer_id
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 保留 customers 的行" tabindex="0">
 <table class="sql-result">
-<caption>执行前 · customers（相关行）</caption>
-<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
+<caption>预期结果 · 保留 customers 的行</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>Ana</code></td><td><code>101</code></td></tr><tr><td><code>Bo</code></td><td><code>102</code></td></tr><tr><td><code>Ana</code></td><td><code>103</code></td></tr><tr><td><code>Chen</code></td><td><code>104</code></td></tr><tr><td><code>Dina</code></td><td class="sql-null"><code>NULL</code></td></tr></tbody>
 </table></div>
-</div>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<hr class="sql-step-divider">
+<h3>交换表顺序，仍用 LEFT JOIN</h3>
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT c.name, o.order_id
+FROM sql_notes_lab.orders AS o
+LEFT JOIN sql_notes_lab.customers AS c
+    ON c.customer_id = o.customer_id
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 保留 orders 的行" tabindex="0">
 <table class="sql-result">
-<caption>预期结果</caption>
-<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead>
-<tbody>
-<tr><td><code>Dina</code></td><td class="sql-null"><code>NULL</code></td></tr>
-</tbody>
+<caption>预期结果 · 保留 orders 的行</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>Ana</code></td><td><code>101</code></td></tr><tr><td><code>Bo</code></td><td><code>102</code></td></tr><tr><td><code>Ana</code></td><td><code>103</code></td></tr><tr><td><code>Chen</code></td><td><code>104</code></td></tr></tbody>
 </table></div>
-</div>
-<div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT c.name, o.order_id FROM customers AS c LEFT JOIN orders AS o
- ON c.customer_id = o.customer_id WHERE c.customer_id = 4;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。</p>
-<div class="grid sql-input-tables">
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<details><summary>交换后继续只查 Dina</summary>
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT c.name, o.order_id
+FROM sql_notes_lab.orders AS o
+LEFT JOIN sql_notes_lab.customers AS c
+    ON c.customer_id = o.customer_id
+WHERE c.customer_id = 4
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 没有符合条件的订单" tabindex="0">
 <table class="sql-result">
-<caption>执行前 · orders</caption>
-<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
+<caption>预期结果 · 没有符合条件的订单</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td colspan="2">0 行</td></tr></tbody>
 </table></div>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers（相关行）" tabindex="0">
-<table class="sql-result">
-<caption>执行前 · customers（相关行）</caption>
-<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
-</table></div>
-</div>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
-<table class="sql-result">
-<caption>预期结果</caption>
-<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead>
-<tbody>
-<tr><td><code>Dina</code></td><td class="sql-null"><code>NULL</code></td></tr>
-</tbody>
-</table></div>
+</details>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT c.name, o.order_id FROM dbo.customers AS c LEFT JOIN dbo.orders AS o
- ON c.customer_id = o.customer_id WHERE c.customer_id = 4;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。</p>
-<div class="grid sql-input-tables">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT customer_id, name FROM dbo.customers
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · customers</caption>
+<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr><tr><td><code>3</code></td><td><code>Chen</code></td></tr><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, customer_id FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
 </table></div>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers（相关行）" tabindex="0">
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT c.name, o.order_id
+FROM dbo.customers AS c
+LEFT JOIN dbo.orders AS o
+    ON c.customer_id = o.customer_id
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 保留 customers 的行" tabindex="0">
 <table class="sql-result">
-<caption>执行前 · customers（相关行）</caption>
-<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
+<caption>预期结果 · 保留 customers 的行</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>Ana</code></td><td><code>101</code></td></tr><tr><td><code>Bo</code></td><td><code>102</code></td></tr><tr><td><code>Ana</code></td><td><code>103</code></td></tr><tr><td><code>Chen</code></td><td><code>104</code></td></tr><tr><td><code>Dina</code></td><td class="sql-null"><code>NULL</code></td></tr></tbody>
 </table></div>
-</div>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<hr class="sql-step-divider">
+<h3>交换表顺序，仍用 LEFT JOIN</h3>
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT c.name, o.order_id
+FROM dbo.orders AS o
+LEFT JOIN dbo.customers AS c
+    ON c.customer_id = o.customer_id
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 保留 orders 的行" tabindex="0">
 <table class="sql-result">
-<caption>预期结果</caption>
-<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead>
-<tbody>
-<tr><td><code>Dina</code></td><td class="sql-null"><code>NULL</code></td></tr>
-</tbody>
+<caption>预期结果 · 保留 orders 的行</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>Ana</code></td><td><code>101</code></td></tr><tr><td><code>Bo</code></td><td><code>102</code></td></tr><tr><td><code>Ana</code></td><td><code>103</code></td></tr><tr><td><code>Chen</code></td><td><code>104</code></td></tr></tbody>
 </table></div>
+<details><summary>交换后继续只查 Dina</summary>
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT c.name, o.order_id
+FROM dbo.orders AS o
+LEFT JOIN dbo.customers AS c
+    ON c.customer_id = o.customer_id
+WHERE c.customer_id = 4
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 没有符合条件的订单" tabindex="0">
+<table class="sql-result">
+<caption>预期结果 · 没有符合条件的订单</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td colspan="2">0 行</td></tr></tbody>
+</table></div>
+</details>
 </div>
-<p>没有订单的 Dina 仍保留，订单编号显示 NULL。</p>
-
-<p class="sources"><a href="../reference/16-advanced-joins.html">相关笔记</a></p>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT customer_id, name FROM customers
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · customers</caption>
+<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr><tr><td><code>3</code></td><td><code>Chen</code></td></tr><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, customer_id FROM orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT c.name, o.order_id
+FROM customers AS c
+LEFT JOIN orders AS o
+    ON c.customer_id = o.customer_id
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 保留 customers 的行" tabindex="0">
+<table class="sql-result">
+<caption>预期结果 · 保留 customers 的行</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>Ana</code></td><td><code>101</code></td></tr><tr><td><code>Bo</code></td><td><code>102</code></td></tr><tr><td><code>Ana</code></td><td><code>103</code></td></tr><tr><td><code>Chen</code></td><td><code>104</code></td></tr><tr><td><code>Dina</code></td><td class="sql-null"><code>NULL</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<h3>交换表顺序，仍用 LEFT JOIN</h3>
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT c.name, o.order_id
+FROM orders AS o
+LEFT JOIN customers AS c
+    ON c.customer_id = o.customer_id
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 保留 orders 的行" tabindex="0">
+<table class="sql-result">
+<caption>预期结果 · 保留 orders 的行</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>Ana</code></td><td><code>101</code></td></tr><tr><td><code>Bo</code></td><td><code>102</code></td></tr><tr><td><code>Ana</code></td><td><code>103</code></td></tr><tr><td><code>Chen</code></td><td><code>104</code></td></tr></tbody>
+</table></div>
+<details><summary>交换后继续只查 Dina</summary>
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT c.name, o.order_id
+FROM orders AS o
+LEFT JOIN customers AS c
+    ON c.customer_id = o.customer_id
+WHERE c.customer_id = 4
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 没有符合条件的订单" tabindex="0">
+<table class="sql-result">
+<caption>预期结果 · 没有符合条件的订单</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td colspan="2">0 行</td></tr></tbody>
+</table></div>
+</details>
+</div>
+<p>LEFT JOIN 在联结时保留左表的行。保留 customers 时，没有订单的 Dina 也在结果里，订单号为 NULL，共 5 行。交换两张表后保留 orders，四条订单都有客户，因此只返回 4 行。如果两条查询都加上 <code>WHERE c.customer_id = 4</code>，第一条返回 <code>Dina | NULL</code>，交换表后的查询返回 0 行。</p>
+<p>交换表的顺序，再同时换联结方向，就会保留同一张表。原写法等价于 <code>orders RIGHT JOIN customers</code>。<a href="17-practical.html#left-join-filter">继续看 ON 和 WHERE 如何影响保留的行</a>。</p>
 <p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
 </section>
 <section class="point" id="right-join" data-dialects="postgresql sqlserver mysql">
 <h2>RIGHT JOIN 保留右表全部行</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT c.name, o.order_id FROM sql_notes_lab.orders AS o RIGHT JOIN sql_notes_lab.customers AS c
- ON o.customer_id = c.customer_id WHERE c.customer_id = 4;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。</p>
-<div class="grid sql-input-tables">
+<p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, customer_id FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
 </table></div>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers（相关行）" tabindex="0">
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT customer_id, name FROM sql_notes_lab.customers
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers" tabindex="0">
 <table class="sql-result">
-<caption>执行前 · customers（相关行）</caption>
-<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
+<caption>执行前 · customers</caption>
+<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr><tr><td><code>3</code></td><td><code>Chen</code></td></tr><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
 </table></div>
-</div>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT c.name, o.order_id
+FROM sql_notes_lab.orders AS o
+RIGHT JOIN sql_notes_lab.customers AS c
+    ON c.customer_id = o.customer_id
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 保留 customers 的行" tabindex="0">
 <table class="sql-result">
-<caption>预期结果</caption>
-<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead>
-<tbody>
-<tr><td><code>Dina</code></td><td class="sql-null"><code>NULL</code></td></tr>
-</tbody>
+<caption>预期结果 · 保留 customers 的行</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>Ana</code></td><td><code>101</code></td></tr><tr><td><code>Bo</code></td><td><code>102</code></td></tr><tr><td><code>Ana</code></td><td><code>103</code></td></tr><tr><td><code>Chen</code></td><td><code>104</code></td></tr><tr><td><code>Dina</code></td><td class="sql-null"><code>NULL</code></td></tr></tbody>
 </table></div>
-</div>
-<div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT c.name, o.order_id FROM orders AS o RIGHT JOIN customers AS c
- ON o.customer_id = c.customer_id WHERE c.customer_id = 4;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。</p>
-<div class="grid sql-input-tables">
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<hr class="sql-step-divider">
+<h3>交换表顺序，仍用 RIGHT JOIN</h3>
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT c.name, o.order_id
+FROM sql_notes_lab.customers AS c
+RIGHT JOIN sql_notes_lab.orders AS o
+    ON c.customer_id = o.customer_id
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 保留 orders 的行" tabindex="0">
 <table class="sql-result">
-<caption>执行前 · orders</caption>
-<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
+<caption>预期结果 · 保留 orders 的行</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>Ana</code></td><td><code>101</code></td></tr><tr><td><code>Bo</code></td><td><code>102</code></td></tr><tr><td><code>Ana</code></td><td><code>103</code></td></tr><tr><td><code>Chen</code></td><td><code>104</code></td></tr></tbody>
 </table></div>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers（相关行）" tabindex="0">
+<details><summary>交换后继续只查 Dina</summary>
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT c.name, o.order_id
+FROM sql_notes_lab.customers AS c
+RIGHT JOIN sql_notes_lab.orders AS o
+    ON c.customer_id = o.customer_id
+WHERE c.customer_id = 4
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 没有符合条件的订单" tabindex="0">
 <table class="sql-result">
-<caption>执行前 · customers（相关行）</caption>
-<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
+<caption>预期结果 · 没有符合条件的订单</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td colspan="2">0 行</td></tr></tbody>
 </table></div>
-</div>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
-<table class="sql-result">
-<caption>预期结果</caption>
-<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead>
-<tbody>
-<tr><td><code>Dina</code></td><td class="sql-null"><code>NULL</code></td></tr>
-</tbody>
-</table></div>
+</details>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT c.name, o.order_id FROM dbo.orders AS o RIGHT JOIN dbo.customers AS c
- ON o.customer_id = c.customer_id WHERE c.customer_id = 4;</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。</p>
-<div class="grid sql-input-tables">
+<p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, customer_id FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
 </table></div>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers（相关行）" tabindex="0">
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT customer_id, name FROM dbo.customers
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers" tabindex="0">
 <table class="sql-result">
-<caption>执行前 · customers（相关行）</caption>
-<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
+<caption>执行前 · customers</caption>
+<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr><tr><td><code>3</code></td><td><code>Chen</code></td></tr><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
 </table></div>
-</div>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT c.name, o.order_id
+FROM dbo.orders AS o
+RIGHT JOIN dbo.customers AS c
+    ON c.customer_id = o.customer_id
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 保留 customers 的行" tabindex="0">
 <table class="sql-result">
-<caption>预期结果</caption>
-<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead>
-<tbody>
-<tr><td><code>Dina</code></td><td class="sql-null"><code>NULL</code></td></tr>
-</tbody>
+<caption>预期结果 · 保留 customers 的行</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>Ana</code></td><td><code>101</code></td></tr><tr><td><code>Bo</code></td><td><code>102</code></td></tr><tr><td><code>Ana</code></td><td><code>103</code></td></tr><tr><td><code>Chen</code></td><td><code>104</code></td></tr><tr><td><code>Dina</code></td><td class="sql-null"><code>NULL</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<h3>交换表顺序，仍用 RIGHT JOIN</h3>
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT c.name, o.order_id
+FROM dbo.customers AS c
+RIGHT JOIN dbo.orders AS o
+    ON c.customer_id = o.customer_id
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 保留 orders 的行" tabindex="0">
+<table class="sql-result">
+<caption>预期结果 · 保留 orders 的行</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>Ana</code></td><td><code>101</code></td></tr><tr><td><code>Bo</code></td><td><code>102</code></td></tr><tr><td><code>Ana</code></td><td><code>103</code></td></tr><tr><td><code>Chen</code></td><td><code>104</code></td></tr></tbody>
+</table></div>
+<details><summary>交换后继续只查 Dina</summary>
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT c.name, o.order_id
+FROM dbo.customers AS c
+RIGHT JOIN dbo.orders AS o
+    ON c.customer_id = o.customer_id
+WHERE c.customer_id = 4
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 没有符合条件的订单" tabindex="0">
+<table class="sql-result">
+<caption>预期结果 · 没有符合条件的订单</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td colspan="2">0 行</td></tr></tbody>
+</table></div>
+</details>
 </div>
-<p>交换两表后可改写成 LEFT JOIN。这两段也适合对照检查哪侧被保留。</p>
-
-<p class="sources"><a href="../reference/16-advanced-joins.html">相关笔记</a></p>
+<div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, customer_id FROM orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
+</table></div>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT customer_id, name FROM customers
+ORDER BY customer_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · customers</caption>
+<thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr><tr><td><code>3</code></td><td><code>Chen</code></td></tr><tr><td><code>4</code></td><td><code>Dina</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT c.name, o.order_id
+FROM orders AS o
+RIGHT JOIN customers AS c
+    ON c.customer_id = o.customer_id
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 保留 customers 的行" tabindex="0">
+<table class="sql-result">
+<caption>预期结果 · 保留 customers 的行</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>Ana</code></td><td><code>101</code></td></tr><tr><td><code>Bo</code></td><td><code>102</code></td></tr><tr><td><code>Ana</code></td><td><code>103</code></td></tr><tr><td><code>Chen</code></td><td><code>104</code></td></tr><tr><td><code>Dina</code></td><td class="sql-null"><code>NULL</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<h3>交换表顺序，仍用 RIGHT JOIN</h3>
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT c.name, o.order_id
+FROM customers AS c
+RIGHT JOIN orders AS o
+    ON c.customer_id = o.customer_id
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 保留 orders 的行" tabindex="0">
+<table class="sql-result">
+<caption>预期结果 · 保留 orders 的行</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>Ana</code></td><td><code>101</code></td></tr><tr><td><code>Bo</code></td><td><code>102</code></td></tr><tr><td><code>Ana</code></td><td><code>103</code></td></tr><tr><td><code>Chen</code></td><td><code>104</code></td></tr></tbody>
+</table></div>
+<details><summary>交换后继续只查 Dina</summary>
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT c.name, o.order_id
+FROM customers AS c
+RIGHT JOIN orders AS o
+    ON c.customer_id = o.customer_id
+WHERE c.customer_id = 4
+ORDER BY CASE WHEN o.order_id IS NULL THEN 1 ELSE 0 END, o.order_id, c.customer_id;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · 没有符合条件的订单" tabindex="0">
+<table class="sql-result">
+<caption>预期结果 · 没有符合条件的订单</caption>
+<thead><tr><th scope="col">name</th><th scope="col">order_id</th></tr></thead><tbody><tr><td colspan="2">0 行</td></tr></tbody>
+</table></div>
+</details>
+</div>
+<p>RIGHT JOIN 在联结时保留右表的行。保留 customers 时，没有订单的 Dina 也在结果里，订单号为 NULL，共 5 行。交换两张表后保留 orders，四条订单都有客户，因此只返回 4 行。如果两条查询都加上 <code>WHERE c.customer_id = 4</code>，第一条返回 <code>Dina | NULL</code>，交换表后的查询返回 0 行。</p>
+<p>交换表的顺序，再同时换联结方向，就会保留同一张表。原写法等价于 <code>customers LEFT JOIN orders</code>。<a href="17-practical.html#left-join-filter">继续看 ON 和 WHERE 如何影响保留的行</a>。</p>
 <p class="dialect-tags"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span> <span class="dialect-tag" data-engine="sqlserver">SQL Server</span> <span class="dialect-tag" data-engine="mysql">MySQL</span></p>
 </section>
 <section class="point" id="full-join" data-dialects="postgresql sqlserver mysql">
 <h2>FULL OUTER JOIN 保留两侧未匹配行</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT a.id AS left_id, b.id AS right_id FROM (SELECT 1 AS id) AS a
-FULL OUTER JOIN (SELECT 2 AS id) AS b ON a.id = b.id
-ORDER BY CASE WHEN a.id IS NULL THEN 1 ELSE 0 END;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。</p>
-<div class="grid sql-input-tables">
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT 1 AS id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · a（派生表）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · a（派生表）</caption>
 <thead><tr><th scope="col">id</th></tr></thead><tbody><tr><td><code>1</code></td></tr></tbody>
 </table></div>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT 2 AS id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · b（派生表）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · b（派生表）</caption>
 <thead><tr><th scope="col">id</th></tr></thead><tbody><tr><td><code>2</code></td></tr></tbody>
 </table></div>
-</div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT a.id AS left_id, b.id AS right_id FROM (SELECT 1 AS id) AS a
+FULL OUTER JOIN (SELECT 2 AS id) AS b ON a.id = b.id
+ORDER BY CASE WHEN a.id IS NULL THEN 1 ELSE 0 END;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -308,26 +484,27 @@ ORDER BY CASE WHEN a.id IS NULL THEN 1 ELSE 0 END;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT a.id AS left_id, b.id AS right_id FROM (SELECT 1 AS id) AS a
-LEFT JOIN (SELECT 2 AS id) AS b ON a.id = b.id
-UNION ALL
-SELECT a.id, b.id FROM (SELECT 1 AS id) AS a
-RIGHT JOIN (SELECT 2 AS id) AS b ON a.id = b.id WHERE a.id IS NULL
-ORDER BY right_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。</p>
-<div class="grid sql-input-tables">
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT 1 AS id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · a（派生表）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · a（派生表）</caption>
 <thead><tr><th scope="col">id</th></tr></thead><tbody><tr><td><code>1</code></td></tr></tbody>
 </table></div>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT 2 AS id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · b（派生表）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · b（派生表）</caption>
 <thead><tr><th scope="col">id</th></tr></thead><tbody><tr><td><code>2</code></td></tr></tbody>
 </table></div>
-</div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT a.id AS left_id, b.id AS right_id FROM (SELECT 1 AS id) AS a
+LEFT JOIN (SELECT 2 AS id) AS b ON a.id = b.id
+UNION ALL
+SELECT a.id, b.id FROM (SELECT 1 AS id) AS a
+RIGHT JOIN (SELECT 2 AS id) AS b ON a.id = b.id WHERE a.id IS NULL
+ORDER BY right_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -339,23 +516,24 @@ ORDER BY right_id;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT a.id AS left_id, b.id AS right_id FROM (SELECT 1 AS id) AS a
-FULL OUTER JOIN (SELECT 2 AS id) AS b ON a.id = b.id
-ORDER BY CASE WHEN a.id IS NULL THEN 1 ELSE 0 END;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。</p>
-<div class="grid sql-input-tables">
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT 1 AS id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · a（派生表）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · a（派生表）</caption>
 <thead><tr><th scope="col">id</th></tr></thead><tbody><tr><td><code>1</code></td></tr></tbody>
 </table></div>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT 2 AS id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · b（派生表）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · b（派生表）</caption>
 <thead><tr><th scope="col">id</th></tr></thead><tbody><tr><td><code>2</code></td></tr></tbody>
 </table></div>
-</div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT a.id AS left_id, b.id AS right_id FROM (SELECT 1 AS id) AS a
+FULL OUTER JOIN (SELECT 2 AS id) AS b ON a.id = b.id
+ORDER BY CASE WHEN a.id IS NULL THEN 1 ELSE 0 END;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -374,15 +552,18 @@ ORDER BY CASE WHEN a.id IS NULL THEN 1 ELSE 0 END;</code></pre></figure>
 <section class="point" id="self-join" data-dialects="postgresql sqlserver mysql">
 <h2>自联结 匹配同一客户的订单</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT a.order_id AS earlier_id, b.order_id AS later_id
-FROM sql_notes_lab.orders AS a JOIN sql_notes_lab.orders AS b ON a.customer_id = b.customer_id AND a.order_id &lt; b.order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, customer_id FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT a.order_id AS earlier_id, b.order_id AS later_id
+FROM sql_notes_lab.orders AS a JOIN sql_notes_lab.orders AS b ON a.customer_id = b.customer_id AND a.order_id &lt; b.order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -393,15 +574,18 @@ FROM sql_notes_lab.orders AS a JOIN sql_notes_lab.orders AS b ON a.customer_id =
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT a.order_id AS earlier_id, b.order_id AS later_id
-FROM orders AS a JOIN orders AS b ON a.customer_id = b.customer_id AND a.order_id &lt; b.order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, customer_id FROM orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT a.order_id AS earlier_id, b.order_id AS later_id
+FROM orders AS a JOIN orders AS b ON a.customer_id = b.customer_id AND a.order_id &lt; b.order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -412,15 +596,18 @@ FROM orders AS a JOIN orders AS b ON a.customer_id = b.customer_id AND a.order_i
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT a.order_id AS earlier_id, b.order_id AS later_id
-FROM dbo.orders AS a JOIN dbo.orders AS b ON a.customer_id = b.customer_id AND a.order_id &lt; b.order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, customer_id FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT a.order_id AS earlier_id, b.order_id AS later_id
+FROM dbo.orders AS a JOIN dbo.orders AS b ON a.customer_id = b.customer_id AND a.order_id &lt; b.order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -438,23 +625,27 @@ FROM dbo.orders AS a JOIN dbo.orders AS b ON a.customer_id = b.customer_id AND a
 <section class="point" id="cross-join" data-dialects="postgresql sqlserver mysql">
 <h2>CROSS JOIN 生成行的组合</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT c.name, p.name AS product FROM sql_notes_lab.customers AS c
-CROSS JOIN sql_notes_lab.products AS p
-WHERE c.customer_id IN (1, 2) AND p.product_id = 4 ORDER BY c.customer_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。</p>
-<div class="grid sql-input-tables">
+
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT customer_id, name FROM sql_notes_lab.customers WHERE customer_id IN (1, 2)
+ORDER BY customer_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · customers（相关行）</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr></tbody>
 </table></div>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT product_id, name FROM sql_notes_lab.products WHERE product_id = 4
+ORDER BY product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · products（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · products（相关行）</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>4</code></td><td><code>Pen</code></td></tr></tbody>
 </table></div>
-</div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT c.name, p.name AS product FROM sql_notes_lab.customers AS c
+CROSS JOIN sql_notes_lab.products AS p
+WHERE c.customer_id IN (1, 2) AND p.product_id = 4 ORDER BY c.customer_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -462,23 +653,27 @@ WHERE c.customer_id IN (1, 2) AND p.product_id = 4 ORDER BY c.customer_id;</code
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT c.name, p.name AS product FROM dbo.customers AS c
-CROSS JOIN dbo.products AS p
-WHERE c.customer_id IN (1, 2) AND p.product_id = 4 ORDER BY c.customer_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。</p>
-<div class="grid sql-input-tables">
+
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT customer_id, name FROM dbo.customers WHERE customer_id IN (1, 2)
+ORDER BY customer_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · customers（相关行）</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr></tbody>
 </table></div>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT product_id, name FROM dbo.products WHERE product_id = 4
+ORDER BY product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · products（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · products（相关行）</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>4</code></td><td><code>Pen</code></td></tr></tbody>
 </table></div>
-</div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT c.name, p.name AS product FROM dbo.customers AS c
+CROSS JOIN dbo.products AS p
+WHERE c.customer_id IN (1, 2) AND p.product_id = 4 ORDER BY c.customer_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -486,23 +681,27 @@ WHERE c.customer_id IN (1, 2) AND p.product_id = 4 ORDER BY c.customer_id;</code
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT c.name, p.name AS product FROM customers AS c
-CROSS JOIN products AS p
-WHERE c.customer_id IN (1, 2) AND p.product_id = 4 ORDER BY c.customer_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。</p>
-<div class="grid sql-input-tables">
+
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT customer_id, name FROM customers WHERE customer_id IN (1, 2)
+ORDER BY customer_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · customers（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · customers（相关行）</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>1</code></td><td><code>Ana</code></td></tr><tr><td><code>2</code></td><td><code>Bo</code></td></tr></tbody>
 </table></div>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT product_id, name FROM products WHERE product_id = 4
+ORDER BY product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · products（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · products（相关行）</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead><tbody><tr><td><code>4</code></td><td><code>Pen</code></td></tr></tbody>
 </table></div>
-</div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT c.name, p.name AS product FROM customers AS c
+CROSS JOIN products AS p
+WHERE c.customer_id IN (1, 2) AND p.product_id = 4 ORDER BY c.customer_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>

@@ -25,8 +25,8 @@
 <h2>MERGE INTO · 按主键同步来源数据</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-version">PostgreSQL 15+</span></p>
 <p>ON 定义哪两行代表同一个对象。每行按顺序执行首个成立的 WHEN 分支。将来源按键去重，避免同一目标行被多次修改。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="目标 · 原库存" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="MERGE INTO pg_native_inventory"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT sku, qty FROM pg_native_inventory ORDER BY sku;" role="region" aria-label="目标 · 原库存" tabindex="0">
 <table class="sql-result"><caption>目标 · 原库存</caption>
 <thead><tr><th scope="col">sku</th><th scope="col">qty</th></tr></thead>
 <tbody>
@@ -34,7 +34,7 @@
 <tr><td><code>2</code></td><td><code>8</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="来源 · 最新库存" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT sku, qty FROM (VALUES (1, 7), (3, 4)) AS source(sku, qty) ORDER BY sku;" role="region" aria-label="来源 · 最新库存" tabindex="0">
 <table class="sql-result"><caption>来源 · 最新库存</caption>
 <thead><tr><th scope="col">sku</th><th scope="col">qty</th></tr></thead>
 <tbody>
@@ -71,8 +71,8 @@ SELECT sku, qty FROM pg_native_inventory ORDER BY sku;</code></pre></figure>
 <h2>MERGE · 停用来源已缺失的记录</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-version">PostgreSQL 17+</span></p>
 <p>完整快照适合使用 BY SOURCE 分支处理缺失行。这里把旧行停用，并用 merge_action() 返回动作。只传增量时，来源中缺一行可能仅意味着该行本次未更新。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="目标 · 同步前" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="MERGE INTO pg_native_snapshot"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT sku, qty, active FROM pg_native_snapshot ORDER BY sku;" role="region" aria-label="目标 · 同步前" tabindex="0">
 <table class="sql-result"><caption>目标 · 同步前</caption>
 <thead><tr><th scope="col">sku</th><th scope="col">qty</th><th scope="col">active</th></tr></thead>
 <tbody>
@@ -80,7 +80,7 @@ SELECT sku, qty FROM pg_native_inventory ORDER BY sku;</code></pre></figure>
 <tr><td><code>2</code></td><td><code>8</code></td><td><code>true</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="来源 · 完整快照" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT 1 AS sku, 5 AS qty;" role="region" aria-label="来源 · 完整快照" tabindex="0">
 <table class="sql-result"><caption>来源 · 完整快照</caption>
 <thead><tr><th scope="col">sku</th><th scope="col">qty</th></tr></thead>
 <tbody>
@@ -118,15 +118,15 @@ RETURNING merge_action() AS action, target.sku, target.active;</code></span></ca
 <h2>ON CONFLICT · 只接受更晚的事件</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-version">PostgreSQL 9.5+</span></p>
 <p>在唯一键冲突时，EXCLUDED 表示尝试插入的新行。更新条件筛掉过期事件。RETURNING 只返回实际写入的行，本例是空结果。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="目标 · 已保存状态" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="INSERT INTO pg_native_events AS saved"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, seq, stage FROM pg_native_events ORDER BY id;" role="region" aria-label="目标 · 已保存状态" tabindex="0">
 <table class="sql-result"><caption>目标 · 已保存状态</caption>
 <thead><tr><th scope="col">id</th><th scope="col">seq</th><th scope="col">stage</th></tr></thead>
 <tbody>
 <tr><td><code>1</code></td><td><code>2</code></td><td><code>ready</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="来源 · 晚到的旧事件" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT 1 AS id, 1 AS seq, &#x27;pending&#x27; AS stage;" role="region" aria-label="来源 · 晚到的旧事件" tabindex="0">
 <table class="sql-result"><caption>来源 · 晚到的旧事件</caption>
 <thead><tr><th scope="col">id</th><th scope="col">seq</th><th scope="col">stage</th></tr></thead>
 <tbody>
@@ -160,8 +160,8 @@ RETURNING id, seq, stage;</code></span></caption>
 <h2>RETURNING OLD / NEW · 取同一次写入的旧值和新值</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-version">PostgreSQL 18+</span></p>
 <p>使用 OLD、NEW 引用更新的两个版本。数量变化由同一次写入返回，应用可以直接使用。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="更新前" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="UPDATE pg_native_returning"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, qty FROM pg_native_returning WHERE id = 1;" role="region" aria-label="更新前" tabindex="0">
 <table class="sql-result"><caption>更新前</caption>
 <thead><tr><th scope="col">id</th><th scope="col">qty</th></tr></thead>
 <tbody>
@@ -191,15 +191,15 @@ RETURNING id, OLD.qty AS before_qty, NEW.qty AS after_qty;</code></span></captio
 <h2>ON CONFLICT DO SELECT · 查找或创建</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-version">PostgreSQL 19+</span></p>
 <p>发生冲突时读取已有行。RETURNING 必须写出要返回的内容。这里请求写入 incoming，最终读到已保存的 kept。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="已有记录" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="INSERT INTO pg_native_get VALUES (1, &#x27;incoming&#x27;)"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, label FROM pg_native_get WHERE id = 1;" role="region" aria-label="已有记录" tabindex="0">
 <table class="sql-result"><caption>已有记录</caption>
 <thead><tr><th scope="col">id</th><th scope="col">label</th></tr></thead>
 <tbody>
 <tr><td><code>1</code></td><td><code>kept</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="尝试插入" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT 1 AS id, &#x27;incoming&#x27; AS label;" role="region" aria-label="尝试插入" tabindex="0">
 <table class="sql-result"><caption>尝试插入</caption>
 <thead><tr><th scope="col">id</th><th scope="col">label</th></tr></thead>
 <tbody>
@@ -229,8 +229,8 @@ ON CONFLICT (id) DO SELECT RETURNING id, label;</code></span></caption>
 <h2>MERGE · 条件优先级、DELETE 和 DO NOTHING</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-version">PostgreSQL 17+</span></p>
 <p>一个候选行只执行首个满足条件的 WHEN。本例优先删除已废弃项，再更新改量项。没有变化的匹配行进入 DO NOTHING。返回删除动作时取目标旧值。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="目标" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="WITH changed AS ("><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, qty FROM pg_merge_rules ORDER BY id;" role="region" aria-label="目标" tabindex="0">
 <table class="sql-result"><caption>目标</caption>
 <thead><tr><th scope="col">id</th><th scope="col">qty</th></tr></thead>
 <tbody>
@@ -239,7 +239,7 @@ ON CONFLICT (id) DO SELECT RETURNING id, label;</code></span></caption>
 <tr><td><code>3</code></td><td><code>2</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="来源" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, qty, obsolete FROM (VALUES (1,7,false),(2,8,false),(3,2,true)) AS s(id,qty,obsolete) ORDER BY id;" role="region" aria-label="来源" tabindex="0">
 <table class="sql-result"><caption>来源</caption>
 <thead><tr><th scope="col">id</th><th scope="col">qty</th><th scope="col">obsolete</th></tr></thead>
 <tbody>
@@ -288,15 +288,15 @@ SELECT action,id,qty FROM changed ORDER BY id;</code></span></caption>
 <h2>MERGE · 用 GROUP BY 整理重复来源</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-version">PostgreSQL 17+</span></p>
 <p>多条来源记录匹配并试图改同一目标行会报错。先按业务键确定规则。这里把各渠道发来的增量求和，再合并。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="目标" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="MERGE INTO pg_merge_delta"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, qty FROM pg_merge_delta ORDER BY id;" role="region" aria-label="目标" tabindex="0">
 <table class="sql-result"><caption>目标</caption>
 <thead><tr><th scope="col">id</th><th scope="col">qty</th></tr></thead>
 <tbody>
 <tr><td><code>1</code></td><td><code>5</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="到货增量" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, delta FROM (VALUES (1,2),(1,3)) AS v(id,delta) ORDER BY id, delta;" role="region" aria-label="到货增量" tabindex="0">
 <table class="sql-result"><caption>到货增量</caption>
 <thead><tr><th scope="col">id</th><th scope="col">delta</th></tr></thead>
 <tbody>
@@ -341,15 +341,15 @@ RETURNING t.id,t.qty;</code></span></caption>
 <h2>ON CONFLICT ON CONSTRAINT · 指定命名约束</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-version">PostgreSQL 9.5+</span></p>
 <p>指定命名唯一约束时，冲突处理只由该约束仲裁。DO NOTHING 跳过匹配行，RETURNING 确认哪些行实际插入。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="已有邮件" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="INSERT INTO pg_mail_queue VALUES (&#x27;a@example.test&#x27;),"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT email FROM pg_mail_queue ORDER BY email;" role="region" aria-label="已有邮件" tabindex="0">
 <table class="sql-result"><caption>已有邮件</caption>
 <thead><tr><th scope="col">email</th></tr></thead>
 <tbody>
 <tr><td><code>a@example.test</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="待插入" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT email FROM (VALUES (&#x27;a@example.test&#x27;),(&#x27;b@example.test&#x27;)) AS v(email) ORDER BY email;" role="region" aria-label="待插入" tabindex="0">
 <table class="sql-result"><caption>待插入</caption>
 <thead><tr><th scope="col">email</th></tr></thead>
 <tbody>
@@ -382,8 +382,8 @@ RETURNING email;</code></span></caption>
 <h2>OVERRIDING SYSTEM VALUE / USER VALUE · 迁移标识列</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-version">PostgreSQL 10+</span></p>
 <p>ALWAYS 标识列默认拒绝显式 id。迁移保留编号用 SYSTEM VALUE。重新编号用 USER VALUE，显式 id 被忽略。保留历史编号时应单独核对序列的下一值。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="两次待插入" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="INSERT INTO pg_identity_move"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT provided_id, label FROM (VALUES (50,&#x27;保留编号&#x27;),(99,&#x27;分配编号&#x27;)) AS v(provided_id,label) ORDER BY provided_id;" role="region" aria-label="两次待插入" tabindex="0">
 <table class="sql-result"><caption>两次待插入</caption>
 <thead><tr><th scope="col">provided_id</th><th scope="col">label</th></tr></thead>
 <tbody>
@@ -414,8 +414,8 @@ SELECT id,label FROM pg_identity_move ORDER BY id;</code></pre></figure>
 <h2>DELETE USING 与可写 CTE · 移动后归档</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span></p>
 <p>USING 引入联结来源。DELETE RETURNING 产生被删除的行，用同一语句中的 INSERT 保存到归档表。整个操作受同一事务约束。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="工作表" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="WITH moved AS ("><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, state FROM pg_live_items ORDER BY id;" role="region" aria-label="工作表" tabindex="0">
 <table class="sql-result"><caption>工作表</caption>
 <thead><tr><th scope="col">id</th><th scope="col">state</th></tr></thead>
 <tbody>
@@ -423,7 +423,7 @@ SELECT id,label FROM pg_identity_move ORDER BY id;</code></pre></figure>
 <tr><td><code>2</code></td><td><code>open</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="要归档的编号" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT 1 AS id;" role="region" aria-label="要归档的编号" tabindex="0">
 <table class="sql-result"><caption>要归档的编号</caption>
 <thead><tr><th scope="col">id</th></tr></thead>
 <tbody>
@@ -462,8 +462,8 @@ RETURNING id,state;</code></span></caption>
 <h2>UPDATE FROM · 让每个目标只联到一行</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span></p>
 <p>从来源取值时应约束每个目标键只匹配一条来源。本例先汇总一批加价，再回写并返回新价。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="更新前" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="UPDATE pg_price_edit"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT sku, price FROM pg_price_edit ORDER BY sku;" role="region" aria-label="更新前" tabindex="0">
 <table class="sql-result"><caption>更新前</caption>
 <thead><tr><th scope="col">sku</th><th scope="col">price</th></tr></thead>
 <tbody>
@@ -471,7 +471,7 @@ RETURNING id,state;</code></span></caption>
 <tr><td><code>2</code></td><td><code>30</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="调价明细" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT sku, delta FROM (VALUES (1,1),(1,2)) AS v(sku,delta) ORDER BY sku, delta;" role="region" aria-label="调价明细" tabindex="0">
 <table class="sql-result"><caption>调价明细</caption>
 <thead><tr><th scope="col">sku</th><th scope="col">delta</th></tr></thead>
 <tbody>
@@ -578,7 +578,7 @@ SELECT id,qty FROM pg_copy_conversion ORDER BY id;</code></pre></figure>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span></p>
 <p>COPY 子查询可显式控制导出列和顺序。使用 STDOUT 避免把路径交给服务器。psql 的反斜杠 copy 可在客户端读写本地文件。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="输入" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, label FROM (VALUES (2,&#x27;Bo&#x27;),(1,&#x27;Ana&#x27;)) AS v(id,label) ORDER BY id DESC;" role="region" aria-label="输入" tabindex="0">
 <table class="sql-result"><caption>输入</caption>
 <thead><tr><th scope="col">id</th><th scope="col">label</th></tr></thead>
 <tbody>
@@ -639,8 +639,8 @@ SELECT id,label FROM pg_client_copy;</code></pre></figure>
 <h2>ON CONFLICT · 推断部分唯一索引</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span></p>
 <p>冲突目标含索引谓词。待写入的行满足 active，命中部分唯一索引后按键更新。停用行不在这个索引内，仍可共享同一邮箱。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="现有账号" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="INSERT INTO pg_partial_conflict VALUES (&#x27;a@example.test&#x27;,true,&#x27;Ana&#x27;)"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT email, active, name FROM pg_partial_conflict ORDER BY active DESC;" role="region" aria-label="现有账号" tabindex="0">
 <table class="sql-result"><caption>现有账号</caption>
 <thead><tr><th scope="col">email</th><th scope="col">active</th><th scope="col">name</th></tr></thead>
 <tbody>

@@ -25,8 +25,8 @@
 <h2>MERGE INTO · 同步库存并返回动作</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>ON 只负责用业务键配对。WHEN 控制写入动作。让来源每个键最多出现一次。MERGE 必须用分号结束。结果用 $action 区分更新与插入，再按 sku 排序。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="目标 · 原库存" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="DECLARE @changes TABLE"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT sku, qty FROM #native_inventory ORDER BY sku;" role="region" aria-label="目标 · 原库存" tabindex="0">
 <table class="sql-result"><caption>目标 · 原库存</caption>
 <thead><tr><th scope="col">sku</th><th scope="col">qty</th></tr></thead>
 <tbody>
@@ -34,7 +34,7 @@
 <tr><td><code>2</code></td><td><code>8</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="来源 · 变更清单" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT sku, qty FROM (VALUES (1, 7), (3, 4)) AS source(sku, qty) ORDER BY sku;" role="region" aria-label="来源 · 变更清单" tabindex="0">
 <table class="sql-result"><caption>来源 · 变更清单</caption>
 <thead><tr><th scope="col">sku</th><th scope="col">qty</th></tr></thead>
 <tbody>
@@ -72,8 +72,8 @@ SELECT action_name, sku, qty FROM @changes ORDER BY sku;</code></pre></figure>
 <h2>WHEN NOT MATCHED BY SOURCE · 停用缺失目标行</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>当来源是完整快照，可处理在目标中存在但来源已无的键。这里停用旧行并返回结果。如果来源只是增量，缺失键可能只是本次没变。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="同步前" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="MERGE INTO #native_active"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT sku, active FROM #native_active ORDER BY sku;" role="region" aria-label="同步前" tabindex="0">
 <table class="sql-result"><caption>同步前</caption>
 <thead><tr><th scope="col">sku</th><th scope="col">active</th></tr></thead>
 <tbody>
@@ -81,7 +81,7 @@ SELECT action_name, sku, qty FROM @changes ORDER BY sku;</code></pre></figure>
 <tr><td><code>2</code></td><td><code>1</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="来源 · 完整快照" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT 1 AS sku;" role="region" aria-label="来源 · 完整快照" tabindex="0">
 <table class="sql-result"><caption>来源 · 完整快照</caption>
 <thead><tr><th scope="col">sku</th></tr></thead>
 <tbody>
@@ -119,8 +119,8 @@ OUTPUT $action AS action_name, inserted.sku, inserted.active;</code><span class=
 <h2>OUTPUT · 在一次 UPDATE 中返回旧值和新值</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>deleted 引用更新前的行，inserted 引用更新后的行。客户端在事务提交成功后再把结果当作已落地的变更。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="更新前" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="UPDATE #native_output"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, qty FROM #native_output WHERE id = 1;" role="region" aria-label="更新前" tabindex="0">
 <table class="sql-result"><caption>更新前</caption>
 <thead><tr><th scope="col">id</th><th scope="col">qty</th></tr></thead>
 <tbody>
@@ -194,8 +194,8 @@ SELECT @error_number AS error_number, @failed_state AS state_before_rollback,
 <h2>MERGE · 条件匹配后删除并返回原值</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>两个 WHEN MATCHED 可分别承担 UPDATE 和 DELETE。第一支需要 AND 条件。删除时用 deleted 读原值，inserted 对该行返回 NULL。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="同步前" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="DECLARE @changes TABLE"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, qty FROM #native_merge_rules ORDER BY id;" role="region" aria-label="同步前" tabindex="0">
 <table class="sql-result"><caption>同步前</caption>
 <thead><tr><th scope="col">id</th><th scope="col">qty</th></tr></thead>
 <tbody>
@@ -203,7 +203,7 @@ SELECT @error_number AS error_number, @failed_state AS state_before_rollback,
 <tr><td><code>2</code></td><td><code>8</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="来源记录" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, qty, retired FROM (VALUES (1,7,0),(2,8,1)) AS s(id,qty,retired) ORDER BY id;" role="region" aria-label="来源记录" tabindex="0">
 <table class="sql-result"><caption>来源记录</caption>
 <thead><tr><th scope="col">id</th><th scope="col">qty</th><th scope="col">retired</th></tr></thead>
 <tbody>
@@ -239,15 +239,15 @@ SELECT operation,id,old_qty,new_qty FROM @changes ORDER BY id;</code></pre></fig
 <h2>MERGE · 捕获同一目标被更改两次</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>在无外层事务的练习连接执行。两个来源行都匹配同一个目标并要求更新，SQL Server 拒绝本次写入。正式同步前先按键去重或汇总。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="库存" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="DECLARE @error int"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT sku, qty FROM #native_duplicate_source ORDER BY sku;" role="region" aria-label="库存" tabindex="0">
 <table class="sql-result"><caption>库存</caption>
 <thead><tr><th scope="col">sku</th><th scope="col">qty</th></tr></thead>
 <tbody>
 <tr><td><code>1</code></td><td><code>5</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="重复来源" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT sku, qty FROM (VALUES (1,7),(1,8)) AS s(sku,qty) ORDER BY sku, qty;" role="region" aria-label="重复来源" tabindex="0">
 <table class="sql-result"><caption>重复来源</caption>
 <thead><tr><th scope="col">sku</th><th scope="col">qty</th></tr></thead>
 <tbody>
@@ -285,15 +285,15 @@ SELECT @error AS error_number,qty FROM #native_duplicate_source;</code></pre></f
 <h2>UPDATE FROM · 汇总来源后修改目标</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>先 GROUP BY 确保每个商品只有一个变更值。OUTPUT 返回此次写入读到的旧价与写后的新价。存在多条候选来源时更新结果没有可靠定义。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="当前价格" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="UPDATE p SET"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT sku, price FROM #native_adjust_price ORDER BY sku;" role="region" aria-label="当前价格" tabindex="0">
 <table class="sql-result"><caption>当前价格</caption>
 <thead><tr><th scope="col">sku</th><th scope="col">price</th></tr></thead>
 <tbody>
 <tr><td><code>1</code></td><td><code>20</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="调整" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT sku, delta FROM (VALUES (1,1),(1,2)) AS d(sku,delta) ORDER BY sku, delta;" role="region" aria-label="调整" tabindex="0">
 <table class="sql-result"><caption>调整</caption>
 <thead><tr><th scope="col">sku</th><th scope="col">delta</th></tr></thead>
 <tbody>
@@ -330,8 +330,8 @@ JOIN (SELECT sku,SUM(delta) AS delta FROM (VALUES (1,1),(1,2)) AS d(sku,delta)
 <h2>DELETE 目标别名 FROM · 删除匹配的队列项</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>第一个别名是实际修改对象，第二个 FROM 提供联结。OUTPUT 能直接取得被删除的记录。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="队列" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="DELETE q OUTPUT"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, label FROM #native_delete_queue ORDER BY id;" role="region" aria-label="队列" tabindex="0">
 <table class="sql-result"><caption>队列</caption>
 <thead><tr><th scope="col">id</th><th scope="col">label</th></tr></thead>
 <tbody>
@@ -339,7 +339,7 @@ JOIN (SELECT sku,SUM(delta) AS delta FROM (VALUES (1,1),(1,2)) AS d(sku,delta)
 <tr><td><code>2</code></td><td><code>open</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="选中的删除键" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT 1 AS id;" role="region" aria-label="选中的删除键" tabindex="0">
 <table class="sql-result"><caption>选中的删除键</caption>
 <thead><tr><th scope="col">id</th></tr></thead>
 <tbody>
@@ -369,8 +369,8 @@ FROM #native_delete_queue AS q JOIN (VALUES (1)) AS picked(id) ON q.id=picked.id
 <h2>DML TOP · 先定义顺序再分批写入</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>UPDATE TOP 自身没有指定行序。这里用可更新 CTE 按优先级选一条待办，编号打破并列，实际写入的编号从 OUTPUT 返回。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="待办" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts=";WITH batch AS ("><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, priority, done FROM #native_work ORDER BY id;" role="region" aria-label="待办" tabindex="0">
 <table class="sql-result"><caption>待办</caption>
 <thead><tr><th scope="col">id</th><th scope="col">priority</th><th scope="col">done</th></tr></thead>
 <tbody>
@@ -408,8 +408,8 @@ UPDATE batch SET done=1 OUTPUT inserted.id,inserted.done;</code><span class="sql
 <h2>INSERT … EXEC · 将过程结果追加到表</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>目标列按位置接收过程返回的结果集。目标列类型需兼容。这里用 sp_executesql 生成固定的两行，无需先创建自定义存储过程。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="将接收的行" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="INSERT INTO #native_capture"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, qty FROM (VALUES (1,5),(2,8)) AS src(id,qty) ORDER BY id;" role="region" aria-label="将接收的行" tabindex="0">
 <table class="sql-result"><caption>将接收的行</caption>
 <thead><tr><th scope="col">id</th><th scope="col">qty</th></tr></thead>
 <tbody>
@@ -440,8 +440,8 @@ SELECT id,qty FROM #native_capture ORDER BY id;</code></pre></figure>
 <h2>SET IDENTITY_INSERT · 保留历史主键</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>每个会话同一时刻只允许一张表开启此选项。插入大于当前 identity 的显式值会推进计数。本例恢复 OFF 后再测试自动分配。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="准备迁移" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="SET IDENTITY_INSERT #native_move ON"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT 50 AS historical_id, &#x27;migrated&#x27; AS label UNION ALL SELECT NULL, &#x27;new&#x27; ORDER BY historical_id DESC;" role="region" aria-label="准备迁移" tabindex="0">
 <table class="sql-result"><caption>准备迁移</caption>
 <thead><tr><th scope="col">historical_id</th><th scope="col">label</th></tr></thead>
 <tbody>
@@ -475,7 +475,7 @@ SELECT id,label FROM #native_move ORDER BY id;</code></pre></figure>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>用投影定义新表内容和推导的列类型。希望保留原表约束、索引或触发器时，需要再单独定义。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="来源" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, qty FROM (VALUES (1,5),(2,8)) AS src(id,qty) ORDER BY id;" role="region" aria-label="来源" tabindex="0">
 <table class="sql-result"><caption>来源</caption>
 <thead><tr><th scope="col">id</th><th scope="col">qty</th></tr></thead>
 <tbody>
@@ -564,8 +564,8 @@ FROM OPENROWSET(BULK &#x27;C:\sql-lab\native-read.txt&#x27;, SINGLE_CLOB) AS f;<
 <h2>OUTPUT INTO · 区分写入镜像与触发器之后</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>使用 SSMS 或 sqlcmd，在 SQLNotesLab 的新连接整段运行。无 INTO 的 OUTPUT 不能用于已启用同类触发器的目标表。INTO 捕获 AFTER 触发器运行前的行镜像。成功取得结果后回滚演练对象。业务代码在提交成功后使用返回值。批次中途中断时，在同一连接先检查事务并回滚，再关闭练习连接。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="写入前" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="DECLARE @images TABLE"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, qty, audited FROM dbo.native_output_trigger_check WHERE id = 1;" role="region" aria-label="写入前" tabindex="0">
 <table class="sql-result"><caption>写入前</caption>
 <thead><tr><th scope="col">id</th><th scope="col">qty</th><th scope="col">audited</th></tr></thead>
 <tbody>

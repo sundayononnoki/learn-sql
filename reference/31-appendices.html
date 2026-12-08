@@ -55,7 +55,7 @@ SELECT order_id, product_id, qty
 FROM order_items WHERE order_id = 101 ORDER BY product_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0" data-preview-sql="SELECT order_id, product_id, qty FROM order_items WHERE (order_id = 101 AND product_id = 1) OR (order_id = 101 AND product_id = 4) ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 相关行</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th></tr></thead>
 <tbody>

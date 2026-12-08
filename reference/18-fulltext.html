@@ -304,7 +304,7 @@ WHERE MATCH(body) AGAINST(&#x27;订单&#x27; IN BOOLEAN MODE);</code></pre></fig
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>全文检索按词项和语言规则查找。PostgreSQL 可用 tsvector 和 GIN 表达式索引。SQL Server 要有全文检索组件，先建立目录与索引并等填充完成，再查询。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="docs · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT doc_id, title, body FROM docs ORDER BY doc_id;" role="region" aria-label="docs · 执行前练习数据" tabindex="0">
 <table class="sql-result"><caption>docs · 执行前练习数据</caption>
 <thead><tr><th scope="col">doc_id</th><th scope="col">title</th><th scope="col">body</th></tr></thead>
 <tbody>

@@ -137,8 +137,8 @@ SELECT
 <h2>计算列与 PERSISTED</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span><span class="dialect-version">SQL Server 2025 · 独立练习库 · 需要创建表及修改对应架构的权限</span></p>
 <p>计算列表达式使用同一行的列。PERSISTED 物理存储计算值，基础列改变时自动更新。计算列索引另有表达式确定性、精度、允许类型和会话 SET 要求。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="更新前" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="UPDATE dbo.d54_line"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, qty, price, total FROM dbo.d54_line WHERE id = 1;" role="region" aria-label="更新前" tabindex="0">
 <table class="sql-result"><caption>更新前</caption>
 <thead><tr><th scope="col">id</th><th scope="col">qty</th><th scope="col">price</th><th scope="col">total</th></tr></thead>
 <tbody>

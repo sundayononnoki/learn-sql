@@ -338,7 +338,7 @@ SELECT customer_id, name FROM customers WHERE customer_id &lt; 0;
 SELECT ROW_COUNT();</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0" data-preview-sql="SELECT customer_id, name, city FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 练习数据</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th><th scope="col">city</th></tr></thead>
 <tbody>
@@ -378,7 +378,7 @@ SELECT product_id, name FROM w3_stationery ORDER BY product_id;
 SHOW INDEX FROM w3_stationery;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 将复制的行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 将复制的行" tabindex="0" data-preview-sql="SELECT product_id, name FROM products WHERE product_id IN (3, 4) ORDER BY product_id;">
 <table class="sql-result"><caption>products · 将复制的行</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead>
 <tbody>
@@ -459,7 +459,7 @@ VALUES (N&#x27;Eli&#x27;), (N&#x27;Fay&#x27;);</code></pre></figure>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>用 INSERT SELECT 把结果写入已有目标表。创建新表时 PostgreSQL 使用 CREATE TABLE AS，SQL Server 常用 SELECT INTO。下面只复制两条文具记录。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0" data-preview-sql="SELECT product_id, name, category, price, listed_on FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 执行前练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th><th scope="col">category</th><th scope="col">price</th><th scope="col">listed_on</th></tr></thead>
 <tbody>
@@ -510,7 +510,7 @@ INSERT INTO ch19_shanghai (name) SELECT name FROM customers WHERE city = &#x27;�
 SELECT name FROM ch19_shanghai;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0" data-preview-sql="SELECT customer_id, name, city FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 练习数据</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th><th scope="col">city</th></tr></thead>
 <tbody>

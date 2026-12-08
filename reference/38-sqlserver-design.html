@@ -25,15 +25,15 @@
 <h2>FOR SYSTEM_TIME · 读取系统维护的历史版本</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span><span class="dialect-version">SQL Server 2016+</span></p>
 <p>先连接专用 SQLNotesLab，确认当前没有事务、两张同名表尚未创建。整段按自动提交模式首次运行，建表后会保留演示表和历史表。插入与更新分开提交，创建两个有效期间。历史时间由系统按 UTC 记录，本例只投影稳定的业务值。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="更新前的当前行" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="WAITFOR DELAY &#x27;00:00:00.050&#x27;"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, qty FROM dbo.native_temporal_inventory WHERE id = 1;" role="region" aria-label="更新前的当前行" tabindex="0">
 <table class="sql-result"><caption>更新前的当前行</caption>
 <thead><tr><th scope="col">id</th><th scope="col">qty</th></tr></thead>
 <tbody>
 <tr><td><code>1</code></td><td><code>5</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="将写入的新值" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT 1 AS id, 7 AS qty;" role="region" aria-label="将写入的新值" tabindex="0">
 <table class="sql-result"><caption>将写入的新值</caption>
 <thead><tr><th scope="col">id</th><th scope="col">qty</th></tr></thead>
 <tbody>
@@ -160,15 +160,15 @@ SELECT id, email, active FROM #native_accounts ORDER BY id;</code></pre></figure
 <h2>计算列 PERSISTED · 每次写入后维护派生值</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>计算列由表达式决定，PERSISTED 将结果存储起来，并在依赖列变化时更新。这里把数量从 2 改成 3，行金额从 19.00 变成 28.50。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="更新前的明细" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="UPDATE #native_invoice"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, qty, unit_price, line_total FROM #native_invoice WHERE id = 1;" role="region" aria-label="更新前的明细" tabindex="0">
 <table class="sql-result"><caption>更新前的明细</caption>
 <thead><tr><th scope="col">id</th><th scope="col">qty</th><th scope="col">unit_price</th><th scope="col">line_total</th></tr></thead>
 <tbody>
 <tr><td><code>1</code></td><td><code>2</code></td><td><code>9.50</code></td><td><code>19.00</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="更新数量" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT 1 AS id, 3 AS qty;" role="region" aria-label="更新数量" tabindex="0">
 <table class="sql-result"><caption>更新数量</caption>
 <thead><tr><th scope="col">id</th><th scope="col">qty</th></tr></thead>
 <tbody>

@@ -22,22 +22,25 @@
 <section class="point" id="integrity" data-dialects="postgresql sqlserver mysql">
 <h2>数据完整性 筛查无订单的明细</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT COUNT(*) AS orphan_lines FROM sql_notes_lab.order_items AS i
-WHERE NOT EXISTS (SELECT 1 FROM sql_notes_lab.orders AS o WHERE o.order_id = i.order_id);</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。</p>
-<div class="grid sql-input-tables">
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, product_id FROM sql_notes_lab.order_items
+ORDER BY order_id, product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · order_items" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · order_items</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>101</code></td><td><code>4</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>3</code></td></tr><tr><td><code>104</code></td><td><code>1</code></td></tr></tbody>
 </table></div>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
-</div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT COUNT(*) AS orphan_lines FROM sql_notes_lab.order_items AS i
+WHERE NOT EXISTS (SELECT 1 FROM sql_notes_lab.orders AS o WHERE o.order_id = i.order_id);</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -48,22 +51,25 @@ WHERE NOT EXISTS (SELECT 1 FROM sql_notes_lab.orders AS o WHERE o.order_id = i.o
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT COUNT(*) AS orphan_lines FROM order_items AS i
-WHERE NOT EXISTS (SELECT 1 FROM orders AS o WHERE o.order_id = i.order_id);</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。</p>
-<div class="grid sql-input-tables">
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, product_id FROM order_items
+ORDER BY order_id, product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · order_items" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · order_items</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>101</code></td><td><code>4</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>3</code></td></tr><tr><td><code>104</code></td><td><code>1</code></td></tr></tbody>
 </table></div>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id FROM orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
-</div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT COUNT(*) AS orphan_lines FROM order_items AS i
+WHERE NOT EXISTS (SELECT 1 FROM orders AS o WHERE o.order_id = i.order_id);</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -74,22 +80,25 @@ WHERE NOT EXISTS (SELECT 1 FROM orders AS o WHERE o.order_id = i.order_id);</cod
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT COUNT(*) AS orphan_lines FROM dbo.order_items AS i
-WHERE NOT EXISTS (SELECT 1 FROM dbo.orders AS o WHERE o.order_id = i.order_id);</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。</p>
-<div class="grid sql-input-tables">
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, product_id FROM dbo.order_items
+ORDER BY order_id, product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · order_items" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · order_items</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>101</code></td><td><code>4</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>3</code></td></tr><tr><td><code>104</code></td><td><code>1</code></td></tr></tbody>
 </table></div>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
-</div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT COUNT(*) AS orphan_lines FROM dbo.order_items AS i
+WHERE NOT EXISTS (SELECT 1 FROM dbo.orders AS o WHERE o.order_id = i.order_id);</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -130,14 +139,14 @@ DROP ROLE path_order_reader;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
+<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。在专用练习实例，用具备 CREATE ROLE、DROP ROLE 及该表 SELECT 授权权的管理账号。确认角色名未占用，CREATE 成功后再执行后续语句。</p>
 <figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE ROLE 'path_order_reader';
 GRANT SELECT ON learn_sql_lab.orders TO 'path_order_reader';
 SHOW GRANTS FOR 'path_order_reader';
 REVOKE SELECT ON learn_sql_lab.orders FROM 'path_order_reader';
 SHOW GRANTS FOR 'path_order_reader';
 DROP ROLE 'path_order_reader';</code></pre></figure>
-<p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。在专用练习实例，用具备 CREATE ROLE、DROP ROLE 及该表 SELECT 授权权的管理账号。确认角色名未占用，CREATE 成功后再执行后续语句。</p>
 <div class="sql-grid-viewport" role="region" aria-label="预期观察 · 授权后" tabindex="0">
 <table class="sql-result">
 <caption>预期观察 · 授权后</caption>

@@ -31,7 +31,7 @@
 FROM customers WHERE customer_id = 3;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 相关行" tabindex="0" data-preview-sql="SELECT customer_id, city FROM customers WHERE customer_id = 3 ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 相关行</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">city</th></tr></thead>
 <tbody>
@@ -57,7 +57,7 @@ FROM customers WHERE customer_id = 3;</code></pre></figure>
 FROM products ORDER BY label LIMIT 1;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, name, category FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th><th scope="col">category</th></tr></thead>
 <tbody>
@@ -88,7 +88,7 @@ FROM order_items WHERE order_id = 101 AND product_id = 1;
 SELECT (2 + 3) * 4 AS total, 20 - 5 AS difference, 10 / 4 AS quotient;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0" data-preview-sql="SELECT order_id, product_id, qty, unit_price FROM order_items WHERE order_id = 101 AND product_id = 1 ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 相关行</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th><th scope="col">unit_price</th></tr></thead>
 <tbody>
@@ -144,7 +144,7 @@ SELECT (2 + 3) * 4 AS total, 20 - 5 AS difference, 10 / 4 AS quotient;</code></p
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>用 AS 命名计算输出。数值除法用 DECIMAL 显式确认精度。拼接先用 COALESCE 指定未知值的展示文字。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 执行前练习数据" tabindex="0" data-preview-sql="SELECT order_id, product_id, qty, unit_price FROM order_items ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 执行前练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th><th scope="col">unit_price</th></tr></thead>
 <tbody>
@@ -231,7 +231,7 @@ SELECT CAST(CAST(7 AS decimal(8,2))/2 AS decimal(8,2)) AS quotient, CONCAT(&#x27
 <section class="panel" data-dialects="mysql"><h2>自测</h2><p>给编号 1 的商品试算原价加 10% 的新价，名称叫 new_price。</p><details><summary>查看答案</summary><figure><figcaption>SQL · MySQL</figcaption><pre><code data-kind="sql">SELECT ROUND(price * 1.10, 2) AS new_price FROM products WHERE product_id = 1;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 相关行" tabindex="0" data-preview-sql="SELECT product_id, price FROM products WHERE product_id = 1 ORDER BY product_id;">
 <table class="sql-result"><caption>products · 相关行</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">price</th></tr></thead>
 <tbody>

@@ -200,8 +200,8 @@ ORDER BY value;</code><span class="sql-caption-context">预期结果</span></spa
 <h2>2025：原生 json、类型化读取和局部修改</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span><span class="dialect-version">SQL Server 2025（17.x），截至 2026-11-21 官方注明原生 json 和 modify 为 GA。原生类型在所有数据库兼容级别可用。</span></p>
 <p>json 列用原生二进制格式存储对象或数组。JSON_VALUE 的 RETURNING 可从原生 json 取出指定 SQL 类型。SET 列.modify 可更新已存在的属性。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="写入前的 JSON" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="UPDATE dbo.ch61_documents"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, doc FROM dbo.ch61_documents WHERE id = 1;" role="region" aria-label="写入前的 JSON" tabindex="0">
 <table class="sql-result"><caption>写入前的 JSON</caption>
 <thead><tr><th scope="col">id</th><th scope="col">doc</th></tr></thead>
 <tbody>

@@ -22,17 +22,20 @@
 <section class="point" id="begin" data-dialects="postgresql sqlserver mysql">
 <h2>BEGIN 开启事务</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>BEGIN;
-SELECT status
-FROM sql_notes_lab.orders WHERE order_id = 101;
-ROLLBACK;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。使用当前无事务的新连接。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, status FROM sql_notes_lab.orders WHERE order_id = 101
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>BEGIN;
+SELECT status
+FROM sql_notes_lab.orders WHERE order_id = 101;
+ROLLBACK;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -43,17 +46,20 @@ ROLLBACK;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>START TRANSACTION;
-SELECT status
-FROM orders WHERE order_id = 101;
-ROLLBACK;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。使用当前无事务的新连接。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, status FROM orders WHERE order_id = 101
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>START TRANSACTION;
+SELECT status
+FROM orders WHERE order_id = 101;
+ROLLBACK;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -64,17 +70,20 @@ ROLLBACK;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>BEGIN TRANSACTION;
-SELECT status
-FROM dbo.orders WHERE order_id = 101;
-ROLLBACK TRANSACTION;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。使用当前无事务的新连接。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, status FROM dbo.orders WHERE order_id = 101
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>BEGIN TRANSACTION;
+SELECT status
+FROM dbo.orders WHERE order_id = 101;
+ROLLBACK TRANSACTION;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -92,18 +101,20 @@ ROLLBACK TRANSACTION;</code></pre></figure>
 <section class="point" id="commit" data-dialects="postgresql sqlserver mysql">
 <h2>COMMIT 确认事务写入</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE path_commit (id INT);
-BEGIN;
-INSERT INTO path_commit VALUES (1);
-COMMIT;
-SELECT id FROM path_commit;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。新连接。MySQL 使用 InnoDB（练习环境默认引擎）。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="写入前 · path_commit" tabindex="0">
+<figure><figcaption>准备 · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE path_commit (id INT);
+BEGIN;</code></pre></figure>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT id FROM path_commit;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · path_commit" tabindex="0">
 <table class="sql-result">
-<caption>写入前 · path_commit</caption>
+<caption>执行前 · path_commit</caption>
 <thead><tr><th scope="col">id</th></tr></thead><tbody><tr><td colspan="1">0 行</td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>INSERT INTO path_commit VALUES (1);
+COMMIT;
+SELECT id FROM path_commit;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -114,18 +125,20 @@ SELECT id FROM path_commit;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE path_commit (id INT);
-START TRANSACTION;
-INSERT INTO path_commit VALUES (1);
-COMMIT;
-SELECT id FROM path_commit;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。新连接。MySQL 使用 InnoDB（练习环境默认引擎）。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="写入前 · path_commit" tabindex="0">
+<figure><figcaption>准备 · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE path_commit (id INT);
+START TRANSACTION;</code></pre></figure>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT id FROM path_commit;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · path_commit" tabindex="0">
 <table class="sql-result">
-<caption>写入前 · path_commit</caption>
+<caption>执行前 · path_commit</caption>
 <thead><tr><th scope="col">id</th></tr></thead><tbody><tr><td colspan="1">0 行</td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>INSERT INTO path_commit VALUES (1);
+COMMIT;
+SELECT id FROM path_commit;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -136,18 +149,20 @@ SELECT id FROM path_commit;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>CREATE TABLE #path_commit (id INT);
-BEGIN TRANSACTION;
-INSERT INTO #path_commit VALUES (1);
-COMMIT;
-SELECT id FROM #path_commit;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。新连接。MySQL 使用 InnoDB（练习环境默认引擎）。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="写入前 · #path_commit" tabindex="0">
+<figure><figcaption>准备 · SQL Server</figcaption><pre><code>CREATE TABLE #path_commit (id INT);
+BEGIN TRANSACTION;</code></pre></figure>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT id FROM #path_commit;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · #path_commit" tabindex="0">
 <table class="sql-result">
-<caption>写入前 · #path_commit</caption>
+<caption>执行前 · #path_commit</caption>
 <thead><tr><th scope="col">id</th></tr></thead><tbody><tr><td colspan="1">0 行</td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>INSERT INTO #path_commit VALUES (1);
+COMMIT;
+SELECT id FROM #path_commit;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -165,18 +180,21 @@ SELECT id FROM #path_commit;</code></pre></figure>
 <section class="point" id="rollback" data-dialects="postgresql sqlserver mysql">
 <h2>ROLLBACK 撤销未提交写入</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>BEGIN;
-UPDATE sql_notes_lab.orders SET status = &#x27;paid&#x27; WHERE order_id = 102;
-ROLLBACK;
-SELECT status
-FROM sql_notes_lab.orders WHERE order_id = 102;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。新连接。需 SELECT 和 UPDATE 权限。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, status FROM sql_notes_lab.orders WHERE order_id = 102
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>BEGIN;
+UPDATE sql_notes_lab.orders SET status = 'paid' WHERE order_id = 102;
+ROLLBACK;
+SELECT status
+FROM sql_notes_lab.orders WHERE order_id = 102;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -187,18 +205,21 @@ FROM sql_notes_lab.orders WHERE order_id = 102;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>START TRANSACTION;
-UPDATE orders SET status = &#x27;paid&#x27; WHERE order_id = 102;
-ROLLBACK;
-SELECT status
-FROM orders WHERE order_id = 102;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。新连接。需 SELECT 和 UPDATE 权限。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, status FROM orders WHERE order_id = 102
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>START TRANSACTION;
+UPDATE orders SET status = 'paid' WHERE order_id = 102;
+ROLLBACK;
+SELECT status
+FROM orders WHERE order_id = 102;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -209,18 +230,21 @@ FROM orders WHERE order_id = 102;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>BEGIN TRANSACTION;
-UPDATE dbo.orders SET status = &#x27;paid&#x27; WHERE order_id = 102;
-ROLLBACK TRANSACTION;
-SELECT status
-FROM dbo.orders WHERE order_id = 102;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。新连接。需 SELECT 和 UPDATE 权限。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, status FROM dbo.orders WHERE order_id = 102
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>BEGIN TRANSACTION;
+UPDATE dbo.orders SET status = 'paid' WHERE order_id = 102;
+ROLLBACK TRANSACTION;
+SELECT status
+FROM dbo.orders WHERE order_id = 102;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -238,21 +262,24 @@ FROM dbo.orders WHERE order_id = 102;</code></pre></figure>
 <section class="point" id="savepoint" data-dialects="postgresql sqlserver mysql">
 <h2>SAVEPOINT 撤销部分操作</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>BEGIN;
-UPDATE sql_notes_lab.orders SET status = &#x27;paid&#x27; WHERE order_id = 102;
-SAVEPOINT path_point;
-UPDATE sql_notes_lab.orders SET status = &#x27;pending&#x27; WHERE order_id = 102;
-ROLLBACK TO SAVEPOINT path_point;
-SELECT status
-FROM sql_notes_lab.orders WHERE order_id = 102;
-ROLLBACK;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。新连接。需 SELECT 和 UPDATE 权限。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, status FROM sql_notes_lab.orders WHERE order_id = 102
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>BEGIN;
+UPDATE sql_notes_lab.orders SET status = 'paid' WHERE order_id = 102;
+SAVEPOINT path_point;
+UPDATE sql_notes_lab.orders SET status = 'pending' WHERE order_id = 102;
+ROLLBACK TO SAVEPOINT path_point;
+SELECT status
+FROM sql_notes_lab.orders WHERE order_id = 102;
+ROLLBACK;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -263,21 +290,24 @@ ROLLBACK;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>START TRANSACTION;
-UPDATE orders SET status = &#x27;paid&#x27; WHERE order_id = 102;
-SAVEPOINT path_point;
-UPDATE orders SET status = &#x27;pending&#x27; WHERE order_id = 102;
-ROLLBACK TO SAVEPOINT path_point;
-SELECT status
-FROM orders WHERE order_id = 102;
-ROLLBACK;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。新连接。需 SELECT 和 UPDATE 权限。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, status FROM orders WHERE order_id = 102
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>START TRANSACTION;
+UPDATE orders SET status = 'paid' WHERE order_id = 102;
+SAVEPOINT path_point;
+UPDATE orders SET status = 'pending' WHERE order_id = 102;
+ROLLBACK TO SAVEPOINT path_point;
+SELECT status
+FROM orders WHERE order_id = 102;
+ROLLBACK;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -288,21 +318,24 @@ ROLLBACK;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>BEGIN TRANSACTION;
-UPDATE dbo.orders SET status = &#x27;paid&#x27; WHERE order_id = 102;
-SAVE TRANSACTION path_point;
-UPDATE dbo.orders SET status = &#x27;pending&#x27; WHERE order_id = 102;
-ROLLBACK TRANSACTION path_point;
-SELECT status
-FROM dbo.orders WHERE order_id = 102;
-ROLLBACK TRANSACTION;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。新连接。需 SELECT 和 UPDATE 权限。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, status FROM dbo.orders WHERE order_id = 102
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>BEGIN TRANSACTION;
+UPDATE dbo.orders SET status = 'paid' WHERE order_id = 102;
+SAVE TRANSACTION path_point;
+UPDATE dbo.orders SET status = 'pending' WHERE order_id = 102;
+ROLLBACK TRANSACTION path_point;
+SELECT status
+FROM dbo.orders WHERE order_id = 102;
+ROLLBACK TRANSACTION;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -320,17 +353,20 @@ ROLLBACK TRANSACTION;</code></pre></figure>
 <section class="point" id="acid" data-dialects="postgresql sqlserver mysql">
 <h2>ACID 验证修改一起回滚</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>BEGIN;
-UPDATE sql_notes_lab.order_items SET qty = qty + 1 WHERE order_id = 101;
-ROLLBACK;
-SELECT COUNT(*) AS lines_count, SUM(qty) AS total_qty FROM sql_notes_lab.order_items WHERE order_id = 101;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。新连接。需 SELECT 和 UPDATE 权限。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, product_id, qty FROM sql_notes_lab.order_items WHERE order_id = 101
+ORDER BY order_id, product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · order_items（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · order_items（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2</code></td></tr><tr><td><code>101</code></td><td><code>4</code></td><td><code>1</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>BEGIN;
+UPDATE sql_notes_lab.order_items SET qty = qty + 1 WHERE order_id = 101;
+ROLLBACK;
+SELECT COUNT(*) AS lines_count, SUM(qty) AS total_qty FROM sql_notes_lab.order_items WHERE order_id = 101;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -341,17 +377,20 @@ SELECT COUNT(*) AS lines_count, SUM(qty) AS total_qty FROM sql_notes_lab.order_i
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>START TRANSACTION;
-UPDATE order_items SET qty = qty + 1 WHERE order_id = 101;
-ROLLBACK;
-SELECT COUNT(*) AS lines_count, SUM(qty) AS total_qty FROM order_items WHERE order_id = 101;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。新连接。需 SELECT 和 UPDATE 权限。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, product_id, qty FROM order_items WHERE order_id = 101
+ORDER BY order_id, product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · order_items（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · order_items（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2</code></td></tr><tr><td><code>101</code></td><td><code>4</code></td><td><code>1</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>START TRANSACTION;
+UPDATE order_items SET qty = qty + 1 WHERE order_id = 101;
+ROLLBACK;
+SELECT COUNT(*) AS lines_count, SUM(qty) AS total_qty FROM order_items WHERE order_id = 101;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -362,17 +401,20 @@ SELECT COUNT(*) AS lines_count, SUM(qty) AS total_qty FROM order_items WHERE ord
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>BEGIN TRANSACTION;
-UPDATE dbo.order_items SET qty = qty + 1 WHERE order_id = 101;
-ROLLBACK TRANSACTION;
-SELECT COUNT(*) AS lines_count, SUM(qty) AS total_qty FROM dbo.order_items WHERE order_id = 101;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。新连接。需 SELECT 和 UPDATE 权限。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, product_id, qty FROM dbo.order_items WHERE order_id = 101
+ORDER BY order_id, product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · order_items（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · order_items（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2</code></td></tr><tr><td><code>101</code></td><td><code>4</code></td><td><code>1</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>BEGIN TRANSACTION;
+UPDATE dbo.order_items SET qty = qty + 1 WHERE order_id = 101;
+ROLLBACK TRANSACTION;
+SELECT COUNT(*) AS lines_count, SUM(qty) AS total_qty FROM dbo.order_items WHERE order_id = 101;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -390,17 +432,20 @@ SELECT COUNT(*) AS lines_count, SUM(qty) AS total_qty FROM dbo.order_items WHERE
 <section class="point" id="isolation" data-dialects="postgresql sqlserver mysql">
 <h2>READ COMMITTED 读取已提交的数据</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>BEGIN ISOLATION LEVEL READ COMMITTED;
-SELECT status
-FROM sql_notes_lab.orders WHERE order_id = 102;
-ROLLBACK;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。新连接。执行后结束该练习连接，避免会话级设置影响其他任务。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, status FROM sql_notes_lab.orders WHERE order_id = 102
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>BEGIN ISOLATION LEVEL READ COMMITTED;
+SELECT status
+FROM sql_notes_lab.orders WHERE order_id = 102;
+ROLLBACK;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -411,18 +456,21 @@ ROLLBACK;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
-START TRANSACTION;
-SELECT status
-FROM orders WHERE order_id = 102;
-ROLLBACK;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。新连接。执行后结束该练习连接，避免会话级设置影响其他任务。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, status FROM orders WHERE order_id = 102
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+START TRANSACTION;
+SELECT status
+FROM orders WHERE order_id = 102;
+ROLLBACK;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -433,18 +481,21 @@ ROLLBACK;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
-BEGIN TRANSACTION;
-SELECT status
-FROM dbo.orders WHERE order_id = 102;
-ROLLBACK TRANSACTION;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。新连接。执行后结束该练习连接，避免会话级设置影响其他任务。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, status FROM dbo.orders WHERE order_id = 102
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+BEGIN TRANSACTION;
+SELECT status
+FROM dbo.orders WHERE order_id = 102;
+ROLLBACK TRANSACTION;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>

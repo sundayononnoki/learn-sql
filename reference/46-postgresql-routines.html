@@ -275,8 +275,8 @@ INSERT INTO pg46_people VALUES (&#x27;  ana  &#x27;) RETURNING name;</code></pre
 <h2>语句级 AFTER 与转换表</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-version">PostgreSQL 11+（此示例的 EXECUTE FUNCTION 写法）</span></p>
 <p>FOR EACH STATEMENT 一条语句执行一次。AFTER 触发器可引用 OLD TABLE 和 NEW TABLE，按集合审计同一次操作的所有受影响行。该写法不能和多个事件或 UPDATE 的列列表写在一起。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="更新前的量" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="UPDATE pg46_stock SET"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT qty FROM pg46_stock ORDER BY qty;" role="region" aria-label="更新前的量" tabindex="0">
 <table class="sql-result"><caption>更新前的量</caption>
 <thead><tr><th scope="col">qty</th></tr></thead>
 <tbody>

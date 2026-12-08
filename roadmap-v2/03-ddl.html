@@ -22,17 +22,19 @@
 <section class="point" id="truncate-table" data-dialects="postgresql sqlserver mysql">
 <h2>TRUNCATE TABLE 清空表数据</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE path_truncate (id INT);
-INSERT INTO path_truncate VALUES (1);
-TRUNCATE TABLE path_truncate;
-SELECT COUNT(*) AS row_count FROM path_truncate;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。使用新连接，临时表创建成功后再执行后续语句。只操作脚本自己创建的临时表。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="TRUNCATE TABLE 前 · path_truncate" tabindex="0">
+<figure><figcaption>准备 · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE path_truncate (id INT);
+INSERT INTO path_truncate VALUES (1);</code></pre></figure>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT id FROM path_truncate;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · path_truncate" tabindex="0">
 <table class="sql-result">
-<caption>TRUNCATE TABLE 前 · path_truncate</caption>
+<caption>执行前 · path_truncate</caption>
 <thead><tr><th scope="col">id</th></tr></thead><tbody><tr><td><code>1</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>TRUNCATE TABLE path_truncate;
+SELECT COUNT(*) AS row_count FROM path_truncate;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -43,17 +45,19 @@ SELECT COUNT(*) AS row_count FROM path_truncate;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE path_truncate (id INT);
-INSERT INTO path_truncate VALUES (1);
-TRUNCATE TABLE path_truncate;
-SELECT COUNT(*) AS row_count FROM path_truncate;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。使用新连接，临时表创建成功后再执行后续语句。只操作脚本自己创建的临时表。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="TRUNCATE TABLE 前 · path_truncate" tabindex="0">
+<figure><figcaption>准备 · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE path_truncate (id INT);
+INSERT INTO path_truncate VALUES (1);</code></pre></figure>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT id FROM path_truncate;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · path_truncate" tabindex="0">
 <table class="sql-result">
-<caption>TRUNCATE TABLE 前 · path_truncate</caption>
+<caption>执行前 · path_truncate</caption>
 <thead><tr><th scope="col">id</th></tr></thead><tbody><tr><td><code>1</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>TRUNCATE TABLE path_truncate;
+SELECT COUNT(*) AS row_count FROM path_truncate;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -64,17 +68,19 @@ SELECT COUNT(*) AS row_count FROM path_truncate;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>CREATE TABLE #path_truncate (id INT);
-INSERT INTO #path_truncate VALUES (1);
-TRUNCATE TABLE #path_truncate;
-SELECT COUNT(*) AS row_count FROM #path_truncate;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。使用新连接，临时表创建成功后再执行后续语句。只操作脚本自己创建的临时表。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="TRUNCATE TABLE 前 · #path_truncate" tabindex="0">
+<figure><figcaption>准备 · SQL Server</figcaption><pre><code>CREATE TABLE #path_truncate (id INT);
+INSERT INTO #path_truncate VALUES (1);</code></pre></figure>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT id FROM #path_truncate;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · #path_truncate" tabindex="0">
 <table class="sql-result">
-<caption>TRUNCATE TABLE 前 · #path_truncate</caption>
+<caption>执行前 · #path_truncate</caption>
 <thead><tr><th scope="col">id</th></tr></thead><tbody><tr><td><code>1</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>TRUNCATE TABLE #path_truncate;
+SELECT COUNT(*) AS row_count FROM #path_truncate;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -92,17 +98,19 @@ SELECT COUNT(*) AS row_count FROM #path_truncate;</code></pre></figure>
 <section class="point" id="alter-table" data-dialects="postgresql sqlserver mysql">
 <h2>ALTER TABLE 添加列</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE path_alter (order_id INT);
-ALTER TABLE path_alter ADD qty INT;
-INSERT INTO path_alter (order_id, qty) VALUES (101, 2);
-SELECT order_id, qty FROM path_alter;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。使用新连接，临时表创建成功后再执行后续语句。脚本创建后再修改同一张临时表。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="ALTER TABLE 前 · path_alter" tabindex="0">
+<figure><figcaption>准备 · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE path_alter (order_id INT);</code></pre></figure>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id FROM path_alter;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · path_alter" tabindex="0">
 <table class="sql-result">
-<caption>ALTER TABLE 前 · path_alter</caption>
+<caption>执行前 · path_alter</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td colspan="1">0 行</td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>ALTER TABLE path_alter ADD qty INT;
+INSERT INTO path_alter (order_id, qty) VALUES (101, 2);
+SELECT order_id, qty FROM path_alter;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -113,17 +121,19 @@ SELECT order_id, qty FROM path_alter;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE path_alter (order_id INT);
-ALTER TABLE path_alter ADD qty INT;
-INSERT INTO path_alter (order_id, qty) VALUES (101, 2);
-SELECT order_id, qty FROM path_alter;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。使用新连接，临时表创建成功后再执行后续语句。脚本创建后再修改同一张临时表。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="ALTER TABLE 前 · path_alter" tabindex="0">
+<figure><figcaption>准备 · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE path_alter (order_id INT);</code></pre></figure>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id FROM path_alter;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · path_alter" tabindex="0">
 <table class="sql-result">
-<caption>ALTER TABLE 前 · path_alter</caption>
+<caption>执行前 · path_alter</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td colspan="1">0 行</td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>ALTER TABLE path_alter ADD qty INT;
+INSERT INTO path_alter (order_id, qty) VALUES (101, 2);
+SELECT order_id, qty FROM path_alter;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -134,17 +144,19 @@ SELECT order_id, qty FROM path_alter;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>CREATE TABLE #path_alter (order_id INT);
-ALTER TABLE #path_alter ADD qty INT;
-INSERT INTO #path_alter (order_id, qty) VALUES (101, 2);
-SELECT order_id, qty FROM #path_alter;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。使用新连接，临时表创建成功后再执行后续语句。脚本创建后再修改同一张临时表。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="ALTER TABLE 前 · #path_alter" tabindex="0">
+<figure><figcaption>准备 · SQL Server</figcaption><pre><code>CREATE TABLE #path_alter (order_id INT);</code></pre></figure>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id FROM #path_alter;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · #path_alter" tabindex="0">
 <table class="sql-result">
-<caption>ALTER TABLE 前 · #path_alter</caption>
+<caption>执行前 · #path_alter</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td colspan="1">0 行</td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>ALTER TABLE #path_alter ADD qty INT;
+INSERT INTO #path_alter (order_id, qty) VALUES (101, 2);
+SELECT order_id, qty FROM #path_alter;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -211,15 +223,17 @@ SELECT COUNT(*) AS row_count FROM #path_create;</code></pre></figure>
 <section class="point" id="drop-table" data-dialects="postgresql sqlserver mysql">
 <h2>DROP TABLE 删除表</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE path_drop (id INT);
-DROP TABLE pg_temp.path_drop;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。使用新连接，临时表创建成功后再执行后续语句。只操作脚本自己创建的临时表。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="DROP TABLE 前 · path_drop" tabindex="0">
+<figure><figcaption>准备 · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE path_drop (id INT);</code></pre></figure>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT id FROM path_drop;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · path_drop" tabindex="0">
 <table class="sql-result">
-<caption>DROP TABLE 前 · path_drop</caption>
+<caption>执行前 · path_drop</caption>
 <thead><tr><th scope="col">id</th></tr></thead><tbody><tr><td colspan="1">0 行</td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>DROP TABLE pg_temp.path_drop;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期状态" tabindex="0">
 <table class="sql-result">
 <caption>预期状态</caption>
@@ -230,15 +244,17 @@ DROP TABLE pg_temp.path_drop;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE path_drop (id INT);
-DROP TEMPORARY TABLE path_drop;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。使用新连接，临时表创建成功后再执行后续语句。只操作脚本自己创建的临时表。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="DROP TABLE 前 · path_drop" tabindex="0">
+<figure><figcaption>准备 · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE path_drop (id INT);</code></pre></figure>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT id FROM path_drop;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · path_drop" tabindex="0">
 <table class="sql-result">
-<caption>DROP TABLE 前 · path_drop</caption>
+<caption>执行前 · path_drop</caption>
 <thead><tr><th scope="col">id</th></tr></thead><tbody><tr><td colspan="1">0 行</td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>DROP TEMPORARY TABLE path_drop;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期状态" tabindex="0">
 <table class="sql-result">
 <caption>预期状态</caption>
@@ -249,16 +265,18 @@ DROP TEMPORARY TABLE path_drop;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>CREATE TABLE #path_drop (id INT);
-INSERT INTO #path_drop VALUES (1);
-DROP TABLE #path_drop;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。使用新连接，临时表创建成功后再执行后续语句。只操作脚本自己创建的临时表。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="DROP TABLE 前 · #path_drop" tabindex="0">
+<figure><figcaption>准备 · SQL Server</figcaption><pre><code>CREATE TABLE #path_drop (id INT);
+INSERT INTO #path_drop VALUES (1);</code></pre></figure>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT id FROM #path_drop;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · #path_drop" tabindex="0">
 <table class="sql-result">
-<caption>DROP TABLE 前 · #path_drop</caption>
+<caption>执行前 · #path_drop</caption>
 <thead><tr><th scope="col">id</th></tr></thead><tbody><tr><td colspan="1">0 行</td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>DROP TABLE #path_drop;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期状态" tabindex="0">
 <table class="sql-result">
 <caption>预期状态</caption>

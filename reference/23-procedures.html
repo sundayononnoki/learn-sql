@@ -29,7 +29,7 @@ SELECT MIN(price) AS low, MAX(price) AS high FROM products;
 CALL ch23_prices();</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, price FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">price</th></tr></thead>
 <tbody>
@@ -216,7 +216,7 @@ SHOW PROCEDURE STATUS WHERE Db = DATABASE() AND Name = &#x27;ch23_tax&#x27;;</co
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>PostgreSQL 用 CALL 调用过程。INOUT 参数在调用结果中返回。SQL Server 用 EXEC，并在过程声明和调用处都写 OUTPUT。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 执行前练习数据" tabindex="0" data-preview-sql="SELECT order_id, customer_id, ordered_on, status FROM orders ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 执行前练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th><th scope="col">status</th></tr></thead>
 <tbody>
@@ -275,7 +275,7 @@ CALL ch23_total(102, @total, @calls);
 SELECT @calls, @total;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0" data-preview-sql="SELECT order_id, qty, unit_price FROM order_items WHERE (order_id = 101 AND product_id = 1) OR (order_id = 101 AND product_id = 4) OR (order_id = 102 AND product_id = 2) ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 相关行</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">qty</th><th scope="col">unit_price</th></tr></thead>
 <tbody>

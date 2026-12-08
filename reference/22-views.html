@@ -32,7 +32,7 @@ SHOW CREATE VIEW ch22_order_names;
 SELECT COUNT(*) FROM ch22_order_names AS v JOIN orders AS o USING (order_id);</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0" data-preview-sql="SELECT customer_id, name FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 练习数据</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead>
 <tbody>
@@ -42,7 +42,7 @@ SELECT COUNT(*) FROM ch22_order_names AS v JOIN orders AS o USING (order_id);</c
 <tr><td class="sql-number"><code>4</code></td><td><code>Dina</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0" data-preview-sql="SELECT order_id, customer_id FROM orders ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead>
 <tbody>
@@ -90,7 +90,7 @@ SELECT order_id, SUM(qty * unit_price) AS total FROM order_items GROUP BY order_
 SELECT total FROM ch22_totals WHERE order_id = 101;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0" data-preview-sql="SELECT customer_id, name, city FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 练习数据</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th><th scope="col">city</th></tr></thead>
 <tbody>
@@ -100,7 +100,7 @@ SELECT total FROM ch22_totals WHERE order_id = 101;</code></pre></figure>
 <tr><td class="sql-number"><code>4</code></td><td><code>Dina</code></td><td><code>北京</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0" data-preview-sql="SELECT order_id, qty, unit_price FROM order_items WHERE (order_id = 101 AND product_id = 1) OR (order_id = 101 AND product_id = 4) ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 相关行</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">qty</th><th scope="col">unit_price</th></tr></thead>
 <tbody>
@@ -296,7 +296,7 @@ SELECT COUNT(*) AS base_products FROM products;</code></pre></figure>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>视图保存查询定义。单表视图可以满足可更新的条件。WITH CHECK OPTION 把通过视图写入的数据限制在视图范围内。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0" data-preview-sql="SELECT product_id, name, category, price, listed_on FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 执行前练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th><th scope="col">category</th><th scope="col">price</th><th scope="col">listed_on</th></tr></thead>
 <tbody>

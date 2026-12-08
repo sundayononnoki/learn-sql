@@ -22,17 +22,21 @@
 <section class="point" id="procedure" data-dialects="postgresql sqlserver mysql">
 <h2>存储过程按参数读取明细</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE PROCEDURE sql_notes_lab.rv2_qty_procedure(p_order INT, INOUT qty INT)
-LANGUAGE SQL AS $$ SELECT qty FROM sql_notes_lab.order_items WHERE order_id = p_order AND product_id = 1 $$;
-CALL sql_notes_lab.rv2_qty_procedure(101, NULL);
-DROP PROCEDURE sql_notes_lab.rv2_qty_procedure(INT, INT);</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。使用新连接和未占用的例程名。先执行 CREATE，成功后再调用和清理。需有模式的 CREATE 权限及练习表的读取权限。创建者可以调用本例。</p>
+
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, product_id, qty FROM sql_notes_lab.order_items WHERE order_id = 101 AND product_id = 1
+ORDER BY order_id, product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · order_items（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · order_items（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>CREATE PROCEDURE sql_notes_lab.rv2_qty_procedure(p_order INT, INOUT qty INT)
+LANGUAGE SQL AS $$ SELECT qty FROM sql_notes_lab.order_items WHERE order_id = p_order AND product_id = 1 $$;
+CALL sql_notes_lab.rv2_qty_procedure(101, NULL);
+DROP PROCEDURE sql_notes_lab.rv2_qty_procedure(INT, INT);</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -40,18 +44,22 @@ DROP PROCEDURE sql_notes_lab.rv2_qty_procedure(INT, INT);</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>CREATE PROCEDURE dbo.rv2_qty_procedure @id INT AS
-SELECT qty FROM dbo.order_items WHERE order_id = @id AND product_id = 1;
-GO
-EXEC dbo.rv2_qty_procedure 101;
-DROP PROCEDURE dbo.rv2_qty_procedure;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SSMS 查询窗口或 sqlcmd 提示符，GO 分隔批次<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。使用新连接和未占用的例程名。先执行 CREATE，成功后再调用和清理。需有数据库的 CREATE PROCEDURE 权限、dbo 模式的 ALTER 权限及读取权。</p>
+
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, product_id, qty FROM dbo.order_items WHERE order_id = 101 AND product_id = 1
+ORDER BY order_id, product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · order_items（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · order_items（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>CREATE PROCEDURE dbo.rv2_qty_procedure @id INT AS
+SELECT qty FROM dbo.order_items WHERE order_id = @id AND product_id = 1;
+GO
+EXEC dbo.rv2_qty_procedure 101;
+DROP PROCEDURE dbo.rv2_qty_procedure;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -59,17 +67,21 @@ DROP PROCEDURE dbo.rv2_qty_procedure;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE PROCEDURE rv2_qty_procedure(IN p_order INT)
-SELECT qty FROM order_items WHERE order_id = p_order AND product_id = 1;
-CALL rv2_qty_procedure(101);
-DROP PROCEDURE rv2_qty_procedure;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。使用新连接和未占用的例程名。先执行 CREATE，成功后再调用和清理。需有 CREATE ROUTINE、EXECUTE、ALTER ROUTINE 和练习表的读取权限。</p>
+
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, product_id, qty FROM order_items WHERE order_id = 101 AND product_id = 1
+ORDER BY order_id, product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · order_items（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · order_items（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>CREATE PROCEDURE rv2_qty_procedure(IN p_order INT)
+SELECT qty FROM order_items WHERE order_id = p_order AND product_id = 1;
+CALL rv2_qty_procedure(101);
+DROP PROCEDURE rv2_qty_procedure;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -85,17 +97,21 @@ DROP PROCEDURE rv2_qty_procedure;</code></pre></figure>
 <section class="point" id="function" data-dialects="postgresql sqlserver mysql">
 <h2>存储函数在 SELECT 中取值</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE FUNCTION sql_notes_lab.rv2_qty_function(p_order INT) RETURNS INT
-LANGUAGE SQL AS $$ SELECT qty FROM sql_notes_lab.order_items WHERE order_id = p_order AND product_id = 1 $$;
-SELECT sql_notes_lab.rv2_qty_function(101) AS qty;
-DROP FUNCTION sql_notes_lab.rv2_qty_function(INT);</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。使用新连接和未占用的例程名。先执行 CREATE，成功后再调用和清理。需有模式的 CREATE 权限及练习表的读取权限。创建者可以调用本例。</p>
+
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, product_id, qty FROM sql_notes_lab.order_items WHERE order_id = 101 AND product_id = 1
+ORDER BY order_id, product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · order_items（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · order_items（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>CREATE FUNCTION sql_notes_lab.rv2_qty_function(p_order INT) RETURNS INT
+LANGUAGE SQL AS $$ SELECT qty FROM sql_notes_lab.order_items WHERE order_id = p_order AND product_id = 1 $$;
+SELECT sql_notes_lab.rv2_qty_function(101) AS qty;
+DROP FUNCTION sql_notes_lab.rv2_qty_function(INT);</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -103,18 +119,22 @@ DROP FUNCTION sql_notes_lab.rv2_qty_function(INT);</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>CREATE FUNCTION dbo.rv2_qty_function(@id INT) RETURNS INT AS
-BEGIN RETURN (SELECT qty FROM dbo.order_items WHERE order_id = @id AND product_id = 1); END;
-GO
-SELECT dbo.rv2_qty_function(101) AS qty;
-DROP FUNCTION dbo.rv2_qty_function;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SSMS 查询窗口或 sqlcmd 提示符，GO 分隔批次<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。使用新连接和未占用的例程名。先执行 CREATE，成功后再调用和清理。需有数据库的 CREATE FUNCTION 权限、dbo 模式的 ALTER 权限及读取权。</p>
+
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, product_id, qty FROM dbo.order_items WHERE order_id = 101 AND product_id = 1
+ORDER BY order_id, product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · order_items（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · order_items（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>CREATE FUNCTION dbo.rv2_qty_function(@id INT) RETURNS INT AS
+BEGIN RETURN (SELECT qty FROM dbo.order_items WHERE order_id = @id AND product_id = 1); END;
+GO
+SELECT dbo.rv2_qty_function(101) AS qty;
+DROP FUNCTION dbo.rv2_qty_function;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -122,17 +142,21 @@ DROP FUNCTION dbo.rv2_qty_function;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE FUNCTION rv2_qty_function(p_order INT) RETURNS INT
-READS SQL DATA RETURN (SELECT qty FROM order_items WHERE order_id = p_order AND product_id = 1);
-SELECT rv2_qty_function(101) AS qty;
-DROP FUNCTION rv2_qty_function;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。使用新连接和未占用的例程名。先执行 CREATE，成功后再调用和清理。二进制日志开启时，创建函数的账号还需满足<a href="https://dev.mysql.com/doc/refman/8.4/en/stored-programs-logging.html">存储函数日志规则</a>。需有 CREATE ROUTINE、EXECUTE、ALTER ROUTINE 和练习表的读取权限。</p>
+
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, product_id, qty FROM order_items WHERE order_id = 101 AND product_id = 1
+ORDER BY order_id, product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · order_items（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · order_items（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>CREATE FUNCTION rv2_qty_function(p_order INT) RETURNS INT
+READS SQL DATA RETURN (SELECT qty FROM order_items WHERE order_id = p_order AND product_id = 1);
+SELECT rv2_qty_function(101) AS qty;
+DROP FUNCTION rv2_qty_function;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>

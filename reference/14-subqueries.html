@@ -30,7 +30,7 @@ WHERE customer_id IN (SELECT customer_id FROM orders WHERE status = &#x27;paid&#
 ORDER BY customer_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0" data-preview-sql="SELECT order_id, customer_id, status FROM orders ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">status</th></tr></thead>
 <tbody>
@@ -40,7 +40,7 @@ ORDER BY customer_id;</code></pre></figure>
 <tr><td class="sql-number"><code>104</code></td><td class="sql-number"><code>3</code></td><td><code>paid</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0" data-preview-sql="SELECT customer_id, name FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 练习数据</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead>
 <tbody>
@@ -76,7 +76,7 @@ ORDER BY customer_id;</code></pre></figure>
 <figure><figcaption>SQL · MySQL</figcaption><pre><code data-kind="sql">SELECT (101, 1) IN (SELECT order_id, product_id FROM order_items);</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 练习数据" tabindex="0" data-preview-sql="SELECT order_id, product_id FROM order_items ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th></tr></thead>
 <tbody>
@@ -107,7 +107,7 @@ ORDER BY customer_id;</code></pre></figure>
 FROM customers AS c ORDER BY c.customer_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0" data-preview-sql="SELECT customer_id, name FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 练习数据</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead>
 <tbody>
@@ -117,7 +117,7 @@ FROM customers AS c ORDER BY c.customer_id;</code></pre></figure>
 <tr><td class="sql-number"><code>4</code></td><td><code>Dina</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0" data-preview-sql="SELECT order_id, customer_id FROM orders ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead>
 <tbody>
@@ -148,7 +148,7 @@ FROM customers AS c ORDER BY c.customer_id;</code></pre></figure>
 FROM customers AS c ORDER BY c.customer_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0" data-preview-sql="SELECT customer_id, name FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 练习数据</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead>
 <tbody>
@@ -158,7 +158,7 @@ FROM customers AS c ORDER BY c.customer_id;</code></pre></figure>
 <tr><td class="sql-number"><code>4</code></td><td><code>Dina</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0" data-preview-sql="SELECT order_id, customer_id FROM orders ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead>
 <tbody>
@@ -193,7 +193,7 @@ FROM customers AS c ORDER BY c.customer_id;</code></pre></figure>
 ) ORDER BY customer_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 练习数据" tabindex="0" data-preview-sql="SELECT order_id, product_id FROM order_items ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th></tr></thead>
 <tbody>
@@ -204,7 +204,7 @@ FROM customers AS c ORDER BY c.customer_id;</code></pre></figure>
 <tr><td class="sql-number"><code>104</code></td><td class="sql-number"><code>1</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0" data-preview-sql="SELECT order_id, customer_id FROM orders ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead>
 <tbody>
@@ -235,7 +235,7 @@ WHERE NOT EXISTS (SELECT 1 FROM orders AS o WHERE o.customer_id = c.customer_id)
 ORDER BY c.customer_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0" data-preview-sql="SELECT customer_id, name FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 练习数据</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead>
 <tbody>
@@ -245,7 +245,7 @@ ORDER BY c.customer_id;</code></pre></figure>
 <tr><td class="sql-number"><code>4</code></td><td><code>Dina</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0" data-preview-sql="SELECT order_id, customer_id FROM orders ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead>
 <tbody>
@@ -361,7 +361,7 @@ ORDER BY c.customer_id;</code></pre></figure>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>IN 使用单列子查询，EXISTS 检查是否有行。相关标量子查询可以通过外层别名计算每位客户的订单数。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 执行前练习数据" tabindex="0" data-preview-sql="SELECT customer_id, name, city FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 执行前练习数据</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th><th scope="col">city</th></tr></thead>
 <tbody>
@@ -371,7 +371,7 @@ ORDER BY c.customer_id;</code></pre></figure>
 <tr><td class="sql-number"><code>4</code></td><td><code>Dina</code></td><td><code>北京</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 执行前练习数据" tabindex="0" data-preview-sql="SELECT order_id, customer_id, ordered_on, status FROM orders ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 执行前练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th><th scope="col">status</th></tr></thead>
 <tbody>
@@ -442,7 +442,7 @@ SELECT c.customer_id FROM customers AS c WHERE EXISTS
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>ANY / SOME 只要一条比较成立，ALL 要求每条都成立。空集合时 ANY 为假、ALL 为真。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0" data-preview-sql="SELECT product_id, name, category, price, listed_on FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 执行前练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th><th scope="col">category</th><th scope="col">price</th><th scope="col">listed_on</th></tr></thead>
 <tbody>
@@ -513,7 +513,7 @@ SELECT product_id FROM products WHERE price &gt; ALL
 WHERE price &gt; (SELECT AVG(price) FROM products) ORDER BY product_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, price FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">price</th></tr></thead>
 <tbody>

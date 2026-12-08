@@ -251,8 +251,8 @@ SELECT @total AS total;</code></pre></figure>
 <h2>DML 触发器与 inserted／deleted</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span><span class="dialect-version">CREATE OR ALTER TRIGGER：SQL Server 2016 SP1+</span></p>
 <p>DML 触发器对一条语句执行一次，一次可出现多行。inserted、deleted 提供变更后和变更前的整套行。嵌套触发器与直接递归由独立设置控制，跨表写入需要防止循环依赖。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="更新前的 dbo.ch57_items" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="UPDATE dbo.ch57_items SET"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, qty FROM dbo.ch57_items ORDER BY id;" role="region" aria-label="更新前的 dbo.ch57_items" tabindex="0">
 <table class="sql-result"><caption>更新前的 dbo.ch57_items</caption>
 <thead><tr><th scope="col">id</th><th scope="col">qty</th></tr></thead>
 <tbody>

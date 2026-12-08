@@ -131,7 +131,7 @@ WITH (order_id int &#x27;$.id&#x27;, qty int &#x27;$.qty&#x27;,
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span><span class="dialect-version">SQL Server 2016+</span></p>
 <p>VALUE 取标量，QUERY 取对象或数组。默认 lax 下缺失路径返回 NULL，strict 下相应读取报错。MODIFY 返回改好的 JSON 文本。ISJSON 给出语法检查结果，不验证键名唯一性。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="修改前的 JSON" tabindex="0">
+<div class="sql-grid-viewport" data-preview-sql="SELECT N&#x27;{&quot;id&quot;:101,&quot;status&quot;:&quot;pending&quot;,&quot;tags&quot;:[&quot;sql&quot;,&quot;db&quot;]}&#x27; AS 文档;" role="region" aria-label="修改前的 JSON" tabindex="0">
 <table class="sql-result"><caption>修改前的 JSON</caption>
 <thead><tr><th scope="col">文档</th></tr></thead>
 <tbody>
@@ -263,8 +263,8 @@ SELECT JSON_QUERY(@doc, &#x27;$.tags[*].name&#x27; WITH ARRAY WRAPPER) AS tag_na
 <h2>原生 JSON 的 modify 方法</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="sqlserver">SQL Server</span><span class="dialect-version">SQL Server 2025+</span></p>
 <p>原生 json 可在 UPDATE 的 SET 子句中通过 modify 修改指定路径。此例仅替换已存在的数值，修改的是 JSON 值，表的普通主键不变。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="修改前的订单文档" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="UPDATE #ch53_json_items"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, payload FROM #ch53_json_items WHERE id = 101;" role="region" aria-label="修改前的订单文档" tabindex="0">
 <table class="sql-result"><caption>修改前的订单文档</caption>
 <thead><tr><th scope="col">id</th><th scope="col">payload</th></tr></thead>
 <tbody>

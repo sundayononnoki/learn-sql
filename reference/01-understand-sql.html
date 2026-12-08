@@ -60,7 +60,7 @@ SHOW CREATE TABLE products;</code></pre></figure>
 SELECT name, price FROM products WHERE product_id = 1;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 相关行" tabindex="0" data-preview-sql="SELECT product_id, name, price FROM products WHERE product_id = 1 ORDER BY product_id;">
 <table class="sql-result"><caption>products · 相关行</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th><th scope="col">price</th></tr></thead>
 <tbody>
@@ -95,7 +95,7 @@ SELECT order_id, product_id FROM order_items
 WHERE order_id = 101 ORDER BY product_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0" data-preview-sql="SELECT order_id, product_id FROM order_items WHERE (order_id = 101 AND product_id = 1) OR (order_id = 101 AND product_id = 4) ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 相关行</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th></tr></thead>
 <tbody>
@@ -137,7 +137,7 @@ WHERE order_id = 101 ORDER BY product_id;</code></pre></figure>
 <figure><figcaption>SQL · MySQL</figcaption><pre><code data-kind="sql">SELECT product_id FROM products ORDER BY product_id LIMIT 1;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th></tr></thead>
 <tbody>
@@ -167,7 +167,7 @@ WHERE order_id = 101 ORDER BY product_id;</code></pre></figure>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>数据库里可分多个模式，表位于模式中。行由主键标识。此处查询练习表的一条商品，再看订单明细的组合键。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0" data-preview-sql="SELECT product_id, name, category, price, listed_on FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 执行前练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th><th scope="col">category</th><th scope="col">price</th><th scope="col">listed_on</th></tr></thead>
 <tbody>
@@ -178,7 +178,7 @@ WHERE order_id = 101 ORDER BY product_id;</code></pre></figure>
 <tr><td class="sql-number"><code>5</code></td><td><code>SQLX</code></td><td><code>book</code></td><td class="sql-number"><code>30.00</code></td><td><code>2025-03-01</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 执行前练习数据" tabindex="0" data-preview-sql="SELECT order_id, product_id, qty, unit_price FROM order_items ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 执行前练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th><th scope="col">unit_price</th></tr></thead>
 <tbody>
@@ -237,7 +237,7 @@ SELECT order_id, product_id FROM order_items WHERE order_id = 101 ORDER BY produ
 <figure><figcaption>SQL · MySQL</figcaption><pre><code data-kind="sql">SELECT qty FROM order_items WHERE order_id = 101 AND product_id = 1;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0" data-preview-sql="SELECT order_id, product_id, qty FROM order_items WHERE (order_id = 101 AND product_id = 1) OR (order_id = 101 AND product_id = 4) ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 相关行</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th></tr></thead>
 <tbody>

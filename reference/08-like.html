@@ -29,7 +29,7 @@ SELECT product_id FROM products WHERE name LIKE &#x27;%book%&#x27; ORDER BY prod
 SELECT &#x27;SQL&#x27; LIKE &#x27;SQL%&#x27; AS zero_chars, NULL LIKE &#x27;%&#x27; AS unknown_result;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, name FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead>
 <tbody>
@@ -74,7 +74,7 @@ SELECT &#x27;SQL&#x27; LIKE &#x27;SQL%&#x27; AS zero_chars, NULL LIKE &#x27;%&#x
 <figure><figcaption>SQL · 通用写法</figcaption><pre><code data-kind="sql">SELECT product_id FROM products WHERE name LIKE &#x27;SQL_&#x27; ORDER BY product_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, name FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead>
 <tbody>
@@ -151,7 +151,7 @@ SELECT &#x27;SQL&#x27; LIKE &#x27;SQL%&#x27; AS zero_chars, NULL LIKE &#x27;%&#x
 EXPLAIN SELECT product_id FROM products WHERE name LIKE &#x27;%SQL&#x27;;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, name FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead>
 <tbody>
@@ -222,7 +222,7 @@ EXPLAIN SELECT product_id FROM products WHERE name LIKE &#x27;%SQL&#x27;;</code>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>百分号匹配任意长度，下划线匹配一个字符。用 ESCAPE 明确转义。大小写由数据库、操作符与排序规则决定。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0" data-preview-sql="SELECT product_id, name, category, price, listed_on FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 执行前练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th><th scope="col">category</th><th scope="col">price</th><th scope="col">listed_on</th></tr></thead>
 <tbody>
@@ -300,7 +300,7 @@ SELECT CASE WHEN &#x27;50%&#x27; LIKE &#x27;50!%&#x27; ESCAPE &#x27;!&#x27; THEN
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>PostgreSQL 可用 ILIKE。SQL Server 用 CI 排序规则可以明确选择不区分大小写。用 LOWER 做可移植的简单试验时，关注已有索引能否匹配表达式。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0" data-preview-sql="SELECT product_id, name, category, price, listed_on FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 执行前练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th><th scope="col">category</th><th scope="col">price</th><th scope="col">listed_on</th></tr></thead>
 <tbody>
@@ -345,7 +345,7 @@ SELECT CASE WHEN &#x27;50%&#x27; LIKE &#x27;50!%&#x27; ESCAPE &#x27;!&#x27; THEN
 <section class="panel" data-dialects="mysql"><h2>自测</h2><p>使用一条 LIKE 条件表示「以 SQL 开头，后面至少还有一个字符」。</p><details><summary>查看答案</summary><figure><figcaption>SQL · MySQL</figcaption><pre><code data-kind="sql">SELECT product_id FROM products WHERE name LIKE &#x27;SQL_%&#x27; ORDER BY product_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, name FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead>
 <tbody>

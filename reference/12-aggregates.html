@@ -31,7 +31,7 @@ SELECT MAX(name) AS last_name FROM customers;
 SELECT SUM(qty), SUM(qty * unit_price) FROM order_items WHERE order_id = 101;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, price, listed_on FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">price</th><th scope="col">listed_on</th></tr></thead>
 <tbody>
@@ -42,7 +42,7 @@ SELECT SUM(qty), SUM(qty * unit_price) FROM order_items WHERE order_id = 101;</c
 <tr><td class="sql-number"><code>5</code></td><td class="sql-number"><code>30.00</code></td><td><code>2025-03-01</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0" data-preview-sql="SELECT name FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 练习数据</caption>
 <thead><tr><th scope="col">name</th></tr></thead>
 <tbody>
@@ -52,7 +52,7 @@ SELECT SUM(qty), SUM(qty * unit_price) FROM order_items WHERE order_id = 101;</c
 <tr><td><code>Dina</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0" data-preview-sql="SELECT order_id, qty, unit_price FROM order_items WHERE (order_id = 101 AND product_id = 1) OR (order_id = 101 AND product_id = 4) ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 相关行</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">qty</th><th scope="col">unit_price</th></tr></thead>
 <tbody>
@@ -93,7 +93,7 @@ SELECT SUM(qty), SUM(qty * unit_price) FROM order_items WHERE order_id = 101;</c
 SELECT COUNT(*) AS rows_total, SUM(price) AS total FROM products WHERE product_id &lt; 0;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0" data-preview-sql="SELECT customer_id, city FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 练习数据</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">city</th></tr></thead>
 <tbody>
@@ -133,7 +133,7 @@ SELECT AVG(price), AVG(DISTINCT price) FROM products WHERE category = &#x27;book
 SELECT COUNT(DISTINCT category, price) FROM products;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0" data-preview-sql="SELECT city FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 练习数据</caption>
 <thead><tr><th scope="col">city</th></tr></thead>
 <tbody>
@@ -143,7 +143,7 @@ SELECT COUNT(DISTINCT category, price) FROM products;</code></pre></figure>
 <tr><td><code>北京</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 练习数据" tabindex="0" data-preview-sql="SELECT product_id, category, price FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">category</th><th scope="col">price</th></tr></thead>
 <tbody>
@@ -196,7 +196,7 @@ SELECT COUNT(DISTINCT category, price) FROM products;</code></pre></figure>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>COUNT(*) 数行，COUNT(字段) 忽略 NULL，COUNT(DISTINCT 字段) 统计不同的非空值。对空输入的 SUM 结果是 NULL。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 执行前练习数据" tabindex="0" data-preview-sql="SELECT product_id, name, category, price, listed_on FROM products ORDER BY product_id;">
 <table class="sql-result"><caption>products · 执行前练习数据</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th><th scope="col">category</th><th scope="col">price</th><th scope="col">listed_on</th></tr></thead>
 <tbody>
@@ -207,7 +207,7 @@ SELECT COUNT(DISTINCT category, price) FROM products;</code></pre></figure>
 <tr><td class="sql-number"><code>5</code></td><td><code>SQLX</code></td><td><code>book</code></td><td class="sql-number"><code>30.00</code></td><td><code>2025-03-01</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 执行前练习数据" tabindex="0" data-preview-sql="SELECT customer_id, name, city FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 执行前练习数据</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th><th scope="col">city</th></tr></thead>
 <tbody>
@@ -281,7 +281,7 @@ SELECT COUNT(*) AS row_count, SUM(price) AS total FROM products WHERE product_id
 FROM orders WHERE status = &#x27;paid&#x27;;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0" data-preview-sql="SELECT order_id, customer_id, status FROM orders ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">status</th></tr></thead>
 <tbody>

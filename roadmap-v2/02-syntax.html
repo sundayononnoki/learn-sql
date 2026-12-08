@@ -22,15 +22,18 @@
 <section class="point" id="keywords" data-dialects="postgresql sqlserver mysql">
 <h2>SQL 关键字 识别查询骨架</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT order_id
-FROM sql_notes_lab.orders WHERE order_id = 101;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT order_id
+FROM sql_notes_lab.orders WHERE order_id = 101;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -41,15 +44,18 @@ FROM sql_notes_lab.orders WHERE order_id = 101;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT order_id
-FROM orders WHERE order_id = 101;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id FROM orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT order_id
+FROM orders WHERE order_id = 101;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -60,15 +66,18 @@ FROM orders WHERE order_id = 101;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT order_id
-FROM dbo.orders WHERE order_id = 101;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th></tr></thead><tbody><tr><td><code>101</code></td></tr><tr><td><code>102</code></td></tr><tr><td><code>103</code></td></tr><tr><td><code>104</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT order_id
+FROM dbo.orders WHERE order_id = 101;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -135,15 +144,18 @@ FROM dbo.orders WHERE order_id = 101;</code></pre></figure>
 <section class="point" id="operators" data-dialects="postgresql sqlserver mysql">
 <h2>算术运算符 计算明细金额</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT qty * unit_price AS line_total
-FROM sql_notes_lab.order_items WHERE order_id = 101 AND product_id = 1;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, product_id, qty, unit_price FROM sql_notes_lab.order_items WHERE order_id = 101 AND product_id = 1
+ORDER BY order_id, product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · order_items（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · order_items（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th><th scope="col">unit_price</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2</code></td><td><code>20.00</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT qty * unit_price AS line_total
+FROM sql_notes_lab.order_items WHERE order_id = 101 AND product_id = 1;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -154,15 +166,18 @@ FROM sql_notes_lab.order_items WHERE order_id = 101 AND product_id = 1;</code></
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT qty * unit_price AS line_total
-FROM order_items WHERE order_id = 101 AND product_id = 1;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, product_id, qty, unit_price FROM order_items WHERE order_id = 101 AND product_id = 1
+ORDER BY order_id, product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · order_items（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · order_items（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th><th scope="col">unit_price</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2</code></td><td><code>20.00</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT qty * unit_price AS line_total
+FROM order_items WHERE order_id = 101 AND product_id = 1;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -173,15 +188,18 @@ FROM order_items WHERE order_id = 101 AND product_id = 1;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT qty * unit_price AS line_total
-FROM dbo.order_items WHERE order_id = 101 AND product_id = 1;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, product_id, qty, unit_price FROM dbo.order_items WHERE order_id = 101 AND product_id = 1
+ORDER BY order_id, product_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · order_items（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · order_items（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th><th scope="col">unit_price</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2</code></td><td><code>20.00</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT qty * unit_price AS line_total
+FROM dbo.order_items WHERE order_id = 101 AND product_id = 1;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -199,15 +217,18 @@ FROM dbo.order_items WHERE order_id = 101 AND product_id = 1;</code></pre></figu
 <section class="point" id="select" data-dialects="postgresql sqlserver mysql">
 <h2>SELECT 选择返回的列</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT order_id, status
-FROM sql_notes_lab.orders WHERE order_id = 101;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, customer_id, ordered_on, status FROM sql_notes_lab.orders WHERE order_id = 101
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT order_id, status
+FROM sql_notes_lab.orders WHERE order_id = 101;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -218,15 +239,18 @@ FROM sql_notes_lab.orders WHERE order_id = 101;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT order_id, status
-FROM orders WHERE order_id = 101;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, customer_id, ordered_on, status FROM orders WHERE order_id = 101
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT order_id, status
+FROM orders WHERE order_id = 101;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -237,15 +261,18 @@ FROM orders WHERE order_id = 101;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT order_id, status
-FROM dbo.orders WHERE order_id = 101;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, customer_id, ordered_on, status FROM dbo.orders WHERE order_id = 101
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT order_id, status
+FROM dbo.orders WHERE order_id = 101;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -263,55 +290,61 @@ FROM dbo.orders WHERE order_id = 101;</code></pre></figure>
 <section class="point" id="insert" data-dialects="postgresql sqlserver mysql">
 <h2>INSERT 添加明细</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE rv2_basic_insert AS
-SELECT order_id, status FROM sql_notes_lab.orders WHERE 1 = 0;
-INSERT INTO rv2_basic_insert (order_id, status) VALUES (101, 'paid');
-SELECT order_id, status FROM rv2_basic_insert;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。在有临时表权限的新连接中运行。第一步从订单表建立临时表，关闭连接后可重新练习。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="INSERT 前 · rv2_basic_insert" tabindex="0">
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。在有临时表权限的新连接中依次执行。关闭连接后可重新练习。</p>
+<figure><figcaption>准备 · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE rv2_basic_insert AS
+SELECT order_id, status FROM sql_notes_lab.orders WHERE 1 = 0;</code></pre></figure>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, status FROM rv2_basic_insert;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="预期结果 · INSERT 前" tabindex="0">
 <table class="sql-result">
-<caption>INSERT 前 · rv2_basic_insert</caption>
+<caption>预期结果 · INSERT 前</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td colspan="2">0 行</td></tr></tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>INSERT INTO rv2_basic_insert (order_id, status) VALUES (101, 'paid');
+SELECT order_id, status FROM rv2_basic_insert;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · INSERT 后" tabindex="0">
 <table class="sql-result">
-<caption>预期结果</caption>
+<caption>预期结果 · INSERT 后</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT order_id, status INTO #rv2_basic_insert FROM dbo.orders WHERE 1 = 0;
-INSERT INTO #rv2_basic_insert (order_id, status) VALUES (101, 'paid');
-SELECT order_id, status FROM #rv2_basic_insert;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。在有临时表权限的新连接中运行。第一步从订单表建立临时表，关闭连接后可重新练习。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="INSERT 前 · #rv2_basic_insert" tabindex="0">
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。在有临时表权限的新连接中依次执行。关闭连接后可重新练习。</p>
+<figure><figcaption>准备 · SQL Server</figcaption><pre><code>SELECT order_id, status INTO #rv2_basic_insert FROM dbo.orders WHERE 1 = 0;</code></pre></figure>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, status FROM #rv2_basic_insert;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="预期结果 · INSERT 前" tabindex="0">
 <table class="sql-result">
-<caption>INSERT 前 · #rv2_basic_insert</caption>
+<caption>预期结果 · INSERT 前</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td colspan="2">0 行</td></tr></tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>INSERT INTO #rv2_basic_insert (order_id, status) VALUES (101, 'paid');
+SELECT order_id, status FROM #rv2_basic_insert;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · INSERT 后" tabindex="0">
 <table class="sql-result">
-<caption>预期结果</caption>
+<caption>预期结果 · INSERT 后</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE rv2_basic_insert AS
-SELECT order_id, status FROM orders WHERE 1 = 0;
-INSERT INTO rv2_basic_insert (order_id, status) VALUES (101, 'paid');
-SELECT order_id, status FROM rv2_basic_insert;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。在有临时表权限的新连接中运行。第一步从订单表建立临时表，关闭连接后可重新练习。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="INSERT 前 · rv2_basic_insert" tabindex="0">
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。在有临时表权限的新连接中依次执行。关闭连接后可重新练习。</p>
+<figure><figcaption>准备 · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE rv2_basic_insert AS
+SELECT order_id, status FROM orders WHERE 1 = 0;</code></pre></figure>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, status FROM rv2_basic_insert;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="预期结果 · INSERT 前" tabindex="0">
 <table class="sql-result">
-<caption>INSERT 前 · rv2_basic_insert</caption>
+<caption>预期结果 · INSERT 前</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td colspan="2">0 行</td></tr></tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>INSERT INTO rv2_basic_insert (order_id, status) VALUES (101, 'paid');
+SELECT order_id, status FROM rv2_basic_insert;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · INSERT 后" tabindex="0">
 <table class="sql-result">
-<caption>预期结果</caption>
+<caption>预期结果 · INSERT 后</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
 </div>
@@ -321,55 +354,61 @@ SELECT order_id, status FROM rv2_basic_insert;</code></pre></figure>
 <section class="point" id="delete" data-dialects="postgresql sqlserver mysql">
 <h2>DELETE 删除指定明细</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE rv2_basic_delete AS
-SELECT order_id, status FROM sql_notes_lab.orders WHERE order_id = 101;
-DELETE FROM rv2_basic_delete WHERE order_id = 101;
-SELECT order_id, status FROM rv2_basic_delete;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。在有临时表权限的新连接中运行。第一步从订单表建立临时表，关闭连接后可重新练习。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="DELETE 前 · rv2_basic_delete" tabindex="0">
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。在有临时表权限的新连接中依次执行。关闭连接后可重新练习。</p>
+<figure><figcaption>准备 · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE rv2_basic_delete AS
+SELECT order_id, status FROM sql_notes_lab.orders WHERE order_id = 101;</code></pre></figure>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, status FROM rv2_basic_delete;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="预期结果 · DELETE 前" tabindex="0">
 <table class="sql-result">
-<caption>DELETE 前 · rv2_basic_delete</caption>
+<caption>预期结果 · DELETE 前</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>DELETE FROM rv2_basic_delete WHERE order_id = 101;
+SELECT order_id, status FROM rv2_basic_delete;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · DELETE 后" tabindex="0">
 <table class="sql-result">
-<caption>预期结果</caption>
+<caption>预期结果 · DELETE 后</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td colspan="2">0 行</td></tr></tbody>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT order_id, status INTO #rv2_basic_delete FROM dbo.orders WHERE order_id = 101;
-DELETE FROM #rv2_basic_delete WHERE order_id = 101;
-SELECT order_id, status FROM #rv2_basic_delete;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。在有临时表权限的新连接中运行。第一步从订单表建立临时表，关闭连接后可重新练习。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="DELETE 前 · #rv2_basic_delete" tabindex="0">
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。在有临时表权限的新连接中依次执行。关闭连接后可重新练习。</p>
+<figure><figcaption>准备 · SQL Server</figcaption><pre><code>SELECT order_id, status INTO #rv2_basic_delete FROM dbo.orders WHERE order_id = 101;</code></pre></figure>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, status FROM #rv2_basic_delete;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="预期结果 · DELETE 前" tabindex="0">
 <table class="sql-result">
-<caption>DELETE 前 · #rv2_basic_delete</caption>
+<caption>预期结果 · DELETE 前</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>DELETE FROM #rv2_basic_delete WHERE order_id = 101;
+SELECT order_id, status FROM #rv2_basic_delete;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · DELETE 后" tabindex="0">
 <table class="sql-result">
-<caption>预期结果</caption>
+<caption>预期结果 · DELETE 后</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td colspan="2">0 行</td></tr></tbody>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE rv2_basic_delete AS
-SELECT order_id, status FROM orders WHERE order_id = 101;
-DELETE FROM rv2_basic_delete WHERE order_id = 101;
-SELECT order_id, status FROM rv2_basic_delete;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。在有临时表权限的新连接中运行。第一步从订单表建立临时表，关闭连接后可重新练习。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="DELETE 前 · rv2_basic_delete" tabindex="0">
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。在有临时表权限的新连接中依次执行。关闭连接后可重新练习。</p>
+<figure><figcaption>准备 · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE rv2_basic_delete AS
+SELECT order_id, status FROM orders WHERE order_id = 101;</code></pre></figure>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, status FROM rv2_basic_delete;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="预期结果 · DELETE 前" tabindex="0">
 <table class="sql-result">
-<caption>DELETE 前 · rv2_basic_delete</caption>
+<caption>预期结果 · DELETE 前</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>DELETE FROM rv2_basic_delete WHERE order_id = 101;
+SELECT order_id, status FROM rv2_basic_delete;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · DELETE 后" tabindex="0">
 <table class="sql-result">
-<caption>预期结果</caption>
+<caption>预期结果 · DELETE 后</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td colspan="2">0 行</td></tr></tbody>
 </table></div>
 </div>
@@ -379,55 +418,61 @@ SELECT order_id, status FROM rv2_basic_delete;</code></pre></figure>
 <section class="point" id="update" data-dialects="postgresql sqlserver mysql">
 <h2>UPDATE 修改指定明细</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE rv2_basic_update AS
-SELECT order_id, status FROM sql_notes_lab.orders WHERE order_id = 101;
-UPDATE rv2_basic_update SET status = 'pending' WHERE order_id = 101;
-SELECT order_id, status FROM rv2_basic_update;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。在有临时表权限的新连接中运行。第一步从订单表建立临时表，关闭连接后可重新练习。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="UPDATE 前 · rv2_basic_update" tabindex="0">
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。在有临时表权限的新连接中依次执行。关闭连接后可重新练习。</p>
+<figure><figcaption>准备 · PostgreSQL</figcaption><pre><code>CREATE TEMP TABLE rv2_basic_update AS
+SELECT order_id, status FROM sql_notes_lab.orders WHERE order_id = 101;</code></pre></figure>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, status FROM rv2_basic_update;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="预期结果 · UPDATE 前" tabindex="0">
 <table class="sql-result">
-<caption>UPDATE 前 · rv2_basic_update</caption>
+<caption>预期结果 · UPDATE 前</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>UPDATE rv2_basic_update SET status = 'pending' WHERE order_id = 101;
+SELECT order_id, status FROM rv2_basic_update;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · UPDATE 后" tabindex="0">
 <table class="sql-result">
-<caption>预期结果</caption>
+<caption>预期结果 · UPDATE 后</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT order_id, status INTO #rv2_basic_update FROM dbo.orders WHERE order_id = 101;
-UPDATE #rv2_basic_update SET status = 'pending' WHERE order_id = 101;
-SELECT order_id, status FROM #rv2_basic_update;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。在有临时表权限的新连接中运行。第一步从订单表建立临时表，关闭连接后可重新练习。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="UPDATE 前 · #rv2_basic_update" tabindex="0">
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。在有临时表权限的新连接中依次执行。关闭连接后可重新练习。</p>
+<figure><figcaption>准备 · SQL Server</figcaption><pre><code>SELECT order_id, status INTO #rv2_basic_update FROM dbo.orders WHERE order_id = 101;</code></pre></figure>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, status FROM #rv2_basic_update;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="预期结果 · UPDATE 前" tabindex="0">
 <table class="sql-result">
-<caption>UPDATE 前 · #rv2_basic_update</caption>
+<caption>预期结果 · UPDATE 前</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>UPDATE #rv2_basic_update SET status = 'pending' WHERE order_id = 101;
+SELECT order_id, status FROM #rv2_basic_update;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · UPDATE 后" tabindex="0">
 <table class="sql-result">
-<caption>预期结果</caption>
+<caption>预期结果 · UPDATE 后</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE rv2_basic_update AS
-SELECT order_id, status FROM orders WHERE order_id = 101;
-UPDATE rv2_basic_update SET status = 'pending' WHERE order_id = 101;
-SELECT order_id, status FROM rv2_basic_update;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。在有临时表权限的新连接中运行。第一步从订单表建立临时表，关闭连接后可重新练习。</p>
-<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="UPDATE 前 · rv2_basic_update" tabindex="0">
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。在有临时表权限的新连接中依次执行。关闭连接后可重新练习。</p>
+<figure><figcaption>准备 · MySQL</figcaption><pre><code>CREATE TEMPORARY TABLE rv2_basic_update AS
+SELECT order_id, status FROM orders WHERE order_id = 101;</code></pre></figure>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, status FROM rv2_basic_update;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="预期结果 · UPDATE 前" tabindex="0">
 <table class="sql-result">
-<caption>UPDATE 前 · rv2_basic_update</caption>
+<caption>预期结果 · UPDATE 前</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>UPDATE rv2_basic_update SET status = 'pending' WHERE order_id = 101;
+SELECT order_id, status FROM rv2_basic_update;</code></pre></figure>
+<div class="sql-grid-viewport" role="region" aria-label="预期结果 · UPDATE 后" tabindex="0">
 <table class="sql-result">
-<caption>预期结果</caption>
+<caption>预期结果 · UPDATE 后</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
 </div>

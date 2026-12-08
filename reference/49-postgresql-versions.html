@@ -122,8 +122,8 @@ FROM sample;</code></span></caption>
 <h2>RETURNING 同时返回 OLD 与 NEW</h2>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-version">PostgreSQL 18+</span></p>
 <p>18 开始可在 DML RETURNING 直接引用 OLD、NEW，并可为它们改名。UPDATE 有前后两份行，普通 INSERT 没有旧行，DELETE 没有新行。需要读取旧版 UPDATE 前值时，可在同一事务先锁行、取值，再 UPDATE ... RETURNING。</p>
-<details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="更新前" tabindex="0">
+<details class="sql-grid-details input-grids" data-action-starts="UPDATE pg49_stock"><summary>查看执行前的数据</summary>
+<div class="sql-grid-viewport" data-preview-sql="SELECT id, qty FROM pg49_stock WHERE id = 1;" role="region" aria-label="更新前" tabindex="0">
 <table class="sql-result"><caption>更新前</caption>
 <thead><tr><th scope="col">id</th><th scope="col">qty</th></tr></thead>
 <tbody>

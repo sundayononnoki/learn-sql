@@ -109,7 +109,10 @@
     window.addEventListener('popstate', () => applyMode(currentMode(), false));
   });
 
-  const lookup = document.createElement('script');
-  lookup.src = new URL('operation-lookup.js', document.currentScript.src);
-  document.head.append(lookup);
+  const assetUrl = document.currentScript.src;
+  for (const filename of ['operation-lookup.js', 'example-steps.js']) {
+    const script = document.createElement('script');
+    script.src = new URL(filename, assetUrl);
+    document.head.append(script);
+  }
 })();

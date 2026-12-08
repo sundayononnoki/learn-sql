@@ -22,15 +22,19 @@
 <section class="point" id="window" data-dialects="postgresql sqlserver mysql">
 <h2>窗口函数 OVER 保留明细并汇总</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT order_id, customer_id, COUNT(*) OVER (PARTITION BY customer_id) AS customer_orders
-FROM sql_notes_lab.orders ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。</p>
+
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, customer_id FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT order_id, customer_id, COUNT(*) OVER (PARTITION BY customer_id) AS customer_orders
+FROM sql_notes_lab.orders ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -38,15 +42,19 @@ FROM sql_notes_lab.orders ORDER BY order_id;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT order_id, customer_id, COUNT(*) OVER (PARTITION BY customer_id) AS customer_orders
-FROM dbo.orders ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。</p>
+
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, customer_id FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT order_id, customer_id, COUNT(*) OVER (PARTITION BY customer_id) AS customer_orders
+FROM dbo.orders ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -54,15 +62,19 @@ FROM dbo.orders ORDER BY order_id;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT order_id, customer_id, COUNT(*) OVER (PARTITION BY customer_id) AS customer_orders
-FROM orders ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。</p>
+
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, customer_id FROM orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td></tr><tr><td><code>102</code></td><td><code>2</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td></tr><tr><td><code>104</code></td><td><code>3</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT order_id, customer_id, COUNT(*) OVER (PARTITION BY customer_id) AS customer_orders
+FROM orders ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -75,15 +87,18 @@ FROM orders ORDER BY order_id;</code></pre></figure>
 <section class="point" id="rank" data-dialects="postgresql sqlserver mysql">
 <h2>RANK 并列后跳号</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT order_id, RANK() OVER (ORDER BY ordered_on DESC) AS position_no
-FROM sql_notes_lab.orders ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, ordered_on FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>102</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>103</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>104</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT order_id, RANK() OVER (ORDER BY ordered_on DESC) AS position_no
+FROM sql_notes_lab.orders ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -97,15 +112,18 @@ FROM sql_notes_lab.orders ORDER BY order_id;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT order_id, RANK() OVER (ORDER BY ordered_on DESC) AS position_no
-FROM orders ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, ordered_on FROM orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>102</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>103</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>104</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT order_id, RANK() OVER (ORDER BY ordered_on DESC) AS position_no
+FROM orders ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -119,15 +137,18 @@ FROM orders ORDER BY order_id;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT order_id, RANK() OVER (ORDER BY ordered_on DESC) AS position_no
-FROM dbo.orders ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, ordered_on FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>102</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>103</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>104</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT order_id, RANK() OVER (ORDER BY ordered_on DESC) AS position_no
+FROM dbo.orders ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -148,15 +169,18 @@ FROM dbo.orders ORDER BY order_id;</code></pre></figure>
 <section class="point" id="dense-rank" data-dialects="postgresql sqlserver mysql">
 <h2>DENSE_RANK 并列后连续排名</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT order_id, DENSE_RANK() OVER (ORDER BY ordered_on DESC) AS position_no
-FROM sql_notes_lab.orders ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, ordered_on FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>102</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>103</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>104</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT order_id, DENSE_RANK() OVER (ORDER BY ordered_on DESC) AS position_no
+FROM sql_notes_lab.orders ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -170,15 +194,18 @@ FROM sql_notes_lab.orders ORDER BY order_id;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT order_id, DENSE_RANK() OVER (ORDER BY ordered_on DESC) AS position_no
-FROM orders ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, ordered_on FROM orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>102</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>103</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>104</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT order_id, DENSE_RANK() OVER (ORDER BY ordered_on DESC) AS position_no
+FROM orders ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -192,15 +219,18 @@ FROM orders ORDER BY order_id;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT order_id, DENSE_RANK() OVER (ORDER BY ordered_on DESC) AS position_no
-FROM dbo.orders ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, ordered_on FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>102</code></td><td><code>2025-02-01</code></td></tr><tr><td><code>103</code></td><td><code>2025-02-02</code></td></tr><tr><td><code>104</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT order_id, DENSE_RANK() OVER (ORDER BY ordered_on DESC) AS position_no
+FROM dbo.orders ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -221,15 +251,18 @@ FROM dbo.orders ORDER BY order_id;</code></pre></figure>
 <section class="point" id="lead" data-dialects="postgresql sqlserver mysql">
 <h2>LEAD 读取下一行</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT order_id, LEAD(order_id) OVER (ORDER BY order_id) AS next_id
-FROM sql_notes_lab.orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, customer_id, ordered_on FROM sql_notes_lab.orders WHERE customer_id = 1
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT order_id, LEAD(order_id) OVER (ORDER BY order_id) AS next_id
+FROM sql_notes_lab.orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -241,15 +274,18 @@ FROM sql_notes_lab.orders WHERE customer_id = 1 ORDER BY order_id;</code></pre><
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT order_id, LEAD(order_id) OVER (ORDER BY order_id) AS next_id
-FROM orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, customer_id, ordered_on FROM orders WHERE customer_id = 1
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT order_id, LEAD(order_id) OVER (ORDER BY order_id) AS next_id
+FROM orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -261,15 +297,18 @@ FROM orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT order_id, LEAD(order_id) OVER (ORDER BY order_id) AS next_id
-FROM dbo.orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, customer_id, ordered_on FROM dbo.orders WHERE customer_id = 1
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT order_id, LEAD(order_id) OVER (ORDER BY order_id) AS next_id
+FROM dbo.orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -288,15 +327,18 @@ FROM dbo.orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <section class="point" id="lag" data-dialects="postgresql sqlserver mysql">
 <h2>LAG 读取上一行</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT order_id, LAG(order_id) OVER (ORDER BY order_id) AS prev_id
-FROM sql_notes_lab.orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, customer_id, ordered_on FROM sql_notes_lab.orders WHERE customer_id = 1
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT order_id, LAG(order_id) OVER (ORDER BY order_id) AS prev_id
+FROM sql_notes_lab.orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -308,15 +350,18 @@ FROM sql_notes_lab.orders WHERE customer_id = 1 ORDER BY order_id;</code></pre><
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT order_id, LAG(order_id) OVER (ORDER BY order_id) AS prev_id
-FROM orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, customer_id, ordered_on FROM orders WHERE customer_id = 1
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT order_id, LAG(order_id) OVER (ORDER BY order_id) AS prev_id
+FROM orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -328,15 +373,18 @@ FROM orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT order_id, LAG(order_id) OVER (ORDER BY order_id) AS prev_id
-FROM dbo.orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, customer_id, ordered_on FROM dbo.orders WHERE customer_id = 1
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT order_id, LAG(order_id) OVER (ORDER BY order_id) AS prev_id
+FROM dbo.orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -355,15 +403,18 @@ FROM dbo.orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <section class="point" id="row-number" data-dialects="postgresql sqlserver mysql">
 <h2>ROW_NUMBER 组内逐行编号</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT order_id, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY ordered_on, order_id) AS rn
-FROM sql_notes_lab.orders WHERE customer_id = 1 ORDER BY rn;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, customer_id, ordered_on FROM sql_notes_lab.orders WHERE customer_id = 1
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT order_id, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY ordered_on, order_id) AS rn
+FROM sql_notes_lab.orders WHERE customer_id = 1 ORDER BY rn;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -375,15 +426,18 @@ FROM sql_notes_lab.orders WHERE customer_id = 1 ORDER BY rn;</code></pre></figur
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT order_id, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY ordered_on, order_id) AS rn
-FROM orders WHERE customer_id = 1 ORDER BY rn;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, customer_id, ordered_on FROM orders WHERE customer_id = 1
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT order_id, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY ordered_on, order_id) AS rn
+FROM orders WHERE customer_id = 1 ORDER BY rn;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -395,15 +449,18 @@ FROM orders WHERE customer_id = 1 ORDER BY rn;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT order_id, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY ordered_on, order_id) AS rn
-FROM dbo.orders WHERE customer_id = 1 ORDER BY rn;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, customer_id, ordered_on FROM dbo.orders WHERE customer_id = 1
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT order_id, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY ordered_on, order_id) AS rn
+FROM dbo.orders WHERE customer_id = 1 ORDER BY rn;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -422,16 +479,19 @@ FROM dbo.orders WHERE customer_id = 1 ORDER BY rn;</code></pre></figure>
 <section class="point" id="first-value" data-dialects="postgresql sqlserver mysql">
 <h2>FIRST_VALUE 取窗口首行值</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT order_id, FIRST_VALUE(order_id) OVER (PARTITION BY customer_id
- ORDER BY ordered_on, order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS first_id
-FROM sql_notes_lab.orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, customer_id, ordered_on FROM sql_notes_lab.orders WHERE customer_id = 1
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT order_id, FIRST_VALUE(order_id) OVER (PARTITION BY customer_id
+ ORDER BY ordered_on, order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS first_id
+FROM sql_notes_lab.orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -443,16 +503,19 @@ FROM sql_notes_lab.orders WHERE customer_id = 1 ORDER BY order_id;</code></pre><
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT order_id, FIRST_VALUE(order_id) OVER (PARTITION BY customer_id
- ORDER BY ordered_on, order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS first_id
-FROM orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, customer_id, ordered_on FROM orders WHERE customer_id = 1
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT order_id, FIRST_VALUE(order_id) OVER (PARTITION BY customer_id
+ ORDER BY ordered_on, order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS first_id
+FROM orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -464,16 +527,19 @@ FROM orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT order_id, FIRST_VALUE(order_id) OVER (PARTITION BY customer_id
- ORDER BY ordered_on, order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS first_id
-FROM dbo.orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, customer_id, ordered_on FROM dbo.orders WHERE customer_id = 1
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>1</code></td><td><code>2025-01-10</code></td></tr><tr><td><code>103</code></td><td><code>1</code></td><td><code>2025-02-02</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT order_id, FIRST_VALUE(order_id) OVER (PARTITION BY customer_id
+ ORDER BY ordered_on, order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS first_id
+FROM dbo.orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -547,16 +613,20 @@ SELECT n FROM seq ORDER BY n;</code></pre></figure>
 <section class="point" id="pivot" data-dialects="postgresql sqlserver mysql">
 <h2>PIVOT / UNPIVOT 互换行与列</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>SELECT COUNT(CASE WHEN status = 'paid' THEN 1 END) AS paid,
-       COUNT(CASE WHEN status = 'pending' THEN 1 END) AS pending
-FROM sql_notes_lab.orders;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。需要读取订单表。</p>
+
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, status FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr><tr><td><code>102</code></td><td><code>pending</code></td></tr><tr><td><code>103</code></td><td><code>paid</code></td></tr><tr><td><code>104</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT COUNT(CASE WHEN status = 'paid' THEN 1 END) AS paid,
+       COUNT(CASE WHEN status = 'pending' THEN 1 END) AS pending
+FROM sql_notes_lab.orders;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果 · 行转列" tabindex="0">
 <table class="sql-result">
 <caption>预期结果 · 行转列</caption>
@@ -564,16 +634,20 @@ FROM sql_notes_lab.orders;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>SELECT COUNT(CASE WHEN status = 'paid' THEN 1 END) AS paid,
-       COUNT(CASE WHEN status = 'pending' THEN 1 END) AS pending
-FROM orders;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。需要读取订单表。</p>
+
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, status FROM orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr><tr><td><code>102</code></td><td><code>pending</code></td></tr><tr><td><code>103</code></td><td><code>paid</code></td></tr><tr><td><code>104</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT COUNT(CASE WHEN status = 'paid' THEN 1 END) AS paid,
+       COUNT(CASE WHEN status = 'pending' THEN 1 END) AS pending
+FROM orders;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果 · 行转列" tabindex="0">
 <table class="sql-result">
 <caption>预期结果 · 行转列</caption>
@@ -581,16 +655,20 @@ FROM orders;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>SELECT [paid], [pending]
-FROM (SELECT status, order_id FROM dbo.orders) AS src
-PIVOT (COUNT(order_id) FOR status IN ([paid], [pending])) AS p;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。需要读取订单表。</p>
+
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, status FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr><tr><td><code>102</code></td><td><code>pending</code></td></tr><tr><td><code>103</code></td><td><code>paid</code></td></tr><tr><td><code>104</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT [paid], [pending]
+FROM (SELECT status, order_id FROM dbo.orders) AS src
+PIVOT (COUNT(order_id) FOR status IN ([paid], [pending])) AS p;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果 · 行转列" tabindex="0">
 <table class="sql-result">
 <caption>预期结果 · 行转列</caption>
@@ -600,19 +678,31 @@ PIVOT (COUNT(order_id) FOR status IN ([paid], [pending])) AS p;</code></pre></fi
 <p>先把每种状态的计数放成一列。SQL Server 用 PIVOT，PostgreSQL 和 MySQL 可用条件聚合得到同样的两列。</p>
 <details><summary>进阶 · 把两列还原成两行</summary>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>WITH totals AS (
-  SELECT COUNT(CASE WHEN status = 'paid' THEN 1 END) AS paid,
-         COUNT(CASE WHEN status = 'pending' THEN 1 END) AS pending FROM sql_notes_lab.orders
-)
-SELECT 'paid' AS status, paid AS order_count FROM totals
-UNION ALL SELECT 'pending', pending FROM totals ORDER BY status;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL 查询窗口或 psql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。先运行上方行转列示例，确认两列的计数。</p>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">导入订单练习数据</a>并连接到 <code>postgres（sql_notes_lab 模式）</code>。</p>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="列转行前 · 聚合结果" tabindex="0">
 <table class="sql-result">
 <caption>列转行前 · 聚合结果</caption>
 <thead><tr><th scope="col">paid</th><th scope="col">pending</th></tr></thead><tbody><tr><td><code>3</code></td><td><code>1</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>WITH totals AS (
+  SELECT COUNT(CASE WHEN status = 'paid' THEN 1 END) AS paid,
+         COUNT(CASE WHEN status = 'pending' THEN 1 END) AS pending FROM sql_notes_lab.orders
+)
+SELECT 'paid' AS status, paid AS order_count FROM totals
+UNION ALL SELECT 'pending', pending FROM totals ORDER BY status;</code></pre></figure>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, status FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr><tr><td><code>102</code></td><td><code>pending</code></td></tr><tr><td><code>103</code></td><td><code>paid</code></td></tr><tr><td><code>104</code></td><td><code>paid</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>SELECT COUNT(CASE WHEN status = 'paid' THEN 1 END) AS paid,
+       COUNT(CASE WHEN status = 'pending' THEN 1 END) AS pending
+FROM sql_notes_lab.orders;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果 · 列转行" tabindex="0">
 <table class="sql-result">
 <caption>预期结果 · 列转行</caption>
@@ -620,19 +710,31 @@ UNION ALL SELECT 'pending', pending FROM totals ORDER BY status;</code></pre></f
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>WITH totals AS (
-  SELECT COUNT(CASE WHEN status = 'paid' THEN 1 END) AS paid,
-         COUNT(CASE WHEN status = 'pending' THEN 1 END) AS pending FROM orders
-)
-SELECT 'paid' AS status, paid AS order_count FROM totals
-UNION ALL SELECT 'pending', pending FROM totals ORDER BY status;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL 查询窗口或 mysql 提示符<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。先运行上方行转列示例，确认两列的计数。</p>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">导入订单练习数据</a>并连接到 <code>learn_sql_lab</code>。</p>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="列转行前 · 聚合结果" tabindex="0">
 <table class="sql-result">
 <caption>列转行前 · 聚合结果</caption>
 <thead><tr><th scope="col">paid</th><th scope="col">pending</th></tr></thead><tbody><tr><td><code>3</code></td><td><code>1</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>WITH totals AS (
+  SELECT COUNT(CASE WHEN status = 'paid' THEN 1 END) AS paid,
+         COUNT(CASE WHEN status = 'pending' THEN 1 END) AS pending FROM orders
+)
+SELECT 'paid' AS status, paid AS order_count FROM totals
+UNION ALL SELECT 'pending', pending FROM totals ORDER BY status;</code></pre></figure>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, status FROM orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr><tr><td><code>102</code></td><td><code>pending</code></td></tr><tr><td><code>103</code></td><td><code>paid</code></td></tr><tr><td><code>104</code></td><td><code>paid</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>SELECT COUNT(CASE WHEN status = 'paid' THEN 1 END) AS paid,
+       COUNT(CASE WHEN status = 'pending' THEN 1 END) AS pending
+FROM orders;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果 · 列转行" tabindex="0">
 <table class="sql-result">
 <caption>预期结果 · 列转行</caption>
@@ -640,19 +742,31 @@ UNION ALL SELECT 'pending', pending FROM totals ORDER BY status;</code></pre></f
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>WITH totals AS (
-  SELECT [paid], [pending] FROM (SELECT status, order_id FROM dbo.orders) AS src
-  PIVOT (COUNT(order_id) FOR status IN ([paid], [pending])) AS p
-)
-SELECT status, order_count FROM totals
-UNPIVOT (order_count FOR status IN ([paid], [pending])) AS u ORDER BY status;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server 查询窗口<br>
-<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。先运行上方行转列示例，确认两列的计数。</p>
+<strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">导入订单练习数据</a>并连接到 <code>SQLNotesLab</code>。</p>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="列转行前 · 聚合结果" tabindex="0">
 <table class="sql-result">
 <caption>列转行前 · 聚合结果</caption>
 <thead><tr><th scope="col">paid</th><th scope="col">pending</th></tr></thead><tbody><tr><td><code>3</code></td><td><code>1</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>WITH totals AS (
+  SELECT [paid], [pending] FROM (SELECT status, order_id FROM dbo.orders) AS src
+  PIVOT (COUNT(order_id) FOR status IN ([paid], [pending])) AS p
+)
+SELECT status, order_count FROM totals
+UNPIVOT (order_count FOR status IN ([paid], [pending])) AS u ORDER BY status;</code></pre></figure>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, status FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
+<div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
+<table class="sql-result">
+<caption>执行前 · orders</caption>
+<thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr><tr><td><code>102</code></td><td><code>pending</code></td></tr><tr><td><code>103</code></td><td><code>paid</code></td></tr><tr><td><code>104</code></td><td><code>paid</code></td></tr></tbody>
+</table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>SELECT [paid], [pending]
+FROM (SELECT status, order_id FROM dbo.orders) AS src
+PIVOT (COUNT(order_id) FOR status IN ([paid], [pending])) AS p;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果 · 列转行" tabindex="0">
 <table class="sql-result">
 <caption>预期结果 · 列转行</caption>
@@ -664,15 +778,18 @@ UNPIVOT (order_count FOR status IN ([paid], [pending])) AS u ORDER BY status;</c
 <section class="point" id="cte" data-dialects="postgresql sqlserver mysql">
 <h2>WITH 命名中间结果</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>WITH pending AS (SELECT order_id FROM sql_notes_lab.orders WHERE status = &#x27;pending&#x27;)
-SELECT order_id FROM pending;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, status FROM sql_notes_lab.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr><tr><td><code>102</code></td><td><code>pending</code></td></tr><tr><td><code>103</code></td><td><code>paid</code></td></tr><tr><td><code>104</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>WITH pending AS (SELECT order_id FROM sql_notes_lab.orders WHERE status = 'pending')
+SELECT order_id FROM pending;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -683,15 +800,18 @@ SELECT order_id FROM pending;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>WITH pending AS (SELECT order_id FROM orders WHERE status = &#x27;pending&#x27;)
-SELECT order_id FROM pending;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, status FROM orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr><tr><td><code>102</code></td><td><code>pending</code></td></tr><tr><td><code>103</code></td><td><code>paid</code></td></tr><tr><td><code>104</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>WITH pending AS (SELECT order_id FROM orders WHERE status = 'pending')
+SELECT order_id FROM pending;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -702,15 +822,18 @@ SELECT order_id FROM pending;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>WITH pending AS (SELECT order_id FROM dbo.orders WHERE status = &#x27;pending&#x27;)
-SELECT order_id FROM pending;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, status FROM dbo.orders
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>101</code></td><td><code>paid</code></td></tr><tr><td><code>102</code></td><td><code>pending</code></td></tr><tr><td><code>103</code></td><td><code>paid</code></td></tr><tr><td><code>104</code></td><td><code>paid</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>WITH pending AS (SELECT order_id FROM dbo.orders WHERE status = 'pending')
+SELECT order_id FROM pending;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -728,16 +851,19 @@ SELECT order_id FROM pending;</code></pre></figure>
 <section class="point" id="dynamic" data-dialects="postgresql sqlserver mysql">
 <h2>动态 SQL 绑定参数后执行</h2>
 <div data-dialects="postgresql">
-<figure><figcaption>SQL · PostgreSQL</figcaption><pre><code>PREPARE path_order(INT) AS SELECT status FROM sql_notes_lab.orders WHERE order_id = $1;
-EXECUTE path_order(102);
-DEALLOCATE path_order;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> PostgreSQL SQL 查询窗口或 psql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-postgresql">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 postgres（含 sql_notes_lab 模式）</a>。</p>
+<figure><figcaption>执行前查询 · PostgreSQL</figcaption><pre><code>SELECT order_id, status FROM sql_notes_lab.orders WHERE order_id = 102
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · PostgreSQL</figcaption><pre><code>PREPARE path_order(INT) AS SELECT status FROM sql_notes_lab.orders WHERE order_id = $1;
+EXECUTE path_order(102);
+DEALLOCATE path_order;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -748,17 +874,20 @@ DEALLOCATE path_order;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="mysql">
-<figure><figcaption>SQL · MySQL</figcaption><pre><code>PREPARE path_order FROM &#x27;SELECT status FROM orders WHERE order_id = ?&#x27;;
-SET @path_id = 102;
-EXECUTE path_order USING @path_id;
-DEALLOCATE PREPARE path_order;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> MySQL SQL 查询窗口或 mysql 提示符<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 learn_sql_lab</a>。</p>
+<figure><figcaption>执行前查询 · MySQL</figcaption><pre><code>SELECT order_id, status FROM orders WHERE order_id = 102
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · MySQL</figcaption><pre><code>PREPARE path_order FROM 'SELECT status FROM orders WHERE order_id = ?';
+SET @path_id = 102;
+EXECUTE path_order USING @path_id;
+DEALLOCATE PREPARE path_order;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>
@@ -769,15 +898,18 @@ DEALLOCATE PREPARE path_order;</code></pre></figure>
 </table></div>
 </div>
 <div data-dialects="sqlserver">
-<figure><figcaption>SQL · SQL Server</figcaption><pre><code>EXEC sys.sp_executesql N&#x27;SELECT status FROM dbo.orders WHERE order_id = @id&#x27;,
- N&#x27;@id int&#x27;, @id = 102;</code></pre></figure>
 <p class="sql-input-note"><strong>执行位置</strong> SQL Server SQL 查询窗口<br>
 <strong>前提</strong> 已<a href="../lessons/0001-first-query.html#setup-sqlserver">准备练习数据</a>并<a href="../reference/03-mysql-basics.html#quick-switch-database">连接到 SQLNotesLab</a>。</p>
+<figure><figcaption>执行前查询 · SQL Server</figcaption><pre><code>SELECT order_id, status FROM dbo.orders WHERE order_id = 102
+ORDER BY order_id;</code></pre></figure>
 <div class="sql-grid-viewport sql-input-grid" role="region" aria-label="执行前 · orders（相关行）" tabindex="0">
 <table class="sql-result">
 <caption>执行前 · orders（相关行）</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">status</th></tr></thead><tbody><tr><td><code>102</code></td><td><code>pending</code></td></tr></tbody>
 </table></div>
+<hr class="sql-step-divider">
+<figure><figcaption>执行 · SQL Server</figcaption><pre><code>EXEC sys.sp_executesql N'SELECT status FROM dbo.orders WHERE order_id = @id',
+ N'@id int', @id = 102;</code></pre></figure>
 <div class="sql-grid-viewport" role="region" aria-label="预期结果" tabindex="0">
 <table class="sql-result">
 <caption>预期结果</caption>

@@ -28,7 +28,7 @@
 SELECT order_id, customer_id FROM orders WHERE customer_id = 1 ORDER BY order_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0" data-preview-sql="SELECT customer_id, name FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 练习数据</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead>
 <tbody>
@@ -38,7 +38,7 @@ SELECT order_id, customer_id FROM orders WHERE customer_id = 1 ORDER BY order_id
 <tr><td class="sql-number"><code>4</code></td><td><code>Dina</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0" data-preview-sql="SELECT order_id, customer_id FROM orders ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead>
 <tbody>
@@ -82,7 +82,7 @@ SELECT order_id, customer_id FROM orders WHERE customer_id = 1 ORDER BY order_id
 <figure><figcaption>SQL · 通用写法</figcaption><pre><code data-kind="sql">SELECT COUNT(*) FROM customers CROSS JOIN orders;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0" data-preview-sql="SELECT customer_id, name FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 练习数据</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead>
 <tbody>
@@ -92,7 +92,7 @@ SELECT order_id, customer_id FROM orders WHERE customer_id = 1 ORDER BY order_id
 <tr><td class="sql-number"><code>4</code></td><td><code>Dina</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0" data-preview-sql="SELECT order_id, customer_id FROM orders ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead>
 <tbody>
@@ -124,14 +124,14 @@ SELECT o.order_id, c.name FROM orders AS o, customers AS c
 WHERE c.customer_id = o.customer_id AND o.order_id = 101;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 相关行" tabindex="0" data-preview-sql="SELECT customer_id, name FROM customers WHERE customer_id = 1 ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 相关行</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead>
 <tbody>
 <tr><td class="sql-number"><code>1</code></td><td><code>Ana</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 相关行" tabindex="0" data-preview-sql="SELECT order_id, customer_id FROM orders WHERE order_id = 101 ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 相关行</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead>
 <tbody>
@@ -168,21 +168,21 @@ JOIN products AS p ON p.product_id = i.product_id
 WHERE o.order_id = 101 ORDER BY i.product_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 相关行" tabindex="0" data-preview-sql="SELECT customer_id, name FROM customers WHERE customer_id = 1 ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 相关行</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead>
 <tbody>
 <tr><td class="sql-number"><code>1</code></td><td><code>Ana</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 相关行" tabindex="0" data-preview-sql="SELECT order_id, customer_id FROM orders WHERE order_id = 101 ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 相关行</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead>
 <tbody>
 <tr><td class="sql-number"><code>101</code></td><td class="sql-number"><code>1</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 相关行" tabindex="0" data-preview-sql="SELECT order_id, product_id, qty FROM order_items WHERE (order_id = 101 AND product_id = 1) OR (order_id = 101 AND product_id = 4) ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 相关行</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th></tr></thead>
 <tbody>
@@ -190,7 +190,7 @@ WHERE o.order_id = 101 ORDER BY i.product_id;</code></pre></figure>
 <tr><td class="sql-number"><code>101</code></td><td class="sql-number"><code>4</code></td><td class="sql-number"><code>1</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="products · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="products · 相关行" tabindex="0" data-preview-sql="SELECT product_id, name FROM products WHERE product_id IN (1, 4) ORDER BY product_id;">
 <table class="sql-result"><caption>products · 相关行</caption>
 <thead><tr><th scope="col">product_id</th><th scope="col">name</th></tr></thead>
 <tbody>
@@ -220,7 +220,7 @@ JOIN order_items AS i ON i.order_id = o.order_id
 WHERE i.product_id = 1 ORDER BY c.customer_id;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 练习数据" tabindex="0" data-preview-sql="SELECT customer_id, name FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 练习数据</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead>
 <tbody>
@@ -230,7 +230,7 @@ WHERE i.product_id = 1 ORDER BY c.customer_id;</code></pre></figure>
 <tr><td class="sql-number"><code>4</code></td><td><code>Dina</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0" data-preview-sql="SELECT order_id, customer_id FROM orders ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead>
 <tbody>
@@ -240,7 +240,7 @@ WHERE i.product_id = 1 ORDER BY c.customer_id;</code></pre></figure>
 <tr><td class="sql-number"><code>104</code></td><td class="sql-number"><code>3</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 练习数据" tabindex="0" data-preview-sql="SELECT order_id, product_id FROM order_items ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th></tr></thead>
 <tbody>
@@ -271,7 +271,7 @@ WHERE i.product_id = 1 ORDER BY c.customer_id;</code></pre></figure>
 <p class="dialect-tags" aria-label="适用数据库"><span class="dialect-tag" data-engine="postgresql">PostgreSQL</span><span class="dialect-tag" data-engine="sqlserver">SQL Server</span></p>
 <p>ON 描述表之间的匹配键。联到明细后粒度变为每条订单明细。CROSS JOIN 的行数是两个输入行数的乘积。</p>
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 执行前练习数据" tabindex="0" data-preview-sql="SELECT customer_id, name, city FROM customers ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 执行前练习数据</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th><th scope="col">city</th></tr></thead>
 <tbody>
@@ -281,7 +281,7 @@ WHERE i.product_id = 1 ORDER BY c.customer_id;</code></pre></figure>
 <tr><td class="sql-number"><code>4</code></td><td><code>Dina</code></td><td><code>北京</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 执行前练习数据" tabindex="0" data-preview-sql="SELECT order_id, customer_id, ordered_on, status FROM orders ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 执行前练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">ordered_on</th><th scope="col">status</th></tr></thead>
 <tbody>
@@ -291,7 +291,7 @@ WHERE i.product_id = 1 ORDER BY c.customer_id;</code></pre></figure>
 <tr><td class="sql-number"><code>104</code></td><td class="sql-number"><code>3</code></td><td><code>2025-02-02</code></td><td><code>paid</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="order_items · 执行前练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="order_items · 执行前练习数据" tabindex="0" data-preview-sql="SELECT order_id, product_id, qty, unit_price FROM order_items ORDER BY order_id, product_id;">
 <table class="sql-result"><caption>order_items · 执行前练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">product_id</th><th scope="col">qty</th><th scope="col">unit_price</th></tr></thead>
 <tbody>
@@ -355,14 +355,14 @@ JOIN orders AS o ON o.customer_id = c.customer_id
 WHERE c.name = &#x27;Dina&#x27;;</code></pre></figure>
 <div class="execution-grids">
 <details class="sql-grid-details input-grids"><summary>查看执行前的数据</summary>
-<div class="sql-grid-viewport" role="region" aria-label="customers · 相关行" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="customers · 相关行" tabindex="0" data-preview-sql="SELECT customer_id, name FROM customers WHERE customer_id = 4 ORDER BY customer_id;">
 <table class="sql-result"><caption>customers · 相关行</caption>
 <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead>
 <tbody>
 <tr><td class="sql-number"><code>4</code></td><td><code>Dina</code></td></tr>
 </tbody>
 </table></div>
-<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0">
+<div class="sql-grid-viewport" role="region" aria-label="orders · 练习数据" tabindex="0" data-preview-sql="SELECT order_id, customer_id FROM orders ORDER BY order_id;">
 <table class="sql-result"><caption>orders · 练习数据</caption>
 <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th></tr></thead>
 <tbody>
